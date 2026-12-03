@@ -89,104 +89,96 @@
       ("euphoria.svg", "06", "Penutupan", "Kilas balik & dokumentasi kebersamaan.")
     ] %}
 
-    <div>
-      {% for img, num, title, desc in moments %}
-        <div class="relative pl-9 md:pl-0 flex flex-col md:flex-row md:items-stretch">
-          <!-- Mobile Left Gutter Winding Wave -->
-          <div class="md:hidden absolute top-0 bottom-0 left-0 w-9" aria-hidden="true">
-            <svg viewBox="0 0 36 120" preserveAspectRatio="none" class="w-full h-full block overflow-visible">
-              {% if loop.first %}
-                <path d="M 18 16 C 6 32, 34 44, 34 60 C 34 80, 4 94, 18 120" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 18 16 C 28 34, 8 48, 28 60 C 8 76, 28 94, 18 120" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="4 4" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
-              {% elif loop.last %}
-                <path d="M 18 0 C 4 26, 34 40, 34 60 C 34 80, 8 92, 18 106" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-              {% else %}
-                <path d="M 18 0 C 4 26, 34 40, 34 60 C 34 80, 4 94, 18 120" fill="none" stroke="{% if loop.index is odd %}#C2410C{% else %}#D97706{% endif %}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 18 0 C 28 28, 8 44, 28 60 C 8 78, 28 94, 18 120" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="4 4" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+    <div data-swipe-wrap>
+      <div class="orv-swipe-track md:block" data-swipe-track>
+        {% for img, num, title, desc in moments %}
+          <div class="orv-swipe-card relative flex flex-col md:flex-row md:items-stretch">
+            <!-- Left Track (43% Desktop, Full Card di Mobile Swipe) -->
+            <div class="w-full md:w-[43%] {% if loop.index is odd %}md:py-2.5 flex{% else %}hidden md:flex{% endif %} items-stretch md:items-center">
+              {% if loop.index is odd %}
+                <article role="button"
+                         tabindex="0"
+                         data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
+                         data-zoom-title="{{ num }} · {{ title }}"
+                         data-zoom-caption="{{ desc }}"
+                         class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center gap-4 cursor-zoom-in">
+                  <div class="w-full md:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                    <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="space-y-1.5 min-w-0 flex-1 w-full">
+                    <div class="text-[11px] font-bold text-orange-700 tabular-nums">{{ num }}</div>
+                    <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
+                    <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+                      </svg>
+                    </span>
+                  </div>
+                </article>
               {% endif %}
-            </svg>
-            <span class="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 rounded-full {% if loop.index is odd %}bg-orange-700{% else %}bg-amber-600{% endif %} border-2 border-white shadow-sm"></span>
-          </div>
+            </div>
 
-          <!-- Left Track (43%) -->
-          <div class="w-full md:w-[43%] {% if loop.index is odd %}py-2.5{% endif %} flex items-center">
-            {% if loop.index is odd %}
-              <article role="button"
-                       tabindex="0"
-                       data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
-                       data-zoom-title="{{ num }} · {{ title }}"
-                       data-zoom-caption="{{ desc }}"
-                       class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-zoom-in">
-                <div class="w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
-                  <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-                </div>
-                <div class="space-y-1.5 min-w-0 flex-1">
-                  <div class="text-[11px] font-bold text-orange-700 tabular-nums">{{ num }}</div>
-                  <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
-                  <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
-                  <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
-                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
-                    </svg>
-                  </span>
-                </div>
-              </article>
-            {% endif %}
-          </div>
-
-          <!-- Desktop Center Winding Spline (14% Width, Refined Thin Stroke) -->
-          <div class="hidden md:block md:w-[14%] relative" aria-hidden="true">
-            <svg viewBox="0 0 140 160" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block overflow-visible">
-              {% if loop.first %}
-                <path d="M 106 8 C 128 34, 0 38, 0 80 C 0 116, 42 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 106 8 C 44 18, 106 52, 14 80 C 38 112, 104 124, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
-                <circle cx="106" cy="8" r="3" fill="#D97706" />
-              {% elif loop.last %}
-                {% if loop.index is odd %}
-                  <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 110 118, 98 150" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                  <path d="M 70 0 C 116 34, 16 52, 14 80 C 18 108, 110 122, 98 150" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+            <!-- Desktop Center Winding Spline (14% Width — Laptop/Desktop Only) -->
+            <div class="hidden md:block md:w-[14%] relative" aria-hidden="true">
+              <svg viewBox="0 0 140 160" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block overflow-visible">
+                {% if loop.first %}
+                  <path d="M 106 8 C 128 34, 0 38, 0 80 C 0 116, 42 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  <path d="M 106 8 C 44 18, 106 52, 14 80 C 38 112, 104 124, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                  <circle cx="106" cy="8" r="3" fill="#D97706" />
+                {% elif loop.last %}
+                  {% if loop.index is odd %}
+                    <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 110 118, 98 150" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                    <path d="M 70 0 C 116 34, 16 52, 14 80 C 18 108, 110 122, 98 150" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                  {% else %}
+                    <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 120, 24 118, 42 150" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                    <path d="M 70 0 C 24 34, 124 52, 126 80 C 122 108, 30 122, 42 150" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                  {% endif %}
+                {% elif loop.index is odd %}
+                  <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 30 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  <path d="M 70 0 C 116 34, 16 52, 14 80 C 16 108, 116 126, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
                 {% else %}
-                  <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 120, 24 118, 42 150" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                  <path d="M 70 0 C 24 34, 124 52, 126 80 C 122 108, 30 122, 42 150" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                  <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 118, 110 128, 70 160" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  <path d="M 70 0 C 24 34, 124 52, 126 80 C 124 108, 24 126, 70 160" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
                 {% endif %}
-              {% elif loop.index is odd %}
-                <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 30 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 70 0 C 116 34, 16 52, 14 80 C 16 108, 116 126, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
-              {% else %}
-                <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 118, 110 128, 70 160" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 70 0 C 24 34, 124 52, 126 80 C 124 108, 24 126, 70 160" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
-              {% endif %}
-            </svg>
-            <span class="absolute top-1/2 -translate-y-1/2 {% if loop.index is odd %}-left-1.5 bg-orange-700{% else %}-right-1.5 bg-amber-600{% endif %} w-3 h-3 rounded-full border-2 border-white shadow-sm"></span>
-          </div>
+              </svg>
+              <span class="absolute top-1/2 -translate-y-1/2 {% if loop.index is odd %}-left-1.5 bg-orange-700{% else %}-right-1.5 bg-amber-600{% endif %} w-3 h-3 rounded-full border-2 border-white shadow-sm"></span>
+            </div>
 
-          <!-- Right Track (43%, Rata Kanan di Desktop) -->
-          <div class="w-full md:w-[43%] {% if loop.index is even %}py-2.5{% endif %} flex items-center">
-            {% if loop.index is even %}
-              <article role="button"
-                       tabindex="0"
-                       data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
-                       data-zoom-title="{{ num }} · {{ title }}"
-                       data-zoom-caption="{{ desc }}"
-                       class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex md:flex-row-reverse items-center gap-4 md:text-right cursor-zoom-in">
-                <div class="w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
-                  <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-                </div>
-                <div class="space-y-1.5 min-w-0 flex-1 flex flex-col md:items-end">
-                  <div class="text-[11px] font-bold text-amber-700 tabular-nums">{{ num }}</div>
-                  <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
-                  <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
-                  <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
-                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
-                    </svg>
-                  </span>
-                </div>
-              </article>
-            {% endif %}
+            <!-- Right Track (43% Desktop, Full Card di Mobile Swipe) -->
+            <div class="w-full md:w-[43%] {% if loop.index is even %}md:py-2.5 flex{% else %}hidden md:flex{% endif %} items-stretch md:items-center">
+              {% if loop.index is even %}
+                <article role="button"
+                         tabindex="0"
+                         data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
+                         data-zoom-title="{{ num }} · {{ title }}"
+                         data-zoom-caption="{{ desc }}"
+                         class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row-reverse items-start md:items-center gap-4 md:text-right cursor-zoom-in">
+                  <div class="w-full md:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                    <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="space-y-1.5 min-w-0 flex-1 w-full flex flex-col items-start md:items-end">
+                    <div class="text-[11px] font-bold text-amber-700 tabular-nums">{{ num }}</div>
+                    <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
+                    <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
+                      <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+                      </svg>
+                    </span>
+                  </div>
+                </article>
+              {% endif %}
+            </div>
           </div>
-        </div>
-      {% endfor %}
+        {% endfor %}
+      </div>
+
+      <!-- Indikator Swipe Mobile -->
+      <div class="md:hidden flex items-center justify-between px-1 pt-2">
+        <div class="flex items-center gap-1.5" data-swipe-dots></div>
+        <span class="text-[11px] font-medium text-zinc-400">Geser dokumentasi &rarr;</span>
+      </div>
     </div>
   </section>
 

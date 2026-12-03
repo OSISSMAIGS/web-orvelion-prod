@@ -140,6 +140,50 @@ body {
   box-shadow: 0 12px 26px -6px rgba(190, 24, 93, 0.18);
 }
 
+/* Mobile horizontal swipe-card track (timelines switch to swipe-cards below md) */
+@media (max-width: 767px) {
+  .orv-swipe-track {
+    display: flex;
+    align-items: stretch;
+    gap: 0.875rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0.25rem;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.25rem 0.25rem 0.75rem;
+  }
+
+  .orv-swipe-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .orv-swipe-card {
+    flex: 0 0 86%;
+    width: 86%;
+    max-width: 86%;
+    scroll-snap-align: start;
+  }
+
+  .orv-swipe-card > .flex {
+    flex: 1 1 auto;
+  }
+}
+
+.orv-swipe-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: #D4D4D8;
+  transition: width 200ms ease, background-color 200ms ease;
+  cursor: pointer;
+}
+
+.orv-swipe-dot.is-active {
+  width: 20px;
+  background-color: #C2410C;
+}
+
 [data-tab-target].is-active,
 [data-category].is-active {
   background-color: #C2410C;

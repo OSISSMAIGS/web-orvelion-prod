@@ -1150,6 +1150,55 @@ function initImageZoom() {
   });
 }
 
+function initSwipeCards() {
+  $$("[data-swipe-wrap]").forEach((wrap) => {
+    const track = $("[data-swipe-track]", wrap);
+    const dotsBox = $("[data-swipe-dots]", wrap);
+    if (!track || !dotsBox || track.dataset.swipeBound === "1") return;
+    track.dataset.swipeBound = "1";
+
+    const cards = $$(".orv-swipe-card", track);
+    if (cards.length < 2) return;
+
+    dotsBox.innerHTML = "";
+    const dots = cards.map((card, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "orv-swipe-dot" + (idx === 0 ? " is-active" : "");
+      btn.setAttribute("aria-label", `Kartu ${idx + 1}`);
+      btn.addEventListener("click", () => {
+        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
+      });
+      dotsBox.appendChild(btn);
+      return btn;
+    });
+
+    const updateActive = () => {
+      if (window.innerWidth >= 768) return;
+      const trackRect = track.getBoundingClientRect();
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, idx) => {
+        const dist = Math.abs(card.getBoundingClientRect().left - trackRect.left);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      dots.forEach((d, idx) => d.classList.toggle("is-active", idx === bestIdx));
+    };
+
+    let rafId = 0;
+    track.addEventListener("scroll", () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        updateActive();
+      });
+    }, { passive: true });
+  });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1161,6 +1210,7 @@ function initAllPages() {
   initWaitingRoom();
   initNordelia();
   initImageZoom();
+  initSwipeCards();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman
