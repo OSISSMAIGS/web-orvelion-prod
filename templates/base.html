@@ -3,10 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#FF6B00" />
+  <meta name="theme-color" content="#FAF7F2" />
   <meta name="description" content="{{ site.description }}" />
   <title>{% block title %}{{ site.title }}{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='images/orvelion.jpg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://cdn.tailwindcss.com" />
   <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,38 +17,52 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "system-ui", "-apple-system", "sans-serif"],
+            serif: ['"Fraunces"', "Georgia", "serif"],
+            mono: ['"JetBrains Mono"', "ui-monospace", "monospace"],
+          },
           colors: {
+            paper: "#FAF7F2",
+            sand: "#F1EBE0",
+            linen: "#E3DACB",
+            ink: "#1A1613",
+            umber: "#5C534A",
+            muted: "#847A6F",
+            terracotta: "#B83B14",
+            terracottaDark: "#912B0B",
+            ochre: "#B45309",
             nordelia: {
-              gold: "#F5D061",
-              goldSoft: "#FDE68A",
-              goldDark: "#D4AF37",
-              champagne: "#FBEFCD",
-              amber: "#F3C77C",
-              blue: "#38BDF8",
-              cyan: "#0EA5E9",
-              sky: "#7DD3FC",
+              gold: "#B45309",
+              goldSoft: "#FEF3C7",
+              goldDark: "#92400E",
+              champagne: "#FFFBEB",
+              amber: "#B45309",
+              blue: "#0369A1",
+              cyan: "#0284C7",
+              sky: "#E0F2FE",
               ice: "#F0F9FF",
-              pink: "#FDA4AF",
-              dark: "#080E1A",
-              surface: "#0F172A",
-              card: "#16223D",
+              pink: "#BE123C",
+              dark: "#FAF7F2",
+              surface: "#F1EBE0",
+              card: "#FFFFFF",
             },
             orvelion: {
-              coral: "#FF6B00",
-              rust: "#CC4400",
-              peach: "#E5E5E5",
-              ember: "#B33800",
-              apricot: "#FF8533",
-              amber: "#FF7A00",
-              lilac: "#FFFFFF",
-              blush: "#FFFFFF",
-              rose: "#E5E5E5",
-              dark: "#0a0a0a",
-              surface: "#121212",
-              card: "#181818",
-              orange: "#FF6B00",
-              darkorange: "#CC4400",
-              black: "#000000",
+              coral: "#B83B14",
+              rust: "#912B0B",
+              peach: "#5C534A",
+              ember: "#7C2D12",
+              apricot: "#D97706",
+              amber: "#B45309",
+              lilac: "#1A1613",
+              blush: "#1A1613",
+              rose: "#5C534A",
+              dark: "#FAF7F2",
+              surface: "#F1EBE0",
+              card: "#FFFFFF",
+              orange: "#B83B14",
+              darkorange: "#912B0B",
+              black: "#1A1613",
               white: "#FFFFFF",
             },
           },
@@ -55,12 +72,12 @@
   </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
 </head>
-<body class="min-h-screen flex flex-col bg-orvelion-dark text-white selection:bg-orvelion-coral selection:text-black">
+<body class="min-h-screen flex flex-col bg-paper text-ink font-sans antialiased selection:bg-terracotta selection:text-white">
   {% include "partials/icons.html" %}
   {% if show_chrome %}
     {% include "partials/navbar.html" %}
   {% endif %}
-  <main class="flex-1 {% if show_chrome %}pt-20{% endif %}">
+  <main class="flex-1 {% if show_chrome %}pt-[76px]{% endif %}">
     {% block content %}{% endblock %}
   </main>
   {% if show_chrome %}

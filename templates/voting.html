@@ -2,7 +2,6 @@
 {% block title %}Voting Nominasi Guru | {{ site.name }}{% endblock %}
 {% block content %}
 <style>
-  /* Stacking Context Fix: Mencegah dropdown tertutup kartu di bawahnya */
   .nomination-card {
     position: relative;
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -10,267 +9,243 @@
   .nomination-card:focus-within,
   .nomination-card.is-active {
     z-index: 60 !important;
-    border-color: rgba(245, 208, 97, 0.75) !important;
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.85), 0 0 35px rgba(245, 208, 97, 0.2) !important;
+    border-color: #B83B14 !important;
+    box-shadow: 0 12px 28px rgba(26, 22, 19, 0.1) !important;
   }
   .teacher-dropdown {
     z-index: 70 !important;
-    background-color: #0F172A !important;
+    background-color: #FFFFFF !important;
   }
 </style>
 
-<!-- Google Identity Services SDK (if client ID is configured) -->
 {% if google_client_id %}
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 {% endif %}
 
-<!-- Ambient Luxury Glow (Gold & Celestial Blue) -->
-<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-40">
-  <div class="absolute -top-40 -left-40 w-[650px] h-[650px] rounded-full blur-[140px]" style="background: radial-gradient(circle, #38BDF8 0%, rgba(56,189,248,0) 70%);"></div>
-  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 w-[750px] h-[550px] rounded-full blur-[160px]" style="background: radial-gradient(circle, #F5D061 0%, rgba(245,208,97,0) 70%);"></div>
-  <div class="absolute -bottom-32 -right-32 w-[650px] h-[650px] rounded-full blur-[140px]" style="background: radial-gradient(circle, #FDE68A 0%, rgba(253,230,138,0) 70%);"></div>
-</div>
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
 
-<div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
-  
   <!-- Breadcrumb -->
   <div class="flex items-center gap-2 mb-6 text-xs">
-    <a href="/event" class="inline-flex items-center gap-1.5 text-stone-300 hover:text-[#FDE68A] transition-colors font-bold px-3 py-1 rounded-full bg-black/50 border border-white/10 shadow-sm">
+    <a href="/event" class="inline-flex items-center gap-1.5 text-umber hover:text-ink transition-colors font-semibold px-3 py-1 rounded bg-white border border-linen">
       <span>&larr;</span>
       <span>Halaman Event</span>
     </a>
-    <span class="text-stone-500">/</span>
-    <span class="text-[#FDE68A] font-extrabold px-3 py-1 rounded-full bg-[#F5D061]/15 border border-[#F5D061]/35 text-[11px] uppercase tracking-wider">
-      Eduvella 2026 &bull; Voting Guru
+    <span class="text-muted">/</span>
+    <span class="font-mono text-terracotta font-bold px-2.5 py-1 rounded bg-white border border-linen text-[11px] uppercase tracking-wider">
+      Eduvella 2026 · Voting Guru
     </span>
   </div>
 
-  <!-- OFFICIAL EVENT BANNER COVER (EDUVELLA) -->
-  <div class="relative w-full h-48 sm:h-64 md:h-80 rounded-3xl overflow-hidden border border-[#F5D061]/40 mb-6 shadow-2xl bg-black/60 group">
-    <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-         alt="Official Banner Eduvella 2026"
-         class="w-full h-full object-cover object-center filter brightness-95 transform group-hover:scale-102 transition-transform duration-700" />
-    <div class="absolute inset-0 bg-gradient-to-t from-[#0B1120] via-black/20 to-transparent"></div>
-    <div class="absolute top-3.5 left-4 sm:left-6 flex items-center gap-2">
-      <span class="px-3.5 py-1.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0B1120]/85 backdrop-blur-md text-[#FDE68A] border border-[#F5D061]/40 shadow-lg flex items-center gap-1.5">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#F5D061] animate-ping"></span>
-        Official Event Banner &bull; Hari Guru Eduvella 2026
-      </span>
+  <!-- OFFICIAL EVENT BANNER COVER -->
+  <div class="art-frame rounded-lg mb-6">
+    <div class="relative w-full h-48 sm:h-64 md:h-80 rounded overflow-hidden border border-linen bg-sand">
+      <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
+           alt="Official Banner Eduvella 2026"
+           class="w-full h-full object-cover object-center" />
+      <div class="absolute top-3.5 left-3.5">
+        <span class="px-3 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
+          Official Event Banner · Hari Guru Eduvella 2026
+        </span>
+      </div>
     </div>
   </div>
 
   <!-- Header Card -->
-  <div class="relative rounded-3xl p-6 sm:p-10 border overflow-hidden backdrop-blur-xl mb-8 shadow-2xl"
-       style="background: linear-gradient(135deg, rgba(11,17,32,0.96) 0%, rgba(18,28,52,0.92) 50%, rgba(15,23,42,0.98) 100%); border-color: rgba(245, 208, 97, 0.35); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 45px rgba(245, 208, 97, 0.12);">
-    
-    <!-- Top Decorative Line -->
-    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F5D061] to-transparent opacity-80"></div>
-
+  <div class="editorial-card rounded-lg p-6 sm:p-10 border-t-4 border-t-terracotta mb-8">
     <div class="space-y-4 max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 shadow-sm">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
         <span>🏆</span>
-        Pemenang Resmi Diumumkan &bull; Eduvella 2026
+        <span>Pemenang Resmi Diumumkan · Eduvella 2026</span>
       </div>
 
-      <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-        Voting Nominasi Guru
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
+        Voting Nominasi <span class="font-serif italic text-terracotta">Guru</span>
       </h1>
 
-      <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+      <p class="text-sm sm:text-base text-umber leading-relaxed">
         Periode voting telah berakhir dan rekapitulasi suara telah selesai. Saksikan daftar 10 guru pemenang Eduvella 2026.
       </p>
 
       <div class="pt-1">
         <a href="/voting/pemenang"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider text-[#0B1120] bg-gradient-to-r from-[#FDE68A] via-[#F5D061] to-[#E5B869] hover:brightness-110 shadow-md transition-all hover:scale-105">
+           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors">
           <span>🏆 Buka Halaman Pemenang &rarr;</span>
         </a>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
-        <div class="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/10 text-stone-300 flex items-center gap-2">
-          <span class="text-[#F5D061] font-bold">10</span> Kategori Nominasi
+      <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
+        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-umber flex items-center gap-1.5">
+          <span class="font-mono font-bold text-ink">10</span>
+          <span>Kategori Nominasi</span>
         </div>
-        <div class="px-3.5 py-1.5 rounded-xl bg-black/60 border border-white/10 text-stone-300 flex items-center gap-2">
-          <span class="text-[#38BDF8] font-bold">{{ teachers|length }}</span> Guru IGS Terdata
+        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-umber flex items-center gap-1.5">
+          <span class="font-mono font-bold text-sky-800">{{ teachers|length }}</span>
+          <span>Guru IGS Terdata</span>
         </div>
         <button type="button"
                 id="btn-open-teacher-roster"
-                class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 text-[#FDE68A] hover:text-white font-bold flex items-center gap-1.5 transition-colors cursor-pointer shadow-sm">
-          <svg class="w-3.5 h-3.5 text-[#F5D061]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                class="px-3 py-1.5 rounded bg-white hover:bg-sand border border-linen text-ink font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
           <span>Daftar Guru IGS ({{ teachers|length }})</span>
         </button>
-        <div class="px-3.5 py-1.5 rounded-xl bg-black/60 border border-emerald-500/30 text-emerald-300 flex items-center gap-2">
-          <svg class="w-3.5 h-3.5 text-emerald-400"><use href="#i-shield"></use></svg>
-          1 Orang = 1x Hak Pilih Sah
+        <div class="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5 font-medium">
+          <svg class="w-3.5 h-3.5 text-emerald-700"><use href="#i-shield"></use></svg>
+          <span>1 Orang = 1x Hak Pilih Sah</span>
         </div>
-        <a href="/voting/hasil" class="px-3.5 py-1.5 rounded-xl bg-[#F5D061]/20 hover:bg-[#F5D061]/30 border border-[#F5D061]/50 text-[#FDE68A] font-bold flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5 text-[#F5D061]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <a href="/voting/hasil" class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-ochre font-bold flex items-center gap-1.5 transition-colors">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
           </svg>
-          <span>Lihat Hasil & Grafik &rarr;</span>
+          <span>Lihat Hasil &amp; Grafik &rarr;</span>
         </a>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================================= -->
-  <!-- VOTER NAME INPUT CARD (CUKUP MASUKIN NAMA) -->
-  <!-- ========================================================================= -->
+  <!-- VOTER NAME INPUT CARD -->
   <div class="sticky top-20 z-30 mb-8" id="auth-section">
-    <div class="rounded-3xl p-5 sm:p-7 border backdrop-blur-2xl shadow-2xl transition-all"
-         id="auth-card"
-         style="background: linear-gradient(145deg, rgba(15, 23, 42, 0.98) 0%, rgba(20, 30, 56, 0.96) 100%); border-color: rgba(245, 208, 97, 0.45); box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 25px rgba(245,208,97,0.14);">
-      
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3 mb-4">
+    <div class="editorial-card rounded-lg p-5 sm:p-6 shadow-sm" id="auth-card">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen pb-3 mb-4">
         <div class="space-y-1">
-          <div class="flex items-center gap-2">
-            <span class="text-2xl">✍️</span>
-            <h3 class="text-base sm:text-lg font-black text-white">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-ink">
               Identitas Pemilih (Cukup Masukkan Nama Anda)
             </h3>
-            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F5D061]/20 text-[#FDE68A] border border-[#F5D061]/35">
+            <span class="font-mono px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-ochre border border-amber-200">
               1 Orang = 1x Hak Pilih
             </span>
           </div>
-          <p class="text-xs text-stone-300">
+          <p class="text-xs text-umber">
             Ketik nama Anda di bawah sebelum memilih guru untuk 10 nominasi. Setiap orang hanya dapat memberikan suara 1 kali.
           </p>
         </div>
       </div>
 
-      <!-- Input Nama Siswa -->
       <div class="space-y-2">
-        <div class="flex items-center rounded-2xl bg-black/60 border border-[#F5D061]/50 focus-within:border-[#F5D061] focus-within:ring-2 focus-within:ring-[#F5D061]/30 transition-all overflow-hidden shadow-inner p-1">
-          <span class="pl-3.5 pr-2 text-stone-400 text-lg">👤</span>
+        <div class="flex items-center rounded-md bg-paper border border-linen focus-within:border-ink transition-colors overflow-hidden p-1">
+          <span class="pl-3 pr-2 text-muted text-sm font-mono">Nama:</span>
           <input type="text"
                  id="input-voter-name"
                  name="voter_name"
                  required
                  placeholder="Ketik nama lengkap Anda di sini (contoh: Nicholas Bryan / Aurel)..."
                  autocomplete="name"
-                 class="w-full py-3 px-2 bg-transparent text-sm sm:text-base font-semibold text-white placeholder-stone-500 focus:outline-none" />
+                 class="w-full py-2.5 px-2 bg-transparent text-sm sm:text-base font-semibold text-ink placeholder-muted focus:outline-none" />
         </div>
-        
-        <div id="voter-status-alert" class="hidden p-3 rounded-xl text-xs font-bold transition-all"></div>
-      </div>
 
+        <div id="voter-status-alert" class="hidden p-3 rounded-md text-xs font-bold transition-all"></div>
+      </div>
     </div>
   </div>
 
   <!-- PROGRESS TRACKER -->
-  <div class="mb-6 flex items-center justify-between p-3.5 rounded-xl bg-black/40 border border-white/10 backdrop-blur-md">
-    <div class="flex items-center gap-2 text-xs font-bold text-stone-300">
-      <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-check"></use></svg>
+  <div class="mb-6 flex items-center justify-between p-3.5 rounded-md bg-white border border-linen">
+    <div class="flex items-center gap-2 text-xs font-semibold text-umber">
+      <svg class="w-4 h-4 text-terracotta"><use href="#i-check"></use></svg>
       <span>Progres Pengisian:</span>
-      <span id="progress-text" class="text-[#FDE68A] font-black">0 / 10 Nominasi Terisi</span>
+      <span id="progress-text" class="text-ink font-mono font-bold">0 / 10 Nominasi Terisi</span>
     </div>
-    <div class="w-32 sm:w-48 bg-stone-800 rounded-full h-2 overflow-hidden border border-white/10">
-      <div id="progress-bar" class="bg-gradient-to-r from-[#FDE68A] to-[#F5D061] h-full transition-all duration-300" style="width: 0%;"></div>
+    <div class="w-32 sm:w-48 bg-sand rounded-full h-2 overflow-hidden border border-linen">
+      <div id="progress-bar" class="bg-terracotta h-full transition-all duration-300" style="width: 0%;"></div>
     </div>
   </div>
 
   <!-- 10 NOMINATION CARDS FORM -->
-  <form id="voting-form" class="space-y-6">
+  <form id="voting-form" class="space-y-5">
     {% for nom in nominations %}
-      <div class="nomination-card rounded-3xl p-6 sm:p-8 border backdrop-blur-xl relative transition-all duration-300"
+      <div class="nomination-card editorial-card rounded-lg p-6 sm:p-8"
            data-nom-id="{{ nom.id }}"
            data-nom-num="{{ nom.number }}"
            data-base-z="{{ 30 - nom.number }}"
            id="nom-card-{{ nom.id }}"
-           style="z-index: {{ 30 - nom.number }}; background: linear-gradient(145deg, rgba(15, 23, 42, 0.94) 0%, rgba(22, 34, 62, 0.88) 100%); border-color: rgba(245, 208, 97, 0.22); box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
-        
-        <!-- Hidden input for submission -->
+           style="z-index: {{ 30 - nom.number }};">
+
         <input type="hidden" name="{{ nom.id }}" id="input-nom-{{ nom.id }}" value="" />
 
         <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
           <div class="flex items-start gap-4">
-            <!-- Number & Icon Badge -->
-            <div class="w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border shadow-lg text-2xl"
-                 style="background: rgba(245, 208, 97, 0.12); border-color: rgba(245, 208, 97, 0.35);">
+            <div class="w-12 h-12 rounded-md flex items-center justify-center shrink-0 border border-linen bg-paper text-2xl">
               {{ nom.icon }}
             </div>
-            
+
             <div class="space-y-1">
               <div class="flex items-center gap-2">
-                <span class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#F5D061]/20 text-[#FDE68A] border border-[#F5D061]/35">
+                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-paper text-terracotta border border-linen">
                   Nominasi {{ nom.number }}
                 </span>
-                <span class="text-[10px] font-bold text-stone-400">
+                <span class="font-mono text-[10px] font-medium text-muted">
                   {{ nom.badge }}
                 </span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+              <h3 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
                 {{ nom.title }}
               </h3>
-              <p class="text-xs text-[#38BDF8] font-semibold italic">
+              <p class="font-serif italic text-sm text-sky-800">
                 {{ nom.subtitle }}
               </p>
-              <p class="text-xs text-stone-300 pt-1 leading-relaxed">
+              <p class="text-xs text-umber pt-0.5 leading-relaxed">
                 {{ nom.description }}
               </p>
             </div>
           </div>
 
-          <!-- Selection status pill -->
-          <div id="pill-selected-{{ nom.id }}" class="hidden self-start md:self-auto px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-300 border border-emerald-500/40 flex items-center gap-1.5 shadow-sm">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <div id="pill-selected-{{ nom.id }}" class="hidden self-start md:self-auto px-2.5 py-1 rounded font-mono text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5 shrink-0">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
             <span>Sudah Dipilih</span>
           </div>
         </div>
 
         <!-- SELECTED TEACHER DISPLAY BOX -->
-        <div id="selected-box-{{ nom.id }}" class="hidden mb-4 p-4 rounded-2xl bg-black/60 border border-[#F5D061]/40 flex items-center justify-between gap-3 shadow-inner">
+        <div id="selected-box-{{ nom.id }}" class="hidden mb-4 p-4 rounded-md bg-paper border border-terracotta/40 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#FDE68A] to-[#F5D061] text-[#0B1120] font-black flex items-center justify-center text-sm shadow">
+            <div class="w-8 h-8 rounded-md bg-terracotta text-white font-bold flex items-center justify-center text-sm">
               ✓
             </div>
             <div>
-              <div class="text-[10px] font-extrabold uppercase tracking-wider text-[#FDE68A]">Guru Pilihan Anda:</div>
-              <div id="selected-name-{{ nom.id }}" class="text-sm sm:text-base font-black text-white"></div>
+              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">Guru Pilihan Anda:</div>
+              <div id="selected-name-{{ nom.id }}" class="text-sm sm:text-base font-extrabold text-ink"></div>
             </div>
           </div>
           <button type="button"
                   data-change-nom="{{ nom.id }}"
-                  class="px-3 py-1.5 rounded-xl text-xs font-bold text-stone-300 hover:text-white bg-white/10 hover:bg-white/20 transition-all border border-white/10">
+                  class="px-3 py-1.5 rounded-md text-xs font-semibold text-ink bg-white hover:bg-sand transition-colors border border-linen">
             Ganti Pilihan
           </button>
         </div>
 
         <!-- SEARCH ENGINE AUTOCOMPLETE INPUT & DIRECT SELECT DROPDOWN -->
         <div id="search-box-container-{{ nom.id }}" class="relative space-y-2.5">
-          <label class="block text-xs font-bold text-stone-300">
+          <label class="block text-xs font-bold text-ink">
             Cari atau Pilih Guru untuk Nominasi Ini:
           </label>
           <div class="relative">
-            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#F5D061]"><use href="#i-search"></use></svg>
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
             <input type="text"
                    id="search-input-{{ nom.id }}"
                    data-nom-target="{{ nom.id }}"
                    placeholder="Ketik nama atau gelar guru (contoh: Dotman, Budi, S.Pd...)"
                    autocomplete="off"
-                   class="teacher-search-input w-full pl-10 pr-10 py-3 rounded-xl bg-black/60 border border-[#F5D061]/35 text-xs sm:text-sm text-white placeholder-stone-400 focus:outline-none focus:border-[#F5D061] focus:ring-1 focus:ring-[#F5D061] transition-all shadow-inner" />
-            
+                   class="teacher-search-input w-full pl-10 pr-10 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink transition-colors" />
+
             <button type="button"
                     data-clear-search="{{ nom.id }}"
-                    class="btn-clear-search hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white text-sm font-bold">
+                    class="btn-clear-search hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-sm font-bold">
               &times;
             </button>
           </div>
 
-          <!-- Dropdown Results Box (Elevated with solid background and shadow) -->
+          <!-- Dropdown Results Box -->
           <div id="dropdown-{{ nom.id }}"
-               class="teacher-dropdown hidden absolute top-full left-0 right-0 mt-2 max-h-72 overflow-y-auto rounded-2xl bg-[#0F172A] border border-[#F5D061]/60 shadow-[0_25px_60px_rgba(0,0,0,0.95),0_0_35px_rgba(245,208,97,0.22)] py-2 divide-y divide-white/5 z-50">
-            <!-- Results populated by Javascript -->
+               class="teacher-dropdown hidden absolute top-full left-0 right-0 mt-1.5 max-h-72 overflow-y-auto rounded-md bg-white border border-linen shadow-xl py-1 divide-y divide-linen/60 z-50">
           </div>
 
           <!-- Direct Select Dropdown -->
           <div class="pt-0.5 flex flex-col sm:flex-row sm:items-center gap-2">
-            <span class="text-[11px] text-stone-400 shrink-0">Atau pilih langsung dari daftar:</span>
+            <span class="text-[11px] text-muted shrink-0">Atau pilih langsung dari daftar:</span>
             <select id="select-nom-{{ nom.id }}"
                     data-select-nom="{{ nom.id }}"
-                    class="teacher-native-select w-full py-2.5 px-3 rounded-xl bg-black/80 border border-white/20 text-xs text-white focus:outline-none focus:border-[#F5D061] transition-all cursor-pointer">
-              <option value="">-- Buka & Pilih Dari Daftar Semua Guru ({{ teachers|length }} Guru IGS) --</option>
+                    class="teacher-native-select w-full py-2 px-3 rounded-md bg-paper border border-linen text-xs text-ink focus:outline-none focus:border-ink transition-colors cursor-pointer">
+              <option value="">-- Buka &amp; Pilih Dari Daftar Semua Guru ({{ teachers|length }} Guru IGS) --</option>
               {% for t in teachers %}
                 <option value="{{ t }}">{{ loop.index }}. {{ t }}</option>
               {% endfor %}
@@ -282,13 +257,13 @@
     {% endfor %}
 
     <!-- FINAL SUBMISSION BAR -->
-    <div class="rounded-3xl p-6 sm:p-8 border border-[#F5D061]/40 backdrop-blur-xl bg-black/70 shadow-2xl text-center space-y-4 relative z-20">
+    <div class="editorial-card rounded-lg p-6 sm:p-8 text-center space-y-4 relative z-20 border-t-4 border-t-terracotta">
       <div class="max-w-xl mx-auto space-y-2">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
           <span>🏆 Pengumuman Resmi Pemenang Telah Dibuka</span>
         </div>
-        <h3 class="text-xl sm:text-2xl font-black text-white">Masa Voting Telah Selesai</h3>
-        <p class="text-xs text-stone-300">
+        <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Masa Voting Telah Selesai</h3>
+        <p class="text-xs text-umber">
           Rekapitulasi perolehan suara resmi telah rampung. Saksikan daftar 10 guru pemenang Eduvella 2026 melalui tombol di bawah ini:
         </p>
       </div>
@@ -296,33 +271,33 @@
       <div class="pt-2 max-w-md mx-auto">
         <a href="/voting/pemenang"
            id="btn-submit-vote"
-           class="w-full py-4 rounded-2xl font-black text-sm uppercase tracking-wider text-[#0B1120] bg-gradient-to-r from-[#FDE68A] via-[#F5D061] to-[#E5B869] hover:brightness-110 shadow-[0_12px_30px_rgba(245,208,97,0.35)] transition-all hover:scale-[1.02] flex items-center justify-center gap-2 text-center cursor-pointer">
+           class="w-full py-3.5 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors flex items-center justify-center gap-2 text-center cursor-pointer">
           <span>🏆 Lihat Pengumuman Pemenang Voting</span>
           <span>&rarr;</span>
         </a>
       </div>
 
-      <div id="submit-alert" class="hidden max-w-md mx-auto p-3 rounded-xl text-xs font-bold"></div>
+      <div id="submit-alert" class="hidden max-w-md mx-auto p-3 rounded-md text-xs font-bold"></div>
     </div>
   </form>
 
 </div>
 
 <!-- VOTING CLOSED POP-UP MODAL -->
-<div id="modal-voting-closed" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md transition-opacity">
-  <div class="relative w-full max-w-md rounded-3xl p-6 sm:p-8 bg-[#0F172A] border border-[#F5D061]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(245,208,97,0.2)] text-center space-y-5 animate-in fade-in zoom-in duration-200">
-    <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-gradient-to-tr from-[#FDE68A] to-[#F5D061] text-[#0B1120] text-3xl font-black shadow-lg">
+<div id="modal-voting-closed" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
+  <div class="relative w-full max-w-md rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl text-center space-y-5">
+    <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-amber-50 border border-amber-200 text-ochre text-2xl">
       ⏳
     </div>
 
     <div class="space-y-2">
-      <span class="inline-block text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40">
+      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded bg-amber-50 text-ochre border border-amber-200">
         Informasi Panitia Eduvella 2026
       </span>
-      <h3 class="text-2xl font-black text-white leading-tight">
+      <h3 class="text-2xl font-extrabold text-ink leading-tight">
         Masa voting telah usai, nantikan hasilnya!
       </h3>
-      <p class="text-xs text-stone-300 leading-relaxed pt-1">
+      <p class="text-xs text-umber leading-relaxed pt-1">
         Pengumpulan suara apresiasi untuk 10 nominasi guru Ignatius Global School telah resmi ditutup. Terima kasih atas partisipasi seluruh siswa-siswi IGS. Rekapitulasi suara sedang diproses.
       </p>
     </div>
@@ -330,10 +305,10 @@
     <div class="pt-2 flex flex-col gap-2.5">
       <button type="button"
               id="btn-close-modal-closed"
-              class="w-full py-3.5 rounded-xl font-black text-xs uppercase tracking-wider text-[#0B1120] bg-gradient-to-r from-[#FDE68A] via-[#F5D061] to-[#E5B869] hover:brightness-110 shadow-lg transition-all cursor-pointer">
+              class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors cursor-pointer">
         Tutup Pop-Up &times;
       </button>
-      <a href="/event" class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-stone-300 hover:text-white border border-white/15 transition-all text-center">
+      <a href="/event" class="w-full py-2.5 rounded-md font-semibold text-xs uppercase tracking-wider bg-paper hover:bg-sand text-ink border border-linen transition-colors text-center">
         Kembali ke Halaman Event &rarr;
       </a>
     </div>
@@ -341,27 +316,27 @@
 </div>
 
 <!-- SUCCESS MODAL -->
-<div id="modal-success" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-  <div class="relative w-full max-w-lg rounded-3xl p-6 sm:p-8 bg-[#0F172A] border border-[#F5D061]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_40px_rgba(245,208,97,0.2)] text-center space-y-5">
-    <div class="w-16 h-16 rounded-full mx-auto flex items-center justify-center bg-gradient-to-tr from-[#FDE68A] to-[#F5D061] text-[#0B1120] text-3xl font-black shadow-lg">
+<div id="modal-success" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
+  <div class="relative w-full max-w-lg rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl text-center space-y-5">
+    <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-emerald-50 border border-emerald-200 text-emerald-700 text-2xl">
       🎉
     </div>
 
     <div class="space-y-2">
-      <span class="inline-block text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#F5D061]/20 text-[#FDE68A] border border-[#F5D061]/40">
+      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
         Voting Berhasil Dikirim
       </span>
-      <h3 class="text-2xl font-black text-white">Terima Kasih Atas Suara Anda!</h3>
-      <p class="text-xs text-stone-300 leading-relaxed">
+      <h3 class="text-2xl font-extrabold text-ink">Terima Kasih Atas Suara Anda!</h3>
+      <p class="text-xs text-umber leading-relaxed">
         Suara dan apresiasi Anda untuk 10 nominasi guru Ignatius Global School telah sukses tersimpan di database resmi. Terima kasih atas partisipasi Anda!
       </p>
     </div>
 
     <div class="pt-2 flex flex-col sm:flex-row gap-3">
-      <a href="/event" class="w-full py-3 rounded-xl font-bold text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/20 transition-all text-center">
+      <a href="/event" class="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider bg-paper hover:bg-sand text-ink border border-linen transition-colors text-center">
         Kembali ke Halaman Event
       </a>
-      <a href="/" class="w-full py-3 rounded-xl font-black text-xs uppercase tracking-wider bg-gradient-to-r from-[#FDE68A] via-[#F5D061] to-[#E5B869] text-[#0B1120] hover:brightness-110 transition-all text-center">
+      <a href="/" class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider bg-terracotta hover:bg-terracottaDark text-white transition-colors text-center">
         Menuju Beranda
       </a>
     </div>
@@ -369,66 +344,62 @@
 </div>
 
 <!-- MODAL ROSTER SEMUA GURU IGS -->
-<div id="modal-all-teachers" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md">
-  <div class="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-3xl bg-[#0F172A] border border-[#F5D061]/50 shadow-[0_25px_60px_rgba(0,0,0,0.9),0_0_45px_rgba(245,208,97,0.2)] overflow-hidden">
-    
-    <!-- Modal Header -->
-    <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between gap-3 bg-slate-900/90">
+<div id="modal-all-teachers" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-ink/50 backdrop-blur-sm">
+  <div class="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-lg bg-white border border-linen shadow-xl overflow-hidden">
+
+    <div class="p-5 sm:p-6 border-b border-linen flex items-center justify-between gap-3 bg-paper">
       <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#F5D061]/15 text-[#FDE68A] border border-[#F5D061]/35">
-          <span>📚 Roster Resmi</span>
+        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
+          Roster Resmi
         </div>
-        <h3 class="text-lg sm:text-2xl font-black text-white mt-1">
+        <h3 class="text-lg sm:text-2xl font-extrabold text-ink mt-0.5">
           Daftar Guru Ignatius Global School ({{ teachers|length }} Guru)
         </h3>
-        <p class="text-xs text-stone-300">
+        <p class="text-xs text-umber">
           Daftar seluruh bapak dan ibu guru IGS terdata untuk nominasi Eduvella 2026.
         </p>
       </div>
       <button type="button"
               id="btn-close-all-teachers"
-              class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center text-lg font-bold transition-all shrink-0">
+              class="w-9 h-9 rounded-md bg-white hover:bg-sand text-ink border border-linen flex items-center justify-center text-lg font-bold transition-colors shrink-0">
         &times;
       </button>
     </div>
 
-    <!-- Modal Search Filter -->
-    <div class="p-4 border-b border-white/10 bg-black/40">
+    <div class="p-4 border-b border-linen bg-white">
       <div class="relative">
-        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#F5D061]"><use href="#i-search"></use></svg>
+        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
         <input type="text"
                id="modal-teacher-search"
                placeholder="Cari nama guru di modal ini..."
-               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/70 border border-white/20 text-xs sm:text-sm text-white placeholder-stone-400 focus:outline-none focus:border-[#F5D061]" />
+               class="w-full pl-10 pr-4 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink" />
       </div>
     </div>
 
-    <!-- Modal List Body -->
-    <div id="modal-teacher-list" class="p-4 sm:p-6 overflow-y-auto space-y-1 divide-y divide-white/5 text-xs sm:text-sm">
+    <div id="modal-teacher-list" class="p-4 sm:p-6 overflow-y-auto text-xs sm:text-sm">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="modal-teacher-grid">
         {% for t in teachers %}
-        <div class="modal-teacher-item p-2.5 rounded-xl bg-white/5 hover:bg-[#F5D061]/15 border border-white/5 hover:border-[#F5D061]/30 transition-all flex items-center gap-2.5">
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-black/60 text-[#FDE68A] shrink-0 border border-white/10">
+        <div class="modal-teacher-item p-2.5 rounded-md bg-paper hover:bg-sand border border-linen transition-colors flex items-center gap-2.5">
+          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white text-terracotta shrink-0 border border-linen">
             {{ loop.index }}
           </span>
-          <span class="text-stone-200 font-medium teacher-label">{{ t }}</span>
+          <span class="text-ink font-medium teacher-label">{{ t }}</span>
         </div>
         {% endfor %}
       </div>
     </div>
 
-    <!-- Modal Footer -->
-    <div class="p-4 border-t border-white/10 bg-slate-900/90 text-right">
+    <div class="p-4 border-t border-linen bg-paper text-right">
       <button type="button"
               id="btn-close-all-teachers-bottom"
-              class="px-5 py-2.5 rounded-xl bg-[#F5D061] hover:bg-[#FDE68A] text-[#0B1120] text-xs font-black uppercase tracking-wider transition-all">
+              class="px-5 py-2.5 rounded-md bg-ink hover:bg-terracotta text-white text-xs font-bold uppercase tracking-wider transition-colors">
         Tutup
       </button>
     </div>
   </div>
 </div>
 
-<!-- EMBEDDED MASTER DATA (201 GURU & 10 NOMINASI) -->
+<!-- EMBEDDED MASTER DATA -->
 <script id="teachers-data" type="application/json">{{ teachers | tojson | safe }}</script>
 <script id="nominations-data" type="application/json">{{ nominations | tojson | safe }}</script>
 <script id="auth-initial-data" type="application/json">
@@ -440,45 +411,21 @@ document.addEventListener("DOMContentLoaded", function() {
   const teachers = JSON.parse(document.getElementById("teachers-data").textContent || "[]");
   const nominations = JSON.parse(document.getElementById("nominations-data").textContent || "[]");
   const initialAuth = JSON.parse(document.getElementById("auth-initial-data").textContent || "{}");
-  
+
   const SCHOOL_DOMAIN = initialAuth.school_domain || "students.ignatiusglobal.sch.id";
   let currentUser = initialAuth.current_user || null;
   let userHasVoted = Boolean(initialAuth.has_voted);
 
-  // Voter Elements
   const inputVoterName = document.getElementById("input-voter-name");
   const voterStatusAlert = document.getElementById("voter-status-alert");
   const btnSubmit = document.getElementById("btn-submit-vote");
 
-  // 1. Device Fingerprint Generator
-  function getDeviceFingerprint() {
-    try {
-      const parts = [
-        navigator.userAgent || "",
-        screen.width + "x" + screen.height,
-        screen.colorDepth,
-        new Date().getTimezoneOffset(),
-        navigator.language || ""
-      ];
-      let hash = 0;
-      const str = parts.join("|");
-      for (let i = 0; i < str.length; i++) {
-        hash = ((hash << 5) - hash) + str.charCodeAt(i);
-        hash |= 0;
-      }
-      return "FP-" + Math.abs(hash).toString(16);
-    } catch (e) {
-      return "FP-FALLBACK";
-    }
-  }
-
-  // Cek apakah browser / perangkat ini sudah pernah voting
   if (userHasVoted || localStorage.getItem("eduvella_voted_flag") === "true") {
     userHasVoted = true;
     const prevName = localStorage.getItem("eduvella_voted_user") || "";
     if (voterStatusAlert) {
       voterStatusAlert.classList.remove("hidden");
-      voterStatusAlert.className = "p-3.5 rounded-xl text-xs font-bold bg-amber-950/70 text-amber-300 border border-amber-500/40";
+      voterStatusAlert.className = "p-3.5 rounded-md text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200";
       voterStatusAlert.innerHTML = `⚠️ Perangkat ini telah mencatat pengiriman suara${prevName ? ' atas nama <strong>' + prevName + '</strong>' : ''}. Setiap orang hanya berhak memberikan 1 kali suara!`;
     }
     if (inputVoterName && prevName) {
@@ -491,7 +438,6 @@ document.addEventListener("DOMContentLoaded", function() {
     }
   }
 
-  // Realtime Check Nama Pemilih di Database
   let nameCheckTimer = null;
   if (inputVoterName && !userHasVoted) {
     inputVoterName.addEventListener("input", function() {
@@ -517,16 +463,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function showVoterAlert(msg, type) {
     if (!voterStatusAlert) return;
-    voterStatusAlert.classList.remove("hidden", "bg-emerald-950/70", "text-emerald-300", "border-emerald-500/40", "bg-rose-950/70", "text-rose-300", "border-rose-500/40", "border");
+    voterStatusAlert.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-rose-50", "text-rose-800", "border-rose-200", "border");
     if (type === "success") {
-      voterStatusAlert.classList.add("bg-emerald-950/70", "text-emerald-300", "border-emerald-500/40", "border");
+      voterStatusAlert.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200", "border");
     } else {
-      voterStatusAlert.classList.add("bg-rose-950/70", "text-rose-300", "border-rose-500/40", "border");
+      voterStatusAlert.classList.add("bg-rose-50", "text-rose-800", "border-rose-200", "border");
     }
     voterStatusAlert.innerText = msg;
   }
 
-  // 2. Search Engine & Selection for Each Nomination
   nominations.forEach(function(nom) {
     const nomId = nom.id;
     const cardEl = document.getElementById("nom-card-" + nomId);
@@ -554,10 +499,10 @@ document.addEventListener("DOMContentLoaded", function() {
     function renderTeachers(query) {
       const q = (query || "").trim().toLowerCase();
       dropdown.innerHTML = "";
-      
+
       let matches = [];
       if (!q) {
-        matches = teachers; // Tampilkan seluruh guru IGS terdata
+        matches = teachers;
       } else {
         matches = teachers.filter(function(t) {
           return t.toLowerCase().includes(q);
@@ -566,7 +511,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
       if (matches.length === 0) {
         const noRes = document.createElement("div");
-        noRes.className = "p-4 text-xs text-stone-400 text-center";
+        noRes.className = "p-4 text-xs text-muted text-center";
         noRes.innerText = "Tidak ada nama guru yang cocok dengan '" + query + "'";
         dropdown.appendChild(noRes);
         dropdown.classList.remove("hidden");
@@ -575,22 +520,22 @@ document.addEventListener("DOMContentLoaded", function() {
 
       if (!q) {
         const headerInfo = document.createElement("div");
-        headerInfo.className = "px-4 py-2 text-[11px] font-bold text-[#FDE68A] bg-white/5 border-b border-white/10 flex items-center justify-between sticky top-0 bg-[#0F172A] z-10";
-        headerInfo.innerHTML = `<span>Daftar Guru IGS (${teachers.length} Guru)</span><span class="text-stone-400 font-normal">Scroll ke bawah untuk nama lain &darr;</span>`;
+        headerInfo.className = "px-4 py-2 text-[11px] font-bold text-ink bg-paper border-b border-linen flex items-center justify-between sticky top-0 z-10";
+        headerInfo.innerHTML = `<span>Daftar Guru IGS (${teachers.length} Guru)</span><span class="text-muted font-normal">Scroll ke bawah &darr;</span>`;
         dropdown.appendChild(headerInfo);
       }
 
       matches.forEach(function(teacher) {
         const item = document.createElement("button");
         item.type = "button";
-        item.className = "w-full text-left px-4 py-3 text-xs sm:text-sm text-stone-200 hover:text-white hover:bg-[#F5D061]/15 transition-all flex items-center justify-between group";
-        
+        item.className = "w-full text-left px-4 py-2.5 text-xs sm:text-sm text-ink hover:bg-paper transition-colors flex items-center justify-between group";
+
         if (q) {
           const regex = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ")", "gi");
-          const highlighted = teacher.replace(regex, "<span class='text-[#FDE68A] font-black bg-[#F5D061]/25 px-1 py-0.5 rounded'>$1</span>");
-          item.innerHTML = `<span class='font-medium'>${highlighted}</span><span class='opacity-0 group-hover:opacity-100 text-[#F5D061] font-bold text-xs bg-black/60 px-2 py-1 rounded-lg border border-[#F5D061]/40'>Pilih &check;</span>`;
+          const highlighted = teacher.replace(regex, "<span class='text-terracotta font-extrabold bg-amber-100 px-1 rounded'>$1</span>");
+          item.innerHTML = `<span class='font-medium'>${highlighted}</span><span class='opacity-0 group-hover:opacity-100 text-terracotta font-bold text-xs bg-white px-2 py-0.5 rounded border border-linen'>Pilih &check;</span>`;
         } else {
-          item.innerHTML = `<span class='font-medium'>${teacher}</span><span class='opacity-0 group-hover:opacity-100 text-[#F5D061] font-bold text-xs bg-black/60 px-2 py-1 rounded-lg border border-[#F5D061]/40'>Pilih &check;</span>`;
+          item.innerHTML = `<span class='font-medium'>${teacher}</span><span class='opacity-0 group-hover:opacity-100 text-terracotta font-bold text-xs bg-white px-2 py-0.5 rounded border border-linen'>Pilih &check;</span>`;
         }
 
         item.addEventListener("click", function() {
@@ -655,7 +600,6 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
 
-    // Change Selection Button
     const changeBtn = selectedBox.querySelector("[data-change-nom]");
     if (changeBtn) {
       changeBtn.addEventListener("click", function() {
@@ -671,7 +615,6 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
 
-    // Close dropdown when clicked outside
     document.addEventListener("click", function(e) {
       if (!searchContainer.contains(e.target)) {
         dropdown.classList.add("hidden");
@@ -683,7 +626,6 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   });
 
-  // 3. Update Progress Bar
   function updateProgress() {
     let filled = 0;
     nominations.forEach(function(nom) {
@@ -696,20 +638,11 @@ document.addEventListener("DOMContentLoaded", function() {
     document.getElementById("progress-bar").style.width = `${percent}%`;
   }
 
-  // 4. Pop-up Masa Voting Telah Usai
   const votingForm = document.getElementById("voting-form");
   const submitAlert = document.getElementById("submit-alert");
 
-  function showVotingClosedPopup() {
-    const modal = document.getElementById("modal-voting-closed");
-    if (modal) {
-      modal.classList.remove("hidden");
-    }
-    showSubmitAlert("Masa voting telah usai, nantikan hasilnya!", "error");
-  }
-
   if (btnSubmit) {
-    btnSubmit.addEventListener("click", function(e) {
+    btnSubmit.addEventListener("click", function() {
       window.location.href = "/voting/pemenang";
     });
   }
@@ -740,16 +673,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
   function showSubmitAlert(msg, type) {
     if (!submitAlert) return;
-    submitAlert.classList.remove("hidden", "bg-emerald-950/70", "text-emerald-300", "border-emerald-500/50", "bg-rose-950/70", "text-rose-300", "border-rose-500/50", "border");
+    submitAlert.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-rose-50", "text-rose-800", "border-rose-200", "border");
     if (type === "success") {
-      submitAlert.classList.add("bg-emerald-950/70", "text-emerald-300", "border-emerald-500/50", "border");
+      submitAlert.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200", "border");
     } else {
-      submitAlert.classList.add("bg-rose-950/70", "text-rose-300", "border-rose-500/50", "border");
+      submitAlert.classList.add("bg-rose-50", "text-rose-800", "border-rose-200", "border");
     }
     submitAlert.innerText = msg;
   }
 
-  // 5. Modal Roster Seluruh Guru IGS
   const btnOpenRoster = document.getElementById("btn-open-teacher-roster");
   const modalAllTeachers = document.getElementById("modal-all-teachers");
   const btnCloseAllTeachers = document.getElementById("btn-close-all-teachers");

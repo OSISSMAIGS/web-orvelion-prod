@@ -165,7 +165,7 @@ function initCabinets() {
       list.innerHTML = cab.achievements
       .map(
         (item) =>
-          `<div class="relative"><div class="absolute -left-4 top-1.5 w-3 h-3 rounded-full bg-[#FD8C5A] border-2 border-[#161210]"></div><div class="p-3 rounded-xl bg-[#1c1714]/80 border border-[rgba(253,140,90,0.15)] text-xs text-[#fdb18f]/85">${item}</div></div>`
+          `<div class="relative"><div class="absolute -left-4 top-1.5 w-2.5 h-2.5 rounded-full bg-terracotta border-2 border-paper"></div><div class="p-3 rounded-md bg-paper border border-linen text-xs text-umber">${item}</div></div>`
       )
       .join("");
     }
@@ -328,9 +328,9 @@ function initNordelia() {
       activeCategory = cat;
 
       document.querySelectorAll(".cat-pill").forEach(function (p) {
-        p.className = "cat-pill px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap bg-stone-900/80 text-stone-300 hover:text-white border border-white/10";
+        p.className = "cat-pill px-4 py-2 rounded-md text-xs font-semibold whitespace-nowrap bg-paper text-umber hover:text-ink border border-linen";
       });
-      pill.className = "cat-pill is-active px-4 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap bg-gradient-to-r from-[#FDE68A] via-[#F5D061] to-[#E5B869] text-[#0B1120] font-black";
+      pill.className = "cat-pill is-active px-4 py-2 rounded-md text-xs font-bold whitespace-nowrap bg-ink text-white border border-ink";
 
       if (currentCategoryName) {
         currentCategoryName.textContent = cat === "semua" ? "Semua Kategori" : cat.toUpperCase();
@@ -380,14 +380,14 @@ function initNordelia() {
     if (isOlimp) {
       const rem = (typeof c.remaining_quota === "number") ? c.remaining_quota : Math.max(0, 20 - regCount);
       const isFull = rem <= 0 || !!c.is_full;
-      quotaDisplay = `<span class="${isFull ? 'text-rose-400' : 'text-amber-300'} font-bold">${isFull ? 'Kuota Penuh (20/20)' : 'Sisa ' + rem + ' dari 20 Kuota'}</span>`;
+      quotaDisplay = `<span class="${isFull ? 'text-rose-700' : 'text-ochre'} font-bold">${isFull ? 'Kuota Penuh (20/20)' : 'Sisa ' + rem + ' dari 20 Kuota'}</span>`;
     } else {
-      quotaDisplay = `<span class="text-emerald-400 font-bold">Kuota Terbuka</span>`;
+      quotaDisplay = `<span class="text-emerald-700 font-bold">Kuota Terbuka</span>`;
     }
 
     let minMaxDisplay = "";
     if (isOlimp) {
-      minMaxDisplay = `<span class="text-amber-300 font-bold">Maks. 20 Peserta</span>`;
+      minMaxDisplay = `<span class="text-ochre font-bold">Maks. 20 Peserta</span>`;
     }
 
     const isTeam = !!(c.is_team || c.isTeam);
@@ -396,11 +396,11 @@ function initNordelia() {
 
     formRuleBox.innerHTML = `
       <div class="flex items-center justify-between mb-1">
-        <span class="text-stone-400">Lokasi: ${c.tempat || '-'}</span>
+        <span class="text-umber">Lokasi: ${c.tempat || '-'}</span>
         ${minMaxDisplay}
       </div>
-      <div class="flex items-center justify-between py-1 my-1 border-t border-b border-white/10 text-[11px]">
-        <span class="text-stone-300">${labelText} <strong class="text-white" id="modal-live-reg-count">${regCount} ${unitText}</strong></span>
+      <div class="flex items-center justify-between py-1 my-1 border-t border-b border-linen text-[11px]">
+        <span class="text-umber">${labelText} <strong class="text-ink" id="modal-live-reg-count">${regCount} ${unitText}</strong></span>
         <span id="modal-live-quota-wrapper">${quotaDisplay}</span>
       </div>
     `;
@@ -409,18 +409,16 @@ function initNordelia() {
     const juknisUrl = c.juknis_url || ((c.id === 'ai' || c.id === 'olimpiade-ai') ? 'https://drive.google.com/drive/folders/1QjuO7vX9MhtvZt92LAbHpCFfwKd3IPGF?usp=drive_link' : '');
     if (juknisUrl) {
       formRuleBox.innerHTML += `
-        <div class="mt-2.5 pt-2 border-t border-white/10">
-          <a href="${juknisUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#FDE68A] bg-white/[0.06] hover:bg-white/[0.12] border border-[#F5D061]/35 hover:border-[#F5D061]/70 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01]">
-            <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
+        <div class="mt-2.5 pt-2 border-t border-linen">
+          <a href="${juknisUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
             <span>Lihat Ketentuan & Juknis Lengkap</span>
           </a>
         </div>
       `;
     } else if (hasKetentuan) {
       formRuleBox.innerHTML += `
-        <div class="mt-2.5 pt-2 border-t border-white/10">
-          <button type="button" id="btn-open-juknis-from-reg" class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#FDE68A] bg-white/[0.06] hover:bg-white/[0.12] border border-[#F5D061]/35 hover:border-[#F5D061]/70 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01]">
-            <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
+        <div class="mt-2.5 pt-2 border-t border-linen">
+          <button type="button" id="btn-open-juknis-from-reg" class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
             <span>Lihat Ketentuan & Juknis Lengkap</span>
           </button>
         </div>
@@ -450,9 +448,9 @@ function initNordelia() {
           if (live.is_limited) {
             const isFull = live.is_full;
             const rem = live.remaining_quota != null ? live.remaining_quota : Math.max(0, 20 - live.count);
-            qWrap.innerHTML = `<span class="${isFull ? 'text-rose-400' : 'text-[#FF7A00]'} font-bold">${isFull ? 'Kuota Penuh (20/20)' : 'Sisa ' + rem + ' dari 20 Kuota'}</span>`;
+            qWrap.innerHTML = `<span class="${isFull ? 'text-rose-700' : 'text-ochre'} font-bold">${isFull ? 'Kuota Penuh (20/20)' : 'Sisa ' + rem + ' dari 20 Kuota'}</span>`;
           } else {
-            qWrap.innerHTML = `<span class="text-white font-bold">Kuota Terbuka</span>`;
+            qWrap.innerHTML = `<span class="text-ink font-bold">Kuota Terbuka</span>`;
           }
         }
         if (live.is_full) {
@@ -473,13 +471,13 @@ function initNordelia() {
     let html = "";
     fmt.fields.forEach(field => {
       if (field.type === "select") {
-        const opts = (field.options || []).map(o => `<option value="${o}" class="bg-stone-900 text-white">${o}</option>`).join("");
+        const opts = (field.options || []).map(o => `<option value="${o}" class="bg-white text-ink">${o}</option>`).join("");
         html += `
           <div>
-            <label class="block text-xs font-bold text-stone-200 mb-1">${field.label} ${field.required ? '<span class="text-rose-400">*</span>' : ''}</label>
+            <label class="block text-xs font-bold text-ink mb-1">${field.label} ${field.required ? '<span class="text-rose-700">*</span>' : ''}</label>
             <select name="${field.name}" ${field.required ? 'required' : ''}
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-white/20 text-xs text-white focus:outline-none focus:border-[#38BDF8]">
-              <option value="" disabled selected class="text-stone-500">${field.placeholder || '-- Pilih --'}</option>
+                    class="w-full px-3.5 py-2.5 rounded-md bg-paper border border-linen text-xs text-ink focus:outline-none focus:border-ink">
+              <option value="" disabled selected class="text-muted">${field.placeholder || '-- Pilih --'}</option>
               ${opts}
             </select>
           </div>
@@ -487,17 +485,17 @@ function initNordelia() {
       } else if (field.type === "textarea") {
         html += `
           <div>
-            <label class="block text-xs font-bold text-stone-200 mb-1">${field.label} ${field.required ? '<span class="text-rose-400">*</span>' : ''}</label>
+            <label class="block text-xs font-bold text-ink mb-1">${field.label} ${field.required ? '<span class="text-rose-700">*</span>' : ''}</label>
             <textarea name="${field.name}" ${field.required ? 'required' : ''} placeholder="${field.placeholder}" rows="3"
-                      class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-white/20 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#38BDF8]"></textarea>
+                      class="w-full px-3.5 py-2.5 rounded-md bg-paper border border-linen text-xs text-ink placeholder-muted focus:outline-none focus:border-ink"></textarea>
           </div>
         `;
       } else {
         html += `
           <div>
-            <label class="block text-xs font-bold text-stone-200 mb-1">${field.label} ${field.required ? '<span class="text-rose-400">*</span>' : ''}</label>
+            <label class="block text-xs font-bold text-ink mb-1">${field.label} ${field.required ? '<span class="text-rose-700">*</span>' : ''}</label>
             <input type="${field.type}" name="${field.name}" ${field.required ? 'required' : ''} placeholder="${field.placeholder}"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-stone-900 border border-white/20 text-xs text-white placeholder-stone-500 focus:outline-none focus:border-[#38BDF8]" />
+                   class="w-full px-3.5 py-2.5 rounded-md bg-paper border border-linen text-xs text-ink placeholder-muted focus:outline-none focus:border-ink" />
           </div>
         `;
       }
@@ -550,23 +548,23 @@ function initNordelia() {
   function updateJurusanUI() {
     if (badgeJurusan) {
       if (currentJurusan === "ipa") {
-        badgeJurusan.textContent = "🔬 Kelas IPA";
-        badgeJurusan.className = "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#38BDF8]/20 text-[#38BDF8] border border-[#38BDF8]/40";
+        badgeJurusan.textContent = "Kelas IPA";
+        badgeJurusan.className = "px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-800 border border-sky-200";
       } else if (currentJurusan === "ips") {
-        badgeJurusan.textContent = "📚 Kelas IPS";
-        badgeJurusan.className = "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#FBBF24]/20 text-[#FBBF24] border border-[#FBBF24]/40";
+        badgeJurusan.textContent = "Kelas IPS";
+        badgeJurusan.className = "px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200";
       } else {
         badgeJurusan.textContent = "Semua Kelas";
-        badgeJurusan.className = "px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/10 text-stone-300";
+        badgeJurusan.className = "px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-paper text-umber border border-linen";
       }
     }
 
     jurusanFilterBtns.forEach(btn => {
       const val = btn.getAttribute("data-jurusan-filter");
       if ((val === "all" && !currentJurusan) || val === currentJurusan) {
-        btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-white/20 border-white/40 text-white shadow-sm";
+        btn.className = "px-3.5 py-1.5 rounded-md text-xs font-bold border transition-colors bg-ink border-ink text-white";
       } else {
-        btn.className = "px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-all bg-black/40 border-white/15 text-stone-300 hover:text-white";
+        btn.className = "px-3.5 py-1.5 rounded-md text-xs font-semibold border transition-colors bg-paper border-linen text-umber hover:text-ink";
       }
     });
 
@@ -575,9 +573,9 @@ function initNordelia() {
       const isOsn = card.getAttribute("data-is-osn") === "true";
       const osnType = card.getAttribute("data-osn-type");
       if (currentJurusan === "ips" && isOsn && osnType === "ipa-only") {
-        card.classList.add("opacity-60", "border-amber-500/30");
+        card.classList.add("opacity-60", "border-amber-300");
       } else {
-        card.classList.remove("opacity-60", "border-amber-500/30");
+        card.classList.remove("opacity-60", "border-amber-300");
       }
     });
   }
@@ -804,12 +802,12 @@ function initNordelia() {
         }
 
       } else {
-        formAlert.className = "p-3 rounded-xl mb-4 text-xs font-bold bg-rose-950/80 text-rose-300 border border-rose-500/40";
-        formAlert.textContent = data.error || "Gagal memproses pendaftaran. Silakan coba lagi.";
-        formAlert.classList.remove("hidden");
-      }
+      formAlert.className = "p-3 rounded-md mb-4 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200";
+      formAlert.textContent = data.error || "Gagal memproses pendaftaran. Silakan coba lagi.";
+      formAlert.classList.remove("hidden");
+    }
     } catch (err) {
-      formAlert.className = "p-3 rounded-xl mb-4 text-xs font-bold bg-rose-950/80 text-rose-300 border border-rose-500/40";
+      formAlert.className = "p-3 rounded-md mb-4 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200";
       formAlert.textContent = "Terjadi kesalahan jaringan: " + err.message;
       formAlert.classList.remove("hidden");
     } finally {
@@ -840,9 +838,9 @@ function initNordelia() {
         if (ketentuanCategoryBadge) ketentuanCategoryBadge.textContent = cb.category ? cb.category.toUpperCase() : "LOMBA";
         if (ketentuanMetaBox) {
           ketentuanMetaBox.innerHTML = `
-            <div class="text-xs text-stone-300">
-              <strong>Lokasi:</strong> ${cb.tempat || '-'}<br>
-              <strong>PIC:</strong> ${cb.pic || '-'}
+            <div class="text-xs text-umber">
+              <strong class="text-ink">Lokasi:</strong> ${cb.tempat || '-'}<br>
+              <strong class="text-ink">PIC:</strong> ${cb.pic || '-'}
             </div>
           `;
         }
@@ -869,15 +867,15 @@ function initNordelia() {
 
     let metaHtml = `
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-        ${k.tema ? `<div><span class="text-stone-400">Tema:</span> <strong class="text-[#FDE68A]">${k.tema}</strong></div>` : ''}
-        ${k.biaya ? `<div><span class="text-stone-400">Biaya:</span> <strong class="text-emerald-400">${k.biaya}</strong></div>` : ''}
-        ${k.deadline ? `<div><span class="text-stone-400">Jadwal:</span> <strong class="text-stone-200">${k.deadline}</strong></div>` : ''}
-        ${k.durasi ? `<div><span class="text-stone-400">Durasi:</span> <strong class="text-sky-300">${k.durasi}</strong></div>` : ''}
+        ${k.tema ? `<div><span class="text-muted">Tema:</span> <strong class="text-ink">${k.tema}</strong></div>` : ''}
+        ${k.biaya ? `<div><span class="text-muted">Biaya:</span> <strong class="text-emerald-800">${k.biaya}</strong></div>` : ''}
+        ${k.deadline ? `<div><span class="text-muted">Jadwal:</span> <strong class="text-ink">${k.deadline}</strong></div>` : ''}
+        ${k.durasi ? `<div><span class="text-muted">Durasi:</span> <strong class="text-sky-800">${k.durasi}</strong></div>` : ''}
       </div>
       ${k.contact_person ? `
-        <div class="mt-3 pt-2 border-t border-white/10 flex items-center justify-between text-xs">
-          <span class="text-stone-400">Narahubung: <strong class="text-stone-200">${k.contact_person.name}</strong></span>
-          ${k.contact_person.wa_url ? `<a href="${k.contact_person.wa_url}" target="_blank" class="px-2.5 py-1 rounded-lg bg-[#06C755]/20 text-[#06C755] border border-[#06C755]/30 font-bold hover:bg-[#06C755]/30">Chat &rarr;</a>` : ''}
+        <div class="mt-3 pt-2 border-t border-linen flex items-center justify-between text-xs">
+          <span class="text-umber">Narahubung: <strong class="text-ink">${k.contact_person.name}</strong></span>
+          ${k.contact_person.wa_url ? `<a href="${k.contact_person.wa_url}" target="_blank" class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100">Chat &rarr;</a>` : ''}
         </div>
       ` : ''}
     `;
@@ -886,18 +884,18 @@ function initNordelia() {
     let secHtml = "";
     (k.sections || []).forEach(sec => {
       secHtml += `
-        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+        <div class="p-4 sm:p-5 rounded-md bg-paper border border-linen space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#F5D061]"></span>
+            <h4 class="text-sm font-bold text-ink flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
               ${sec.heading}
             </h4>
-            ${sec.badge ? `<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-[#FDE68A] font-semibold border border-white/10">${sec.badge}</span>` : ''}
+            ${sec.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-white text-umber font-mono font-semibold border border-linen">${sec.badge}</span>` : ''}
           </div>
-          <ul class="space-y-2 pl-1 text-xs text-stone-300">
+          <ul class="space-y-1.5 pl-1 text-xs text-umber">
             ${sec.items.map(item => `
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#FDE68A] mt-1 shrink-0">✦</span>
+              <li class="flex items-start gap-2">
+                <span class="text-terracotta font-bold shrink-0">·</span>
                 <span class="leading-relaxed">${item}</span>
               </li>
             `).join('')}

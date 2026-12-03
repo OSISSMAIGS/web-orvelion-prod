@@ -1,77 +1,67 @@
-<!-- ========================================================================= -->
 <!-- MODAL KETENTUAN & JUKNIS LOMBA LENGKAP -->
-<!-- ========================================================================= -->
-<div id="modal-ketentuan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-  <div class="relative w-full max-w-2xl rounded-3xl p-6 sm:p-8 bg-[#0F172A] border border-[#F5D061]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85),0_0_35px_rgba(245,208,97,0.15)] max-h-[92vh] overflow-y-auto shadow-2xl">
-    
-    <button type="button" id="btn-close-ketentuan-modal" class="absolute top-5 right-5 p-2 rounded-full bg-white/10 text-stone-300 hover:text-white" aria-label="Tutup">
-      <svg class="w-5 h-5"><use href="#i-x"></use></svg>
+<div id="modal-ketentuan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
+  <div class="relative w-full max-w-2xl rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl max-h-[92vh] overflow-y-auto">
+
+    <button type="button" id="btn-close-ketentuan-modal" class="absolute top-5 right-5 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen" aria-label="Tutup">
+      <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
     <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-gradient-to-tr from-[#38BDF8] via-[#FDE68A] to-[#F5D061] text-[#0B1120] font-black">
+      <div class="w-10 h-10 rounded-md flex items-center justify-center bg-amber-50 border border-amber-200 text-ochre">
         <svg class="w-5 h-5"><use href="#i-trophy"></use></svg>
       </div>
       <div>
-        <span id="ketentuan-category-badge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 text-[#FBBF24]">
-          Petunjuk Teknis & Ketentuan
+        <span id="ketentuan-category-badge" class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sand text-umber border border-linen">
+          Petunjuk Teknis &amp; Ketentuan
         </span>
-        <h3 id="ketentuan-modal-title" class="text-xl sm:text-2xl font-black text-white">Ketentuan Lomba</h3>
+        <h3 id="ketentuan-modal-title" class="text-xl sm:text-2xl font-extrabold text-ink mt-1">Ketentuan Lomba</h3>
       </div>
     </div>
 
-    <!-- Highlight Meta Box: Tema, Deadline, Biaya -->
-    <div id="ketentuan-meta-box" class="p-4 rounded-2xl bg-black/50 border border-white/10 space-y-2 mb-5">
-      <!-- Injected dynamically -->
+    <!-- Highlight Meta Box -->
+    <div id="ketentuan-meta-box" class="p-4 rounded-md bg-paper border border-linen space-y-2 mb-5">
     </div>
 
-    <!-- Sections (Peserta, Karya, Pengumpulan, dsb.) -->
+    <!-- Sections -->
     <div id="ketentuan-sections-container" class="space-y-4 mb-6">
-      <!-- Injected dynamically -->
     </div>
 
     <!-- Bottom Actions -->
-    <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div id="ketentuan-modal-email-notice" class="hidden text-[11px] text-amber-200/95 font-medium flex items-center gap-1.5 text-center sm:text-left">
-        <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 16v-4m0-4h.01"/></svg>
+    <div class="pt-4 border-t border-linen flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="ketentuan-modal-email-notice" class="hidden text-[11px] text-amber-900 font-medium flex items-center gap-1.5 text-center sm:text-left">
+        <svg class="w-3.5 h-3.5 text-ochre shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M12 16v-4m0-4h.01"/></svg>
         <span>Gunakan akun email resmi sekolah untuk mendaftar.</span>
       </div>
-      <div class="flex flex-col sm:flex-row items-center justify-end gap-3 w-full sm:w-auto">
-        <button type="button" id="btn-close-ketentuan-footer" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-stone-300 bg-white/10 hover:bg-white/15 hover:text-white transition-colors">
+      <div class="flex flex-col sm:flex-row items-center justify-end gap-2.5 w-full sm:w-auto">
+        <button type="button" id="btn-close-ketentuan-footer" class="w-full sm:w-auto px-4 py-2.5 rounded-md text-xs font-semibold text-umber bg-paper hover:bg-sand border border-linen transition-colors">
           Tutup
         </button>
         <a id="ketentuan-modal-juknis-btn"
            href="#"
            target="_blank"
            rel="noopener noreferrer"
-           class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-[#FDE68A] bg-white/[0.06] hover:bg-white/[0.12] border border-[#F5D061]/35 hover:border-[#F5D061]/70 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01]">
-          <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
-          <span>Lihat Ketentuan & Juknis Lengkap</span>
+           class="hidden w-full sm:w-auto px-4 py-2.5 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
+          <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
+          <svg class="w-3.5 h-3.5 text-terracotta"><use href="#i-external"></use></svg>
         </a>
         <a id="ketentuan-modal-line-btn"
            href="#"
            target="_blank"
            rel="noopener noreferrer"
-           class="hidden w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-[#06C755] hover:bg-[#05b34c] shadow-sm hover:scale-[1.01] transition-all flex items-center justify-center gap-2">
+           class="hidden w-full sm:w-auto px-4 py-2.5 rounded-md text-xs font-bold text-white bg-[#06C755] hover:bg-[#05b34c] transition-colors flex items-center justify-center gap-2">
           <svg class="w-4 h-4 text-white"><use href="#i-message"></use></svg>
           <span>Grup LINE Peserta &rarr;</span>
         </a>
         <button type="button"
                 id="ketentuan-modal-closed-btn"
-                class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-rose-300 bg-rose-950/50 hover:bg-rose-900/60 border border-rose-500/40 hover:border-rose-400 shadow-sm transition-all flex items-center justify-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-rose-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                class="w-full sm:w-auto px-4 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors flex items-center justify-center gap-1.5">
+          <svg class="w-3.5 h-3.5 text-rose-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span>Pendaftaran Ditutup</span>
         </button>
-        <a id="ketentuan-modal-gform-btn"
-           href="#"
-           class="hidden">
-        </a>
-        <button type="button"
-                id="ketentuan-modal-inapp-reg-btn"
-                class="hidden">
-        </button>
+        <a id="ketentuan-modal-gform-btn" href="#" class="hidden"></a>
+        <button type="button" id="ketentuan-modal-inapp-reg-btn" class="hidden"></button>
       </div>
     </div>
 

@@ -1,125 +1,91 @@
 {% extends "base.html" %}
 {% block title %}{{ category.name }} | Nordelia 2026 | {{ site.name }}{% endblock %}
 {% block content %}
-<!-- Ambient Luxury Aurora Mesh Gradient (Soft Gold, Celestial Sky, Soft Rose - Identik dengan Beranda Nordelia) -->
-<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-35">
-  <div class="absolute -top-40 -left-40 w-[650px] h-[650px] rounded-full blur-[140px]" style="background: radial-gradient(circle, #38BDF8 0%, rgba(56,189,248,0) 70%);"></div>
-  <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[750px] h-[550px] rounded-full blur-[160px]" style="background: radial-gradient(circle, #F5D061 0%, rgba(245,208,97,0) 70%);"></div>
-  <div class="absolute -top-32 -right-32 w-[650px] h-[650px] rounded-full blur-[140px]" style="background: radial-gradient(circle, #FDE68A 0%, rgba(253,230,138,0) 70%);"></div>
-  <div class="absolute bottom-10 right-1/4 w-[550px] h-[550px] rounded-full blur-[150px]" style="background: radial-gradient(circle, #FDA4AF 0%, rgba(253,164,175,0) 70%);"></div>
-</div>
-
-<!-- Floating Ambient Star Dust Sparkles -->
-<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none opacity-25">
-  <div class="absolute top-24 left-[15%] text-[#FDE68A] text-lg animate-pulse">✨</div>
-  <div class="absolute top-48 right-[20%] text-[#38BDF8] text-base animate-pulse" style="animation-delay: 1s;">✦</div>
-  <div class="absolute top-[60%] left-[8%] text-[#F5D061] text-xl animate-pulse" style="animation-delay: 2s;">★</div>
-  <div class="absolute top-[40%] right-[10%] text-[#FDA4AF] text-sm animate-pulse" style="animation-delay: 1.5s;">✨</div>
-  <div class="absolute bottom-32 left-[25%] text-[#FDE68A] text-base animate-pulse" style="animation-delay: 2.5s;">✦</div>
-</div>
-
-<div class="relative z-10">
-  <!-- HEADER COVER BANNER (Persis Tampilan Banner Google Form) -->
-  <section class="relative pt-6 pb-6">
+<div>
+  <!-- HEADER COVER BANNER -->
+  <section class="pt-6 pb-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Clean Breadcrumb -->
+
+      <!-- Breadcrumb -->
       <div class="flex items-center gap-2 mb-4 text-xs">
-        <a href="/nordelia" class="inline-flex items-center gap-1.5 text-stone-300 hover:text-[#FDE68A] transition-colors font-bold px-3 py-1 rounded-full bg-black/50 border border-white/10 shadow-sm">
+        <a href="/nordelia" class="inline-flex items-center gap-1.5 text-umber hover:text-ink transition-colors font-semibold px-3 py-1 rounded bg-white border border-linen">
           <span>&larr;</span>
           <span>Beranda Nordelia</span>
         </a>
-        <span class="text-stone-500">/</span>
-        <span class="text-[#FDE68A] font-extrabold px-3 py-1 rounded-full bg-[#F5D061]/15 border border-[#F5D061]/35 text-[11px] uppercase tracking-wider">
+        <span class="text-muted">/</span>
+        <span class="text-ink font-bold px-3 py-1 rounded bg-sand border border-linen font-mono text-[11px] uppercase tracking-wider">
           {{ category.name }}
         </span>
       </div>
 
-      <!-- Main Header Container with Google Form Cover Banner Style -->
-      <div class="rounded-3xl border backdrop-blur-xl relative overflow-hidden shadow-2xl"
-           style="background: linear-gradient(145deg, rgba(15, 23, 42, 0.96) 0%, rgba(24, 34, 62, 0.92) 100%); border-color: rgba(245, 208, 97, 0.35); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 45px rgba(245, 208, 97, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);">
-
-        <!-- Top Banner Cover (Google Form Header Style) -->
-        <div class="relative w-full h-48 sm:h-60 md:h-72 lg:h-80 overflow-hidden border-b border-[#F5D061]/30 bg-black/60">
+      <!-- Main Header Container -->
+      <div class="editorial-card rounded-lg overflow-hidden">
+        <div class="relative w-full h-48 sm:h-60 md:h-72 lg:h-80 overflow-hidden border-b border-linen bg-sand">
           <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
                alt="Official Banner Nordelia 2026"
-               class="w-full h-full object-cover object-center filter brightness-95 transform hover:scale-102 transition-transform duration-700" fetchpriority="high" decoding="async" />
-          
-          <!-- Gradient Overlay transitioning smoothly to card body below -->
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent"></div>
-          
-          <!-- Top subtle gold shimmer bar -->
-          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-transparent via-[#F5D061] to-transparent"></div>
-
-          <!-- Official Event Badge on Top Left of Banner -->
+               class="w-full h-full object-cover object-center" fetchpriority="high" decoding="async" />
           <div class="absolute top-3.5 left-4 sm:left-6 flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#0B1120]/85 backdrop-blur-md text-[#FDE68A] border border-[#F5D061]/40 shadow-lg">
+            <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
               Official Event Banner
             </span>
           </div>
-
-          <!-- Bottom floating Category Title Badge on Banner -->
           <div class="absolute bottom-4 left-4 sm:left-8 flex items-center gap-2">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-wider bg-[#0B1120]/90 backdrop-blur-md text-[#FDE68A] border border-[#F5D061]/40 shadow-2xl">
-              <span class="w-2 h-2 rounded-full bg-[#F5D061] animate-ping"></span>
-              <svg class="w-3.5 h-3.5 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-xs font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
               <span>{{ category.name }}</span>
             </div>
           </div>
         </div>
 
-        <!-- Content Area below Banner (Google Form Body Style) -->
         <div class="p-6 sm:p-8 space-y-5">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div class="space-y-2">
-              <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight">
-                Pendaftaran Cabang <span class="bg-gradient-to-r from-white via-[#FDE68A] to-[#F5D061] bg-clip-text text-transparent">{{ category.name }}</span>
+              <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
+                Pendaftaran Cabang <span class="font-serif italic text-sky-800">{{ category.name }}</span>
               </h1>
-              <p class="text-xs sm:text-sm text-stone-300 max-w-3xl leading-relaxed">
+              <p class="text-xs sm:text-sm text-umber max-w-3xl leading-relaxed">
                 {% if category.description %}{{ category.description }}{% else %}Pilih cabang lomba di bawah ini dan lengkapi formulir pendaftaran resmi Nordelia 2026.{% endif %}
               </p>
             </div>
-            
-            <div class="text-[11px] font-extrabold text-[#FDE68A] px-4 py-2 rounded-xl bg-black/60 border border-[#F5D061]/30 shrink-0 flex items-center gap-2 self-start md:self-auto shadow-sm">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+
+            <div class="font-mono text-[11px] font-bold text-ink px-3.5 py-2 rounded bg-paper border border-linen shrink-0 flex items-center gap-2 self-start md:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
               <span>{{ category.subEvents|length }} Cabang Lomba</span>
             </div>
           </div>
 
-          <!-- Interactive Search Bar -->
+          <!-- Search Bar -->
           <div class="pt-1">
             <div class="relative w-full max-w-xl">
-              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#F5D061]"><use href="#i-search"></use></svg>
+              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
               <input id="sub-branch-search" type="text" placeholder="Cari cabang lomba di kategori ini..."
-                     class="w-full pl-9 pr-4 py-3 rounded-xl bg-black/60 border border-[#F5D061]/35 text-xs text-white placeholder-stone-400 focus:outline-none focus:border-[#F5D061] focus:ring-1 focus:ring-[#F5D061] transition-all shadow-inner" />
+                     class="w-full pl-10 pr-4 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink transition-colors" />
             </div>
           </div>
         </div>
-
       </div>
-
     </div>
   </section>
 
   <!-- PILIHAN JURUSAN KELAS UNTUK OSN (IPA / IPS) -->
   {% if category.id in ('osn', 'olimpiade-9-cabang') %}
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
-    <div class="p-5 sm:p-6 rounded-3xl bg-[#0D1527]/80 border border-white/10 backdrop-blur-xl shadow-xl space-y-4">
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+    <div class="editorial-card p-5 sm:p-6 rounded-lg space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.04] text-[#FDE68A] border border-[#F5D061]/25">
+          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
             Peminatan Kelas Peserta
           </span>
-          <h2 class="text-lg sm:text-xl font-black text-white mt-1">
+          <h2 class="text-lg sm:text-xl font-extrabold text-ink mt-0.5">
             Ketentuan Peminatan OSN (IPA vs IPS)
           </h2>
-          <p class="text-xs text-stone-400 mt-0.5 max-w-2xl">
-            Siswa kelas <strong>IPA</strong> dapat mendaftar di 9 cabang, sedangkan siswa kelas <strong>IPS</strong> berhak memilih <strong>Matematika</strong>, <strong>Kebumian</strong>, <strong>Geografi</strong>, dan <strong>Ekonomi</strong>.
+          <p class="text-xs text-umber mt-0.5 max-w-2xl">
+            Siswa kelas <strong class="text-ink">IPA</strong> dapat mendaftar di 9 cabang, sedangkan siswa kelas <strong class="text-ink">IPS</strong> berhak memilih <strong class="text-ink">Matematika</strong>, <strong class="text-ink">Kebumian</strong>, <strong class="text-ink">Geografi</strong>, dan <strong class="text-ink">Ekonomi</strong>.
           </p>
         </div>
         {% if selected_jurusan %}
           <div class="shrink-0">
-            <a href="/nordelia/osn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-stone-300 hover:text-white border border-white/10 transition-colors">
+            <a href="/nordelia/osn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-paper hover:bg-sand text-xs font-semibold text-ink border border-linen transition-colors">
               <span>Tampilkan Semua Cabang</span>
               <svg class="w-3.5 h-3.5"><use href="#i-refresh"></use></svg>
             </a>
@@ -127,51 +93,42 @@
         {% endif %}
       </div>
 
-      <!-- 2 Cards Jurusan -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <!-- Card 1: Kelas IPA -->
         <a href="/nordelia/osn?jurusan=ipa"
-           class="p-4 sm:p-5 rounded-2xl border transition-all duration-300 flex items-start gap-4 {% if selected_jurusan == 'ipa' %}bg-sky-950/40 border-sky-400/60 ring-1 ring-sky-400/30 shadow-lg{% else %}bg-white/[0.02] border-white/10 hover:border-sky-400/40 hover:bg-white/[0.04]{% endif %}">
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-sky-500/10 text-sky-400 border border-sky-500/20 text-lg">
-            🔬
-          </div>
+           class="p-4 sm:p-5 rounded-lg border transition-colors flex items-start gap-4 {% if selected_jurusan == 'ipa' %}bg-sky-50 border-sky-600{% else %}bg-paper border-linen hover:border-sky-600{% endif %}">
           <div class="flex-1">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-bold text-base text-white">Kelas IPA (MIPA)</h3>
+              <h3 class="font-bold text-base text-ink">Kelas IPA (MIPA)</h3>
               {% if selected_jurusan == 'ipa' %}
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-sky-400 text-black">
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-700 text-white">
                   ✓ Aktif
                 </span>
               {% endif %}
             </div>
-            <p class="text-xs text-stone-400 mt-1 leading-relaxed">
-              Dapat memilih <strong>seluruh 9 cabang OSN</strong> (Matematika, Fisika, Kimia, Biologi, Astronomi, Informatika, Kebumian, Geografi, Ekonomi).
+            <p class="text-xs text-umber mt-1 leading-relaxed">
+              Dapat memilih <strong class="text-ink">seluruh 9 cabang OSN</strong> (Matematika, Fisika, Kimia, Biologi, Astronomi, Informatika, Kebumian, Geografi, Ekonomi).
             </p>
-            <div class="mt-2.5 text-xs font-bold text-sky-400 flex items-center gap-1">
+            <div class="mt-2.5 text-xs font-bold text-sky-800">
               <span>{% if selected_jurusan == 'ipa' %}Peminatan Terpilih{% else %}Pilih Kelas IPA &rarr;{% endif %}</span>
             </div>
           </div>
         </a>
 
-        <!-- Card 2: Kelas IPS -->
         <a href="/nordelia/osn?jurusan=ips"
-           class="p-4 sm:p-5 rounded-2xl border transition-all duration-300 flex items-start gap-4 {% if selected_jurusan == 'ips' %}bg-amber-950/30 border-[#F5D061]/60 ring-1 ring-[#F5D061]/30 shadow-lg{% else %}bg-white/[0.02] border-white/10 hover:border-[#F5D061]/40 hover:bg-white/[0.04]{% endif %}">
-          <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 bg-[#F5D061]/10 text-[#FDE68A] border border-[#F5D061]/20 text-lg">
-            📚
-          </div>
+           class="p-4 sm:p-5 rounded-lg border transition-colors flex items-start gap-4 {% if selected_jurusan == 'ips' %}bg-amber-50 border-ochre{% else %}bg-paper border-linen hover:border-ochre{% endif %}">
           <div class="flex-1">
             <div class="flex items-center justify-between gap-2">
-              <h3 class="font-bold text-base text-white">Kelas IPS (Sosial)</h3>
+              <h3 class="font-bold text-base text-ink">Kelas IPS (Sosial)</h3>
               {% if selected_jurusan == 'ips' %}
-                <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#F5D061] text-black">
+                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-ochre text-white">
                   ✓ Aktif
                 </span>
               {% endif %}
             </div>
-            <p class="text-xs text-stone-400 mt-1 leading-relaxed">
-              Dapat memilih cabang <strong>Matematika</strong>, <strong>Kebumian</strong>, <strong>Geografi</strong>, dan <strong>Ekonomi</strong>. Cabang sains lainnya khusus IPA.
+            <p class="text-xs text-umber mt-1 leading-relaxed">
+              Dapat memilih cabang <strong class="text-ink">Matematika</strong>, <strong class="text-ink">Kebumian</strong>, <strong class="text-ink">Geografi</strong>, dan <strong class="text-ink">Ekonomi</strong>. Cabang sains lainnya khusus IPA.
             </p>
-            <div class="mt-2.5 text-xs font-bold text-[#FDE68A] flex items-center gap-1">
+            <div class="mt-2.5 text-xs font-bold text-ochre">
               <span>{% if selected_jurusan == 'ips' %}Peminatan Terpilih{% else %}Pilih Kelas IPS &rarr;{% endif %}</span>
             </div>
           </div>
@@ -185,91 +142,79 @@
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div id="sub-branches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {% for sub in category.subEvents %}
-        <article class="sub-branch-card group rounded-2xl p-5 border backdrop-blur-md flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(0,0,0,0.6)] relative overflow-hidden"
-                 data-branch-name="{{ sub.name | lower }}"
-                 style="background: linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(22, 34, 62, 0.9) 100%); border-color: rgba(245, 208, 97, 0.28); box-shadow: 0 12px 28px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.08);">
-          
-          <!-- Subtle Top Accent Light on Hover -->
-          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#F5D061]/40 to-transparent group-hover:via-[#F5D061] transition-all"></div>
-
+        <article class="sub-branch-card editorial-card rounded-lg p-5 flex flex-col justify-between hover:border-ink/40 transition-colors"
+                 data-branch-name="{{ sub.name | lower }}">
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/[0.05] text-[#FDE68A] border border-[#F5D061]/25">
+              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sand text-umber border border-linen">
                 Cabang Lomba
               </span>
-              <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-rose-950/70 text-rose-300 border border-rose-500/40 flex items-center gap-1.5 shadow-sm">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                Pendaftaran Ditutup
+              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                <span>Pendaftaran Ditutup</span>
               </span>
             </div>
 
             <div>
-              <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-[#FDE68A] transition-colors leading-snug">
+              <h4 class="text-base sm:text-lg font-extrabold text-ink leading-snug">
                 {{ sub.name }}
               </h4>
               {% if sub.ketentuan %}
-                <div class="mt-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-amber-400/10 border border-amber-400/25 text-[#FDE68A] leading-tight flex items-center gap-1.5">
-                  <span class="font-extrabold uppercase text-[9px] px-1.5 py-0.2 bg-[#F5D061]/20 rounded">Tema</span>
-                  <span class="truncate italic">"{{ sub.ketentuan.tema }}"</span>
+                <div class="mt-2 text-[11px] px-2.5 py-1.5 rounded bg-amber-50 border border-amber-200 text-amber-900 leading-tight flex items-center gap-1.5">
+                  <span class="font-mono font-bold uppercase text-[9px] px-1.5 py-0.5 bg-amber-200/70 rounded">Tema</span>
+                  <span class="truncate italic">“{{ sub.ketentuan.tema }}”</span>
                 </div>
               {% endif %}
               {% if sub.tempat and sub.tempat != '-' %}
-                <p class="text-xs text-stone-400 mt-1 flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5 text-stone-500"><use href="#i-location"></use></svg>
-                  <span>Lokasi: <strong class="text-stone-300">{{ sub.tempat }}</strong></span>
+                <p class="text-xs text-muted mt-1.5 flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5"><use href="#i-location"></use></svg>
+                  <span>Lokasi: <strong class="text-ink">{{ sub.tempat }}</strong></span>
                 </p>
               {% endif %}
             </div>
 
-            <!-- Box Status & Total Peserta Terdaftar -->
-            <div class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-center justify-between text-xs backdrop-blur-sm">
-              <span class="text-stone-300 font-medium">{% if sub.is_team %}Total Tim Terdaftar:{% else %}Total Peserta Terdaftar:{% endif %}</span>
-              <span class="font-black text-[#FDE68A] font-mono text-sm">{{ sub.registered_count or 0 }} {% if sub.is_team %}Tim{% else %}Peserta{% endif %}</span>
+            <div class="p-3 rounded-md bg-paper border border-linen flex items-center justify-between text-xs">
+              <span class="text-umber font-medium">{% if sub.is_team %}Total Tim Terdaftar:{% else %}Total Peserta Terdaftar:{% endif %}</span>
+              <span class="font-bold text-ink font-mono text-sm">{{ sub.registered_count or 0 }} {% if sub.is_team %}Tim{% else %}Peserta{% endif %}</span>
             </div>
           </div>
 
-          <div class="pt-4 mt-4 border-t border-white/10 space-y-2">
-            <!-- 1. Tombol JUKNIS (Selalu Ada & Aktif) -->
+          <div class="pt-4 mt-4 border-t border-linen space-y-2">
             {% if sub.juknis_url %}
               <a href="{{ sub.juknis_url }}"
                  target="_blank"
                  rel="noopener noreferrer"
-                 class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#FDE68A] bg-white/[0.06] hover:bg-white/[0.12] border border-[#F5D061]/35 hover:border-[#F5D061]/70 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01]">
-                <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
-                <span>Lihat Ketentuan & Juknis Lengkap</span>
+                 class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
+                <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
+                <svg class="w-3.5 h-3.5 text-terracotta"><use href="#i-external"></use></svg>
               </a>
             {% elif sub.ketentuan or (ketentuan_detail and ketentuan_detail.get(sub.id)) %}
               <button type="button"
                       data-open-ketentuan="{{ sub.id }}"
                       data-sub-name="{{ sub.name }}"
-                      class="w-full py-2.5 px-3 rounded-xl text-xs font-bold text-[#FDE68A] bg-white/[0.06] hover:bg-white/[0.12] border border-[#F5D061]/35 hover:border-[#F5D061]/70 transition-all flex items-center justify-center gap-2 shadow-sm hover:scale-[1.01]">
-                <svg class="w-4 h-4 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
-                <span>Lihat Ketentuan & Juknis Lengkap</span>
+                      class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
+                <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
               </button>
             {% endif %}
 
-            <!-- 2. Tombol REVIEW & DOKUMENTASI (Event Selesai) -->
             <a href="/nordelia#section-memories"
-               class="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-stone-300 bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 transition-all hover:scale-[1.01] flex items-center justify-center gap-2">
-              <svg class="w-3.5 h-3.5 text-[#F5D061]"><use href="#i-sparkles"></use></svg>
-              <span>Review & Memori Event</span>
+               class="w-full py-2.5 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors flex items-center justify-center gap-2">
+              <span>Review &amp; Memori Event &rarr;</span>
             </a>
           </div>
         </article>
       {% endfor %}
     </div>
 
-    <!-- Empty search message -->
-    <div id="sub-empty-search" class="hidden py-16 text-center text-stone-400 space-y-2">
-      <p class="text-base font-bold text-white">Cabang lomba tidak ditemukan</p>
-      <p class="text-xs">Coba gunakan kata kunci pencarian yang lain.</p>
+    <div id="sub-empty-search" class="hidden py-16 text-center text-umber space-y-2">
+      <p class="text-base font-bold text-ink">Cabang lomba tidak ditemukan</p>
+      <p class="text-xs text-muted">Coba gunakan kata kunci pencarian yang lain.</p>
     </div>
   </section>
 </div>
 
 {% include "partials/nordelia_ketentuan_modal.html" %}
 {% include "partials/nordelia_closed_modal.html" %}
-
 {% include "partials/nordelia_success.html" %}
 {% include "partials/nordelia_jurusan_modal.html" %}
 
@@ -283,16 +228,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const formatList = JSON.parse(document.getElementById("nordelia-formats-json")?.textContent || "[]");
   const cabangList = JSON.parse(document.getElementById("nordelia-cabang-json")?.textContent || "[]");
 
-  const olimpiade9DanAI = [
-    "olimpiade-matematika", "olimpiade-fisika", "olimpiade-biologi", "olimpiade-kimia",
-    "olimpiade-informatika", "olimpiade-kebumian", "olimpiade-astronomi", "olimpiade-geografi",
-    "olimpiade-ekonomi", "olimpiade-ai"
-  ];
-
-
-  // =========================================================================
-  // MODAL KETENTUAN LOMBA HANDLER
-  // =========================================================================
   const modalKetentuan = document.getElementById("modal-ketentuan");
   const closeKetentuanBtn = document.getElementById("btn-close-ketentuan-modal");
   const closeKetentuanFooterBtn = document.getElementById("btn-close-ketentuan-footer");
@@ -317,9 +252,9 @@ document.addEventListener("DOMContentLoaded", function () {
         ketentuanTitle.textContent = "Ketentuan " + (cb.name || fallbackName);
         ketentuanCategoryBadge.textContent = cb.category ? cb.category.toUpperCase() : "LOMBA";
         ketentuanMetaBox.innerHTML = `
-          <div class="text-xs text-stone-300">
-            <strong>Lokasi:</strong> ${cb.tempat || '-'}<br>
-            <strong>PIC:</strong> ${cb.pic || '-'}
+          <div class="text-xs text-umber">
+            <strong class="text-ink">Lokasi:</strong> ${cb.tempat || '-'}<br>
+            <strong class="text-ink">PIC:</strong> ${cb.pic || '-'}
           </div>
         `;
         ketentuanSections.innerHTML = "";
@@ -339,31 +274,31 @@ document.addEventListener("DOMContentLoaded", function () {
     ketentuanCategoryBadge.textContent = k.category || "FESTIVAL BULAN BAHASA";
 
     let metaHtml = `
-      <div class="space-y-2 text-xs text-stone-200">
+      <div class="space-y-2 text-xs text-umber">
         <div class="flex items-start gap-2">
-          <span class="px-2 py-0.5 rounded bg-[#F5D061]/20 text-[#FDE68A] font-black text-[10px] uppercase shrink-0">Tema</span>
-          <span class="font-bold text-white italic">“${k.tema}”</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-mono font-bold text-[10px] uppercase shrink-0">Tema</span>
+          <span class="font-bold text-ink italic">“${k.tema}”</span>
         </div>
         ${k.deadline ? `
-          <div class="flex items-center gap-2 text-[11px] text-[#FDE68A] pt-1">
-            <svg class="w-3.5 h-3.5 text-[#F5D061] shrink-0"><use href="#i-calendar"></use></svg>
+          <div class="flex items-center gap-2 text-[11px] text-ink pt-1">
+            <svg class="w-3.5 h-3.5 text-terracotta shrink-0"><use href="#i-calendar"></use></svg>
             <span><strong>Batas Pengumpulan:</strong> ${k.deadline}</span>
           </div>
         ` : ''}
         ${k.biaya ? `
-          <div class="flex items-center gap-2 text-[11px] text-emerald-300">
+          <div class="flex items-center gap-2 text-[11px] text-emerald-800">
             <span class="font-bold">Biaya:</span> <span>${k.biaya}</span>
           </div>
         ` : ''}
         ${k.durasi ? `
-          <div class="flex items-center gap-2 text-[11px] text-sky-300">
+          <div class="flex items-center gap-2 text-[11px] text-sky-800">
             <span class="font-bold">Durasi:</span> <span>${k.durasi}</span>
           </div>
         ` : ''}
         ${k.contact_person ? `
-          <div class="flex flex-wrap items-center gap-2 text-[11px] text-stone-300 pt-1.5 border-t border-white/10">
-            <span><strong>Narahubung (CP):</strong> ${k.contact_person.name}</span>
-            <a href="${k.contact_person.wa_url}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold hover:bg-emerald-500/30 transition-colors">
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-umber pt-1.5 border-t border-linen">
+            <span><strong class="text-ink">Narahubung (CP):</strong> ${k.contact_person.name}</span>
+            <a href="${k.contact_person.wa_url}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold hover:bg-emerald-100 transition-colors">
               Chat WA (${k.contact_person.phone}) &rarr;
             </a>
           </div>
@@ -375,18 +310,18 @@ document.addEventListener("DOMContentLoaded", function () {
     let secHtml = "";
     (k.sections || []).forEach(sec => {
       secHtml += `
-        <div class="p-4 sm:p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2.5">
+        <div class="p-4 sm:p-5 rounded-md bg-paper border border-linen space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h4 class="text-sm font-bold text-white flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#F5D061]"></span>
+            <h4 class="text-sm font-bold text-ink flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
               ${sec.heading}
             </h4>
-            ${sec.badge ? `<span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/10 text-[#FDE68A] font-semibold border border-white/10">${sec.badge}</span>` : ''}
+            ${sec.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-white text-umber font-mono font-semibold border border-linen">${sec.badge}</span>` : ''}
           </div>
-          <ul class="space-y-2 pl-1 text-xs text-stone-300">
+          <ul class="space-y-1.5 pl-1 text-xs text-umber">
             ${sec.items.map(item => `
-              <li class="flex items-start gap-2.5">
-                <span class="text-[#FDE68A] mt-1 shrink-0">✦</span>
+              <li class="flex items-start gap-2">
+                <span class="text-terracotta font-bold shrink-0">·</span>
                 <span class="leading-relaxed">${item}</span>
               </li>
             `).join('')}
@@ -397,6 +332,7 @@ document.addEventListener("DOMContentLoaded", function () {
     ketentuanSections.innerHTML = secHtml;
 
     const juknisBtn = document.getElementById("ketentuan-modal-juknis-btn");
+    const cb = (cabangList || []).find(c => c.id === cabangId);
     const juknisUrl = k.juknis_url || (cb && cb.juknis_url) || "";
     if (juknisBtn) {
       if (juknisUrl) {
@@ -447,22 +383,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.target === modalKetentuan) closeKetentuanModal();
   });
 
-  function openRegisterModal(subId, subName) {
-    let cb = (cabangList || []).find(x => x.id === subId);
-    openClosedModal(subId, subName, cb ? cb.juknis_url : null, cb ? cb.group_link : null);
-  }
-
-  document.querySelectorAll("[data-register-sub]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      openRegisterModal(btn.getAttribute("data-register-sub"), btn.getAttribute("data-sub-name"));
-    });
-  });
-
-
-
-  // =========================================================================
-  // MODAL PENDAFTARAN DITUTUP
-  // =========================================================================
   const modalClosed = document.getElementById("modal-pendaftaran-ditutup");
   const closeClosedBtn = document.getElementById("btn-close-closed-modal");
   const closeClosedFooter = document.getElementById("btn-close-closed-footer");
@@ -475,7 +395,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (cabangId && typeof cabangList !== "undefined") {
       cb = cabangList.find(x => x.id === cabangId);
       if (!cb) {
-        cb = cabangList.find(x => 
+        cb = cabangList.find(x =>
           ((cabangId === "ai" || cabangId === "olimpiade-ai") && (x.id.includes("ai") || x.name.toLowerCase().includes("artifisial"))) ||
           ((cabangId === "cosplay" || cabangId === "cosplay-jepang") && (x.id.includes("cosplay") || x.name.toLowerCase().includes("cosplay"))) ||
           x.name.toLowerCase().includes(String(cabangId).toLowerCase())
@@ -543,9 +463,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   window.openClosedModal = openClosedModal;
-
-// Auto open disabled because registration is closed.
-
 });
 </script>
 {% endblock %}
