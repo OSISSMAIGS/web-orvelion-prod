@@ -1,167 +1,90 @@
 {% extends "base.html" %}
 
-{% block title %}Pemenang Nominasi Guru Eduvella 2026 · OSIS SMA IGS{% endblock %}
+{% block title %}Pemenang Eduvella 2026 | {{ site.name }}{% endblock %}
 
-{% block meta_description %}Pengumuman Resmi Pemenang 10 Kategori Nominasi Guru Terpilih pada Acara Hari Guru Eduvella 2026 Ignatius Global School Palembang.{% endblock %}
-
-{% block og_title %}Pemenang Nominasi Guru Eduvella 2026 · OSIS SMA IGS{% endblock %}
-{% block og_description %}Inilah 10 guru Ignatius Global School terpilih sebagai pemenang resmi nominasi Hari Guru Eduvella 2026.{% endblock %}
+{% block meta_description %}Daftar pemenang 10 kategori nominasi Hari Guru Eduvella 2026 SMA Ignatius Global School Palembang.{% endblock %}
 
 {% block content %}
-<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
 
-  <!-- Breadcrumbs -->
-  <div class="flex items-center gap-2 text-xs text-muted mb-6 flex-wrap">
-    <a href="/" class="hover:text-ink transition-colors">Beranda</a>
-    <span>/</span>
-    <a href="/event" class="hover:text-ink transition-colors">Halaman Event</a>
-    <span>/</span>
-    <a href="/voting" class="hover:text-ink transition-colors">Eduvella 2026</a>
-    <span>/</span>
-    <span class="font-mono text-terracotta font-bold px-2.5 py-0.5 rounded bg-white border border-linen text-[11px] uppercase tracking-wider">
-      Pemenang Nominasi
-    </span>
+  <div class="flex items-center justify-between text-xs">
+    <a href="/event" class="font-semibold text-zinc-600 hover:text-orange-600 transition-colors">
+      &larr; Kembali ke Event
+    </a>
+    <a href="/voting/hasil" class="text-zinc-400 hover:text-orange-600 transition-colors">Rekapitulasi Panitia</a>
   </div>
 
-  <!-- OFFICIAL EVENT BANNER COVER (EDUVELLA) -->
-  <div class="art-frame rounded-lg mb-6">
-    <div class="relative w-full h-48 sm:h-64 md:h-80 rounded overflow-hidden border border-linen bg-sand">
-      <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-           alt="Official Banner Eduvella 2026"
-           class="w-full h-full object-cover object-center" />
-      <div class="absolute top-3.5 left-3.5">
-        <span class="px-3 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-          Pengumuman Pemenang Resmi · Eduvella 2026
-        </span>
+  <!-- Framed White + Amber Banner Header Grid -->
+  <header class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+    <div class="orv-gradient-bar"></div>
+    <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Hari Guru SMA IGS · Arsip &amp; Pemenang</span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
+          Eduvella 2026
+        </h1>
+        <p class="text-sm text-zinc-600">
+          Rangkaian apresiasi Hari Guru serta sepuluh pemenang resmi SMA Ignatius Global School.
+        </p>
+      </div>
+      <div class="md:col-span-5 orv-bg-grid-amber p-5 flex items-center justify-center">
+        <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
+             alt="Banner Eduvella 2026"
+             class="w-full h-36 sm:h-40 object-cover rounded-xl border border-amber-300" />
       </div>
     </div>
-  </div>
+  </header>
 
-  <!-- Header Card -->
-  <div class="editorial-card rounded-lg p-6 sm:p-10 border-t-4 border-t-terracotta mb-8">
-    <div class="space-y-4 max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
-        <span>🏆</span>
-        <span>Hasil Akhir Sah · Hari Guru Eduvella 2026</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-        Pemenang Nominasi <span class="font-serif italic text-terracotta">Guru</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-umber leading-relaxed">
-        Selamat kepada bapak dan ibu guru Ignatius Global School yang terpilih sebagai pemenang utama pada 10 kategori nominasi Eduvella 2026 berdasarkan hasil voting resmi seluruh siswa-siswi IGS.
-      </p>
-
-      <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-ink flex items-center gap-2 font-bold">
-          <span>🏆</span>
-          <span>10 Pemenang Tunggal Terpilih</span>
-        </div>
-        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-umber flex items-center gap-1.5">
-          <span class="font-mono font-bold text-sky-800">{{ total_ballots }}</span>
-          <span>Suara Masuk</span>
-        </div>
-        <div class="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5 font-medium">
-          <svg class="w-3.5 h-3.5 text-emerald-700"><use href="#i-shield"></use></svg>
-          <span>Hasil Suara Terverifikasi</span>
-        </div>
-        <a href="/voting" class="px-3 py-1.5 rounded bg-white hover:bg-sand border border-linen text-ink font-semibold flex items-center gap-1.5 transition-colors">
-          <span>&larr; Halaman Voting</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- 10 WINNER CARDS -->
-  <div class="space-y-5">
-    {% for nom in winners %}
-      <div class="editorial-card rounded-lg p-6 sm:p-8 hover:border-ink/30 transition-colors">
-
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-md flex items-center justify-center shrink-0 border border-amber-200 bg-amber-50 text-2xl">
-              {{ nom.icon }}
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-paper text-terracotta border border-linen">
-                  Nominasi {{ nom.number }}
-                </span>
-                <span class="font-mono text-[10px] font-medium text-muted">
-                  {{ nom.badge }}
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
-                {{ nom.title }}
-              </h3>
-              <p class="font-serif italic text-sm text-sky-800">
-                {{ nom.subtitle }}
-              </p>
-              <p class="text-xs text-umber pt-0.5 leading-relaxed">
-                {{ nom.description }}
-              </p>
-            </div>
-          </div>
-
-          <div class="self-start md:self-auto px-3 py-1 rounded font-mono text-[11px] font-bold bg-amber-50 text-ochre border border-amber-200 flex items-center gap-1.5 shrink-0">
-            <span>🏆</span>
-            <span>Juara 1 Terpilih</span>
-          </div>
-        </div>
-
-        <!-- WINNER SHOWCASE BOX -->
-        <div class="p-5 rounded-md border border-amber-200 bg-amber-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-md bg-ochre text-white font-bold flex items-center justify-center text-2xl shrink-0">
-              🏆
-            </div>
-            <div class="space-y-0.5">
-              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ochre">
-                Pemenang Resmi Terpilih
-              </div>
-              <h4 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
-                {{ nom.winner_name }}
-              </h4>
-              <p class="text-xs text-umber">
-                {{ nom.note }}
-              </p>
-            </div>
-          </div>
-
-          <div class="shrink-0 flex sm:flex-col items-end justify-between sm:justify-center border-t sm:border-t-0 sm:border-l border-amber-200 pt-3 sm:pt-0 sm:pl-6">
-            <span class="font-mono text-[10px] uppercase font-bold tracking-wider text-muted">Perolehan Suara</span>
-            <span class="font-serif text-2xl sm:text-3xl font-bold text-ink">{{ nom.votes }} <span class="font-sans text-xs font-medium text-umber">Suara</span></span>
-            <span class="font-mono text-[11px] font-bold text-ochre">({{ nom.percentage }}% dari total)</span>
-          </div>
-        </div>
-
-      </div>
-    {% endfor %}
-  </div>
-
-  <!-- CONGRATULATIONS & NAVIGATION FOOTER -->
-  <div class="mt-10 editorial-card rounded-lg p-6 sm:p-8 text-center space-y-5">
-    <div class="max-w-xl mx-auto space-y-2">
-      <div class="font-mono text-xs font-bold uppercase tracking-widest text-terracotta">
-        Apresiasi Guru IGS
-      </div>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Terima Kasih Atas Partisipasi Anda!</h3>
-      <p class="text-xs sm:text-sm text-umber leading-relaxed">
-        OSIS SMA Ignatius Global School Kabinet Orvélion 2026/2027 mengucapkan terima kasih sebesar-besarnya kepada seluruh siswa yang telah menyalurkan suaranya serta kepada seluruh bapak dan ibu guru atas dedikasi luar biasa yang tak terhingga.
-      </p>
+  <!-- 10 Pemenang Resmi dalam Curved S-Curve Timeline -->
+  <section class="space-y-5">
+    <div class="flex items-center justify-between pb-2 border-b border-zinc-200 px-1">
+      <h2 class="text-base sm:text-lg font-extrabold text-zinc-900">10 Pemenang Terpilih</h2>
+      <span class="text-xs font-semibold text-orange-600">Kategori 01 &ndash; 10</span>
     </div>
 
-    <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center max-w-md mx-auto">
-      <a href="/event" class="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider bg-paper hover:bg-sand text-ink border border-linen transition-colors text-center">
-        &larr; Kembali ke Event
-      </a>
-      <a href="/voting/hasil" class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors text-center">
-        Grafik &amp; Rekapitulasi (Panitia) &rarr;
-      </a>
+    <div class="space-y-1">
+      {% for nom in winners %}
+        <article class="w-full md:w-[48%] {% if loop.index is odd %}mr-auto{% else %}ml-auto{% endif %} rounded-2xl border border-zinc-200 hover:border-orange-300 bg-white overflow-hidden transition-colors">
+          <div class="px-5 py-2.5 {% if loop.index is odd %}bg-orange-50/70{% else %}bg-amber-50/70{% endif %} border-b border-zinc-200 flex items-center justify-between gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-white text-orange-700 font-bold tabular-nums border border-orange-200">{{ "%02d" | format(nom.number) }}</span>
+            <span class="font-semibold text-zinc-600 text-right">{{ nom.title }}</span>
+          </div>
+          <div class="p-5 flex items-center justify-between gap-3">
+            <h3 class="text-base sm:text-lg font-extrabold text-zinc-900 tracking-tight">
+              {{ nom.winner_name }}
+            </h3>
+            <span class="w-2.5 h-2.5 rounded-full {% if loop.index is odd %}bg-orange-600{% else %}bg-amber-500{% endif %} shrink-0" aria-hidden="true"></span>
+          </div>
+        </article>
+
+        {% if not loop.last %}
+          <div class="hidden md:block" aria-hidden="true">
+            <svg viewBox="0 0 1000 38" preserveAspectRatio="none" class="w-full h-9 overflow-visible">
+              {% if loop.index is odd %}
+                <path d="M 240 0 C 240 20, 760 18, 760 38" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 240 0 C 240 20, 760 18, 760 38" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <circle cx="240" cy="2" r="3.5" fill="#EA580C" />
+                <circle cx="760" cy="36" r="3.5" fill="#F59E0B" />
+              {% else %}
+                <path d="M 760 0 C 760 20, 240 18, 240 38" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="7" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 760 0 C 760 20, 240 18, 240 38" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <circle cx="760" cy="2" r="3.5" fill="#F59E0B" />
+                <circle cx="240" cy="36" r="3.5" fill="#EA580C" />
+              {% endif %}
+            </svg>
+          </div>
+          <div class="flex md:hidden justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 32" class="w-16 h-8 overflow-visible">
+              <path d="M 32 0 C 50 10, 14 22, 32 32" fill="none" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round" />
+              <path d="M 32 0 C 50 10, 14 22, 32 32" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" />
+              <circle cx="32" cy="2" r="2.5" fill="#EA580C" />
+              <circle cx="32" cy="30" r="2.5" fill="#F59E0B" />
+            </svg>
+          </div>
+        {% endif %}
+      {% endfor %}
     </div>
-  </div>
+  </section>
 
 </div>
 {% endblock %}

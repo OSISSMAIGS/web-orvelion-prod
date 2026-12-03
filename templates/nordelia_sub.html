@@ -2,213 +2,88 @@
 {% block title %}{{ category.name }} | Nordelia 2026 | {{ site.name }}{% endblock %}
 {% block content %}
 <div>
-  <!-- HEADER COVER BANNER -->
-  <section class="pt-6 pb-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <!-- HEADER -->
+  <section class="pt-8 pb-4">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
 
-      <!-- Breadcrumb -->
-      <div class="flex items-center gap-2 mb-4 text-xs">
-        <a href="/nordelia" class="inline-flex items-center gap-1.5 text-umber hover:text-ink transition-colors font-semibold px-3 py-1 rounded bg-white border border-linen">
-          <span>&larr;</span>
-          <span>Beranda Nordelia</span>
-        </a>
-        <span class="text-muted">/</span>
-        <span class="text-ink font-bold px-3 py-1 rounded bg-sand border border-linen font-mono text-[11px] uppercase tracking-wider">
-          {{ category.name }}
-        </span>
+      <div class="flex items-center gap-2 text-xs text-zinc-500">
+        <a href="/nordelia" class="hover:text-orange-600 transition-colors">&larr; Nordelia</a>
+        <span>/</span>
+        <span class="text-zinc-950 font-semibold">{{ category.name }}</span>
       </div>
 
-      <!-- Main Header Container -->
-      <div class="editorial-card rounded-lg overflow-hidden">
-        <div class="relative w-full h-48 sm:h-60 md:h-72 lg:h-80 overflow-hidden border-b border-linen bg-sand">
-          <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
-               alt="Official Banner Nordelia 2026"
-               class="w-full h-full object-cover object-center" fetchpriority="high" decoding="async" />
-          <div class="absolute top-3.5 left-4 sm:left-6 flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-              Official Event Banner
-            </span>
-          </div>
-          <div class="absolute bottom-4 left-4 sm:left-8 flex items-center gap-2">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded text-xs font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
-              <span>{{ category.name }}</span>
-            </div>
-          </div>
+      <div class="space-y-2 pb-6 border-b border-zinc-200">
+        <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
+          <h1 class="text-2xl sm:text-4xl font-extrabold text-zinc-950 tracking-tight">{{ category.name }}</h1>
+          <span class="text-xs font-semibold text-orange-600">{{ category.subEvents|length }} Cabang</span>
         </div>
+        {% if category.description %}
+          <p class="text-sm text-zinc-600 max-w-2xl">{{ category.description }}</p>
+        {% endif %}
 
-        <div class="p-6 sm:p-8 space-y-5">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div class="space-y-2">
-              <h1 class="text-2xl sm:text-4xl font-extrabold text-ink tracking-tight">
-                Pendaftaran Cabang <span class="font-serif italic text-sky-800">{{ category.name }}</span>
-              </h1>
-              <p class="text-xs sm:text-sm text-umber max-w-3xl leading-relaxed">
-                {% if category.description %}{{ category.description }}{% else %}Pilih cabang lomba di bawah ini dan lengkapi formulir pendaftaran resmi Nordelia 2026.{% endif %}
-              </p>
-            </div>
-
-            <div class="font-mono text-[11px] font-bold text-ink px-3.5 py-2 rounded bg-paper border border-linen shrink-0 flex items-center gap-2 self-start md:self-auto">
-              <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-              <span>{{ category.subEvents|length }} Cabang Lomba</span>
-            </div>
-          </div>
-
-          <!-- Search Bar -->
-          <div class="pt-1">
-            <div class="relative w-full max-w-xl">
-              <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
-              <input id="sub-branch-search" type="text" placeholder="Cari cabang lomba di kategori ini..."
-                     class="w-full pl-10 pr-4 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink transition-colors" />
-            </div>
-          </div>
+        <div class="pt-3 max-w-sm">
+          <input id="sub-branch-search" type="text" placeholder="Cari cabang lomba..."
+                 class="w-full px-3.5 py-2 rounded-lg bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-950 placeholder-zinc-400 focus:outline-none focus:border-orange-600" />
         </div>
       </div>
     </div>
   </section>
 
-  <!-- PILIHAN JURUSAN KELAS UNTUK OSN (IPA / IPS) -->
   {% if category.id in ('osn', 'olimpiade-9-cabang') %}
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
-    <div class="editorial-card p-5 sm:p-6 rounded-lg space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-            Peminatan Kelas Peserta
-          </span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-ink mt-0.5">
-            Ketentuan Peminatan OSN (IPA vs IPS)
-          </h2>
-          <p class="text-xs text-umber mt-0.5 max-w-2xl">
-            Siswa kelas <strong class="text-ink">IPA</strong> dapat mendaftar di 9 cabang, sedangkan siswa kelas <strong class="text-ink">IPS</strong> berhak memilih <strong class="text-ink">Matematika</strong>, <strong class="text-ink">Kebumian</strong>, <strong class="text-ink">Geografi</strong>, dan <strong class="text-ink">Ekonomi</strong>.
-          </p>
-        </div>
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2">
+        <a href="/nordelia/osn?jurusan=ipa" class="px-3.5 py-1.5 rounded-lg border {% if selected_jurusan == 'ipa' %}bg-orange-600 text-white border-orange-600{% else %}bg-white text-zinc-700 border-zinc-200 hover:border-orange-500{% endif %} font-semibold">
+          Kelas IPA (9 Cabang)
+        </a>
+        <a href="/nordelia/osn?jurusan=ips" class="px-3.5 py-1.5 rounded-lg border {% if selected_jurusan == 'ips' %}bg-orange-600 text-white border-orange-600{% else %}bg-white text-zinc-700 border-zinc-200 hover:border-orange-500{% endif %} font-semibold">
+          Kelas IPS (4 Cabang)
+        </a>
         {% if selected_jurusan %}
-          <div class="shrink-0">
-            <a href="/nordelia/osn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-paper hover:bg-sand text-xs font-semibold text-ink border border-linen transition-colors">
-              <span>Tampilkan Semua Cabang</span>
-              <svg class="w-3.5 h-3.5"><use href="#i-refresh"></use></svg>
-            </a>
-          </div>
+          <a href="/nordelia/osn" class="px-3 py-1.5 text-zinc-500 hover:text-zinc-950">Reset</a>
         {% endif %}
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <a href="/nordelia/osn?jurusan=ipa"
-           class="p-4 sm:p-5 rounded-lg border transition-colors flex items-start gap-4 {% if selected_jurusan == 'ipa' %}bg-sky-50 border-sky-600{% else %}bg-paper border-linen hover:border-sky-600{% endif %}">
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-bold text-base text-ink">Kelas IPA (MIPA)</h3>
-              {% if selected_jurusan == 'ipa' %}
-                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-700 text-white">
-                  ✓ Aktif
-                </span>
-              {% endif %}
-            </div>
-            <p class="text-xs text-umber mt-1 leading-relaxed">
-              Dapat memilih <strong class="text-ink">seluruh 9 cabang OSN</strong> (Matematika, Fisika, Kimia, Biologi, Astronomi, Informatika, Kebumian, Geografi, Ekonomi).
-            </p>
-            <div class="mt-2.5 text-xs font-bold text-sky-800">
-              <span>{% if selected_jurusan == 'ipa' %}Peminatan Terpilih{% else %}Pilih Kelas IPA &rarr;{% endif %}</span>
-            </div>
-          </div>
-        </a>
-
-        <a href="/nordelia/osn?jurusan=ips"
-           class="p-4 sm:p-5 rounded-lg border transition-colors flex items-start gap-4 {% if selected_jurusan == 'ips' %}bg-amber-50 border-ochre{% else %}bg-paper border-linen hover:border-ochre{% endif %}">
-          <div class="flex-1">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="font-bold text-base text-ink">Kelas IPS (Sosial)</h3>
-              {% if selected_jurusan == 'ips' %}
-                <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-ochre text-white">
-                  ✓ Aktif
-                </span>
-              {% endif %}
-            </div>
-            <p class="text-xs text-umber mt-1 leading-relaxed">
-              Dapat memilih cabang <strong class="text-ink">Matematika</strong>, <strong class="text-ink">Kebumian</strong>, <strong class="text-ink">Geografi</strong>, dan <strong class="text-ink">Ekonomi</strong>. Cabang sains lainnya khusus IPA.
-            </p>
-            <div class="mt-2.5 text-xs font-bold text-ochre">
-              <span>{% if selected_jurusan == 'ips' %}Peminatan Terpilih{% else %}Pilih Kelas IPS &rarr;{% endif %}</span>
-            </div>
-          </div>
-        </a>
       </div>
     </div>
   </section>
   {% endif %}
 
   <!-- SUB-EVENTS GRID -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-    <div id="sub-branches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 py-6 pb-20">
+    <div id="sub-branches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden">
       {% for sub in category.subEvents %}
-        <article class="sub-branch-card editorial-card rounded-lg p-5 flex flex-col justify-between hover:border-ink/40 transition-colors"
+        <article class="sub-branch-card bg-white hover:bg-orange-50/40 p-5 flex flex-col justify-between transition-colors"
                  data-branch-name="{{ sub.name | lower }}">
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sand text-umber border border-linen">
-                Cabang Lomba
-              </span>
-              <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-                <span>Pendaftaran Ditutup</span>
-              </span>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-400">
+              <span>{{ sub.tempat if sub.tempat and sub.tempat != '-' else 'SMA IGS' }}</span>
+              <span>Selesai</span>
             </div>
 
-            <div>
-              <h4 class="text-base sm:text-lg font-extrabold text-ink leading-snug">
-                {{ sub.name }}
-              </h4>
-              {% if sub.ketentuan %}
-                <div class="mt-2 text-[11px] px-2.5 py-1.5 rounded bg-amber-50 border border-amber-200 text-amber-900 leading-tight flex items-center gap-1.5">
-                  <span class="font-mono font-bold uppercase text-[9px] px-1.5 py-0.5 bg-amber-200/70 rounded">Tema</span>
-                  <span class="truncate italic">“{{ sub.ketentuan.tema }}”</span>
-                </div>
-              {% endif %}
-              {% if sub.tempat and sub.tempat != '-' %}
-                <p class="text-xs text-muted mt-1.5 flex items-center gap-1.5">
-                  <svg class="w-3.5 h-3.5"><use href="#i-location"></use></svg>
-                  <span>Lokasi: <strong class="text-ink">{{ sub.tempat }}</strong></span>
-                </p>
-              {% endif %}
-            </div>
+            <h4 class="text-base font-bold text-zinc-950 leading-snug">{{ sub.name }}</h4>
 
-            <div class="p-3 rounded-md bg-paper border border-linen flex items-center justify-between text-xs">
-              <span class="text-umber font-medium">{% if sub.is_team %}Total Tim Terdaftar:{% else %}Total Peserta Terdaftar:{% endif %}</span>
-              <span class="font-bold text-ink font-mono text-sm">{{ sub.registered_count or 0 }} {% if sub.is_team %}Tim{% else %}Peserta{% endif %}</span>
-            </div>
+            {% if sub.ketentuan and sub.ketentuan.tema %}
+              <p class="text-xs text-zinc-500 truncate">Tema: {{ sub.ketentuan.tema }}</p>
+            {% endif %}
           </div>
 
-          <div class="pt-4 mt-4 border-t border-linen space-y-2">
+          <div class="pt-4 mt-4 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+            <span class="text-zinc-500 tabular-nums">{{ sub.registered_count or 0 }} {% if sub.is_team %}Tim{% else %}Peserta{% endif %}</span>
             {% if sub.juknis_url %}
-              <a href="{{ sub.juknis_url }}"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
-                <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
-                <svg class="w-3.5 h-3.5 text-terracotta"><use href="#i-external"></use></svg>
+              <a href="{{ sub.juknis_url }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-orange-600 hover:underline">
+                Juknis &rarr;
               </a>
             {% elif sub.ketentuan or (ketentuan_detail and ketentuan_detail.get(sub.id)) %}
-              <button type="button"
-                      data-open-ketentuan="{{ sub.id }}"
-                      data-sub-name="{{ sub.name }}"
-                      class="w-full py-2.5 px-3 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
-                <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
+              <button type="button" data-open-ketentuan="{{ sub.id }}" data-sub-name="{{ sub.name }}" class="font-semibold text-orange-600 hover:underline cursor-pointer">
+                Juknis &rarr;
               </button>
             {% endif %}
-
-            <a href="/nordelia#section-memories"
-               class="w-full py-2.5 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors flex items-center justify-center gap-2">
-              <span>Review &amp; Memori Event &rarr;</span>
-            </a>
           </div>
         </article>
       {% endfor %}
     </div>
 
-    <div id="sub-empty-search" class="hidden py-16 text-center text-umber space-y-2">
-      <p class="text-base font-bold text-ink">Cabang lomba tidak ditemukan</p>
-      <p class="text-xs text-muted">Coba gunakan kata kunci pencarian yang lain.</p>
+    <div id="sub-empty-search" class="hidden py-12 text-center text-sm text-stone-500">
+      Cabang lomba tidak ditemukan.
     </div>
   </section>
 </div>

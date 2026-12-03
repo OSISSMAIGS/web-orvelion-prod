@@ -1,48 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Ruang Antrean Virtual | {{ site.name }}{% endblock %}
+{% block title %}Ruang Antrean | {{ site.name }}{% endblock %}
 {% block content %}
-<div id="waiting-room" data-return-url="{{ return_url }}" class="min-h-[85vh] flex items-center justify-center px-4 py-12">
-  <div class="max-w-lg w-full editorial-card rounded-lg p-7 sm:p-10 border-t-4 border-t-terracotta text-center space-y-6">
-
-    <div class="mx-auto w-20 h-20 rounded-full overflow-hidden border border-linen bg-paper p-1">
-      <img src="{{ url_for('static', filename='images/orvelion.jpg') }}" alt="Logo Kabinet Orvélion" class="w-full h-full object-cover rounded-full" decoding="async" />
-    </div>
-
-    <div class="space-y-2">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-amber-50 border border-amber-200 text-ochre font-mono text-[11px] font-bold uppercase tracking-wider">
-        <span class="w-1.5 h-1.5 rounded-full bg-ochre"></span>
-        <span>Sistem Proteksi Server Aktif</span>
-      </div>
-      <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-        Ruang Antrean <span class="font-serif italic text-terracotta">Nordelia 2026</span>
-      </h1>
-      <p class="text-xs sm:text-sm text-umber leading-relaxed">
-        Antusiasme peserta sangat tinggi! Situs saat ini sedang melayani kapasitas optimal (<strong class="text-ink">150 pengunjung aktif</strong>). Anda berada di antrean prioritas agar proses pendaftaran tetap stabil dan lancar.
+<div id="waiting-room" data-return-url="{{ return_url }}" class="min-h-[80vh] flex items-center justify-center px-4 py-12">
+  <div class="max-w-sm w-full rounded-2xl border border-zinc-200 bg-white overflow-hidden text-center">
+    <div class="orv-gradient-bar"></div>
+    <div class="p-6 space-y-5">
+      <h1 class="text-xl font-extrabold text-zinc-950">Antrean Situs</h1>
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        Pengunjung sedang padat (batas 150 aktif). Halaman akan terbuka otomatis.
       </p>
-    </div>
-
-    <div class="p-4 rounded-md bg-paper border border-linen space-y-3">
-      <div class="flex items-center justify-between text-xs font-mono">
-        <span class="text-umber">Kapasitas Pengunjung Aktif</span>
-        <span id="queue-count" class="text-ink font-bold">150 / 150 Slot</span>
+      <div class="p-3.5 rounded-xl bg-zinc-50 border border-zinc-200 space-y-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-zinc-500">Slot</span>
+          <span id="queue-count" class="font-bold text-zinc-950">150 / 150</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-zinc-200 overflow-hidden">
+          <div id="queue-bar" class="h-full bg-orange-600" style="width:100%"></div>
+        </div>
+        <div class="flex justify-between text-[11px] text-zinc-500">
+          <span>Cek: <strong id="queue-countdown">3s</strong></span>
+          <span id="queue-status">Siaga</span>
+        </div>
       </div>
-      <div class="w-full h-2 rounded-full bg-sand overflow-hidden border border-linen">
-        <div id="queue-bar" class="h-full bg-terracotta rounded-full transition-all duration-500" style="width:100%"></div>
-      </div>
-      <div class="flex items-center justify-between text-[11px] text-muted pt-1">
-        <span>Pengecekan otomatis dalam: <strong id="queue-countdown" class="text-ink font-mono">3s</strong></span>
-        <span id="queue-status" class="text-ochre font-semibold">Dalam Antrean</span>
-      </div>
+      <button id="try-access" type="button" class="w-full py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors cursor-pointer">
+        Coba Sekarang
+      </button>
     </div>
-
-    <div class="text-xs text-umber bg-paper p-3.5 rounded-md border border-linen leading-relaxed text-left">
-      Halaman ini akan <strong class="text-ink">terbuka otomatis</strong> begitu slot giliran Anda tersedia. Mohon <strong class="text-ink">jangan menutup tab ini</strong> agar nomor antrean Anda tidak hilang.
-    </div>
-
-    <button id="try-access" type="button" class="w-full py-3 px-6 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors flex items-center justify-center gap-2">
-      <span>Coba Akses Sekarang</span>
-      <span>&rarr;</span>
-    </button>
   </div>
 </div>
 {% endblock %}

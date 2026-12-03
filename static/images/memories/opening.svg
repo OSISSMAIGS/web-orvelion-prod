@@ -1,9 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
-  <rect width="800" height="480" fill="#F1EBE0"/>
-  <rect x="32" y="32" width="736" height="416" rx="8" fill="#FAF7F2" stroke="#D4C8B4" stroke-width="2" stroke-dasharray="6 6"/>
-  <text x="400" y="180" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="18" fill="#B83B14">01 / Opening Ceremony</text>
-  <text x="400" y="235" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#1A1613">Parade &amp; Pembukaan Akbar</text>
-  <text x="400" y="272" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#5C534A">Festival Nordelia 2026 · SMA Ignatius Global School</text>
-  <rect x="290" y="315" width="220" height="34" rx="4" fill="#FFFFFF" stroke="#E3DACB" stroke-width="1"/>
-  <text x="400" y="336" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#847A6F" letter-spacing="0.08em">BINGKAI SIAP DIISI FOTO</text>
+  <rect width="800" height="480" fill="#F4F4F5"/>
+  <rect x="28" y="28" width="744" height="424" rx="10" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1.5"/>
+  <text x="400" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#EA580C" letter-spacing="0.06em">01 / OPENING CEREMONY</text>
+  <text x="400" y="238" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#09090B">Parade &amp; Pembukaan Akbar</text>
+  <text x="400" y="274" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#52525B">Festival Nordelia 2026 · SMA Ignatius Global School</text>
 </svg>

@@ -1,728 +1,133 @@
 {% extends "base.html" %}
-{% block title %}Voting Nominasi Guru | {{ site.name }}{% endblock %}
+{% block title %}Eduvella 2026 | {{ site.name }}{% endblock %}
 {% block content %}
-<style>
-  .nomination-card {
-    position: relative;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .nomination-card:focus-within,
-  .nomination-card.is-active {
-    z-index: 60 !important;
-    border-color: #B83B14 !important;
-    box-shadow: 0 12px 28px rgba(26, 22, 19, 0.1) !important;
-  }
-  .teacher-dropdown {
-    z-index: 70 !important;
-    background-color: #FFFFFF !important;
-  }
-</style>
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
 
-{% if google_client_id %}
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-{% endif %}
-
-<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
-
-  <!-- Breadcrumb -->
-  <div class="flex items-center gap-2 mb-6 text-xs">
-    <a href="/event" class="inline-flex items-center gap-1.5 text-umber hover:text-ink transition-colors font-semibold px-3 py-1 rounded bg-white border border-linen">
-      <span>&larr;</span>
-      <span>Halaman Event</span>
+  <div>
+    <a href="/event" class="text-xs font-semibold text-zinc-600 hover:text-orange-600 transition-colors">
+      &larr; Kembali ke Event
     </a>
-    <span class="text-muted">/</span>
-    <span class="font-mono text-terracotta font-bold px-2.5 py-1 rounded bg-white border border-linen text-[11px] uppercase tracking-wider">
-      Eduvella 2026 · Voting Guru
-    </span>
   </div>
 
-  <!-- OFFICIAL EVENT BANNER COVER -->
-  <div class="art-frame rounded-lg mb-6">
-    <div class="relative w-full h-48 sm:h-64 md:h-80 rounded overflow-hidden border border-linen bg-sand">
-      <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-           alt="Official Banner Eduvella 2026"
-           class="w-full h-full object-cover object-center" />
-      <div class="absolute top-3.5 left-3.5">
-        <span class="px-3 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-          Official Event Banner · Hari Guru Eduvella 2026
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header Card -->
-  <div class="editorial-card rounded-lg p-6 sm:p-10 border-t-4 border-t-terracotta mb-8">
-    <div class="space-y-4 max-w-3xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[11px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
-        <span>🏆</span>
-        <span>Pemenang Resmi Diumumkan · Eduvella 2026</span>
-      </div>
-
-      <h1 class="text-3xl sm:text-5xl font-extrabold text-ink tracking-tight leading-tight">
-        Voting Nominasi <span class="font-serif italic text-terracotta">Guru</span>
-      </h1>
-
-      <p class="text-sm sm:text-base text-umber leading-relaxed">
-        Periode voting telah berakhir dan rekapitulasi suara telah selesai. Saksikan daftar 10 guru pemenang Eduvella 2026.
-      </p>
-
-      <div class="pt-1">
-        <a href="/voting/pemenang"
-           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors">
-          <span>🏆 Buka Halaman Pemenang &rarr;</span>
-        </a>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs">
-        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-umber flex items-center gap-1.5">
-          <span class="font-mono font-bold text-ink">10</span>
-          <span>Kategori Nominasi</span>
-        </div>
-        <div class="px-3 py-1.5 rounded bg-paper border border-linen text-umber flex items-center gap-1.5">
-          <span class="font-mono font-bold text-sky-800">{{ teachers|length }}</span>
-          <span>Guru IGS Terdata</span>
-        </div>
-        <button type="button"
-                id="btn-open-teacher-roster"
-                class="px-3 py-1.5 rounded bg-white hover:bg-sand border border-linen text-ink font-semibold flex items-center gap-1.5 transition-colors cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-terracotta" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
-          <span>Daftar Guru IGS ({{ teachers|length }})</span>
-        </button>
-        <div class="px-3 py-1.5 rounded bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-center gap-1.5 font-medium">
-          <svg class="w-3.5 h-3.5 text-emerald-700"><use href="#i-shield"></use></svg>
-          <span>1 Orang = 1x Hak Pilih Sah</span>
-        </div>
-        <a href="/voting/hasil" class="px-3 py-1.5 rounded bg-amber-50 hover:bg-amber-100 border border-amber-200 text-ochre font-bold flex items-center gap-1.5 transition-colors">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-          </svg>
-          <span>Lihat Hasil &amp; Grafik &rarr;</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- VOTER NAME INPUT CARD -->
-  <div class="sticky top-20 z-30 mb-8" id="auth-section">
-    <div class="editorial-card rounded-lg p-5 sm:p-6 shadow-sm" id="auth-card">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-linen pb-3 mb-4">
-        <div class="space-y-1">
-          <div class="flex flex-wrap items-center gap-2">
-            <h3 class="text-base sm:text-lg font-extrabold text-ink">
-              Identitas Pemilih (Cukup Masukkan Nama Anda)
-            </h3>
-            <span class="font-mono px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-ochre border border-amber-200">
-              1 Orang = 1x Hak Pilih
-            </span>
-          </div>
-          <p class="text-xs text-umber">
-            Ketik nama Anda di bawah sebelum memilih guru untuk 10 nominasi. Setiap orang hanya dapat memberikan suara 1 kali.
-          </p>
-        </div>
-      </div>
-
+  <header class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+    <div class="orv-gradient-bar"></div>
+    <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
       <div class="space-y-2">
-        <div class="flex items-center rounded-md bg-paper border border-linen focus-within:border-ink transition-colors overflow-hidden p-1">
-          <span class="pl-3 pr-2 text-muted text-sm font-mono">Nama:</span>
-          <input type="text"
-                 id="input-voter-name"
-                 name="voter_name"
-                 required
-                 placeholder="Ketik nama lengkap Anda di sini (contoh: Nicholas Bryan / Aurel)..."
-                 autocomplete="name"
-                 class="w-full py-2.5 px-2 bg-transparent text-sm sm:text-base font-semibold text-ink placeholder-muted focus:outline-none" />
-        </div>
-
-        <div id="voter-status-alert" class="hidden p-3 rounded-md text-xs font-bold transition-all"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- PROGRESS TRACKER -->
-  <div class="mb-6 flex items-center justify-between p-3.5 rounded-md bg-white border border-linen">
-    <div class="flex items-center gap-2 text-xs font-semibold text-umber">
-      <svg class="w-4 h-4 text-terracotta"><use href="#i-check"></use></svg>
-      <span>Progres Pengisian:</span>
-      <span id="progress-text" class="text-ink font-mono font-bold">0 / 10 Nominasi Terisi</span>
-    </div>
-    <div class="w-32 sm:w-48 bg-sand rounded-full h-2 overflow-hidden border border-linen">
-      <div id="progress-bar" class="bg-terracotta h-full transition-all duration-300" style="width: 0%;"></div>
-    </div>
-  </div>
-
-  <!-- 10 NOMINATION CARDS FORM -->
-  <form id="voting-form" class="space-y-5">
-    {% for nom in nominations %}
-      <div class="nomination-card editorial-card rounded-lg p-6 sm:p-8"
-           data-nom-id="{{ nom.id }}"
-           data-nom-num="{{ nom.number }}"
-           data-base-z="{{ 30 - nom.number }}"
-           id="nom-card-{{ nom.id }}"
-           style="z-index: {{ 30 - nom.number }};">
-
-        <input type="hidden" name="{{ nom.id }}" id="input-nom-{{ nom.id }}" value="" />
-
-        <div class="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-5">
-          <div class="flex items-start gap-4">
-            <div class="w-12 h-12 rounded-md flex items-center justify-center shrink-0 border border-linen bg-paper text-2xl">
-              {{ nom.icon }}
-            </div>
-
-            <div class="space-y-1">
-              <div class="flex items-center gap-2">
-                <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-paper text-terracotta border border-linen">
-                  Nominasi {{ nom.number }}
-                </span>
-                <span class="font-mono text-[10px] font-medium text-muted">
-                  {{ nom.badge }}
-                </span>
-              </div>
-              <h3 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
-                {{ nom.title }}
-              </h3>
-              <p class="font-serif italic text-sm text-sky-800">
-                {{ nom.subtitle }}
-              </p>
-              <p class="text-xs text-umber pt-0.5 leading-relaxed">
-                {{ nom.description }}
-              </p>
-            </div>
-          </div>
-
-          <div id="pill-selected-{{ nom.id }}" class="hidden self-start md:self-auto px-2.5 py-1 rounded font-mono text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 flex items-center gap-1.5 shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-            <span>Sudah Dipilih</span>
-          </div>
-        </div>
-
-        <!-- SELECTED TEACHER DISPLAY BOX -->
-        <div id="selected-box-{{ nom.id }}" class="hidden mb-4 p-4 rounded-md bg-paper border border-terracotta/40 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-md bg-terracotta text-white font-bold flex items-center justify-center text-sm">
-              ✓
-            </div>
-            <div>
-              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">Guru Pilihan Anda:</div>
-              <div id="selected-name-{{ nom.id }}" class="text-sm sm:text-base font-extrabold text-ink"></div>
-            </div>
-          </div>
-          <button type="button"
-                  data-change-nom="{{ nom.id }}"
-                  class="px-3 py-1.5 rounded-md text-xs font-semibold text-ink bg-white hover:bg-sand transition-colors border border-linen">
-            Ganti Pilihan
-          </button>
-        </div>
-
-        <!-- SEARCH ENGINE AUTOCOMPLETE INPUT & DIRECT SELECT DROPDOWN -->
-        <div id="search-box-container-{{ nom.id }}" class="relative space-y-2.5">
-          <label class="block text-xs font-bold text-ink">
-            Cari atau Pilih Guru untuk Nominasi Ini:
-          </label>
-          <div class="relative">
-            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
-            <input type="text"
-                   id="search-input-{{ nom.id }}"
-                   data-nom-target="{{ nom.id }}"
-                   placeholder="Ketik nama atau gelar guru (contoh: Dotman, Budi, S.Pd...)"
-                   autocomplete="off"
-                   class="teacher-search-input w-full pl-10 pr-10 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink transition-colors" />
-
-            <button type="button"
-                    data-clear-search="{{ nom.id }}"
-                    class="btn-clear-search hidden absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink text-sm font-bold">
-              &times;
-            </button>
-          </div>
-
-          <!-- Dropdown Results Box -->
-          <div id="dropdown-{{ nom.id }}"
-               class="teacher-dropdown hidden absolute top-full left-0 right-0 mt-1.5 max-h-72 overflow-y-auto rounded-md bg-white border border-linen shadow-xl py-1 divide-y divide-linen/60 z-50">
-          </div>
-
-          <!-- Direct Select Dropdown -->
-          <div class="pt-0.5 flex flex-col sm:flex-row sm:items-center gap-2">
-            <span class="text-[11px] text-muted shrink-0">Atau pilih langsung dari daftar:</span>
-            <select id="select-nom-{{ nom.id }}"
-                    data-select-nom="{{ nom.id }}"
-                    class="teacher-native-select w-full py-2 px-3 rounded-md bg-paper border border-linen text-xs text-ink focus:outline-none focus:border-ink transition-colors cursor-pointer">
-              <option value="">-- Buka &amp; Pilih Dari Daftar Semua Guru ({{ teachers|length }} Guru IGS) --</option>
-              {% for t in teachers %}
-                <option value="{{ t }}">{{ loop.index }}. {{ t }}</option>
-              {% endfor %}
-            </select>
-          </div>
-        </div>
-
-      </div>
-    {% endfor %}
-
-    <!-- FINAL SUBMISSION BAR -->
-    <div class="editorial-card rounded-lg p-6 sm:p-8 text-center space-y-4 relative z-20 border-t-4 border-t-terracotta">
-      <div class="max-w-xl mx-auto space-y-2">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
-          <span>🏆 Pengumuman Resmi Pemenang Telah Dibuka</span>
-        </div>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Masa Voting Telah Selesai</h3>
-        <p class="text-xs text-umber">
-          Rekapitulasi perolehan suara resmi telah rampung. Saksikan daftar 10 guru pemenang Eduvella 2026 melalui tombol di bawah ini:
+        <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Eduvella 2026 · Selesai</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">
+          Nominasi Eduvella 2026
+        </h1>
+        <p class="text-sm text-zinc-600">
+          Masa pengumpulan suara telah selesai. Daftar pemenang resmi tersedia di halaman pengumuman.
         </p>
       </div>
 
-      <div class="pt-2 max-w-md mx-auto">
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
         <a href="/voting/pemenang"
            id="btn-submit-vote"
-           class="w-full py-3.5 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors flex items-center justify-center gap-2 text-center cursor-pointer">
-          <span>🏆 Lihat Pengumuman Pemenang Voting</span>
-          <span>&rarr;</span>
+           class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+          Lihat Pemenang &rarr;
         </a>
+        <button type="button"
+                id="btn-open-teacher-roster"
+                class="px-4 py-2.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer">
+          Daftar Guru ({{ teachers|length }})
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="space-y-1">
+    {% for nom in nominations %}
+      <div class="w-full md:w-[48%] {% if loop.index is odd %}mr-auto{% else %}ml-auto{% endif %} rounded-xl border border-zinc-200 bg-white p-4 sm:p-5 flex items-baseline gap-3">
+        <span class="px-2 py-0.5 rounded bg-orange-50 text-xs font-bold text-orange-700 tabular-nums border border-orange-200 shrink-0">{{ "%02d" | format(nom.number) }}</span>
+        <span class="text-sm font-bold text-zinc-900">{{ nom.title }}</span>
       </div>
 
-      <div id="submit-alert" class="hidden max-w-md mx-auto p-3 rounded-md text-xs font-bold"></div>
-    </div>
-  </form>
-
-</div>
-
-<!-- VOTING CLOSED POP-UP MODAL -->
-<div id="modal-voting-closed" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-md rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl text-center space-y-5">
-    <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-amber-50 border border-amber-200 text-ochre text-2xl">
-      ⏳
-    </div>
-
-    <div class="space-y-2">
-      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded bg-amber-50 text-ochre border border-amber-200">
-        Informasi Panitia Eduvella 2026
-      </span>
-      <h3 class="text-2xl font-extrabold text-ink leading-tight">
-        Masa voting telah usai, nantikan hasilnya!
-      </h3>
-      <p class="text-xs text-umber leading-relaxed pt-1">
-        Pengumpulan suara apresiasi untuk 10 nominasi guru Ignatius Global School telah resmi ditutup. Terima kasih atas partisipasi seluruh siswa-siswi IGS. Rekapitulasi suara sedang diproses.
-      </p>
-    </div>
-
-    <div class="pt-2 flex flex-col gap-2.5">
-      <button type="button"
-              id="btn-close-modal-closed"
-              class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors cursor-pointer">
-        Tutup Pop-Up &times;
-      </button>
-      <a href="/event" class="w-full py-2.5 rounded-md font-semibold text-xs uppercase tracking-wider bg-paper hover:bg-sand text-ink border border-linen transition-colors text-center">
-        Kembali ke Halaman Event &rarr;
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- SUCCESS MODAL -->
-<div id="modal-success" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-lg rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl text-center space-y-5">
-    <div class="w-14 h-14 rounded-full mx-auto flex items-center justify-center bg-emerald-50 border border-emerald-200 text-emerald-700 text-2xl">
-      🎉
-    </div>
-
-    <div class="space-y-2">
-      <span class="inline-block font-mono text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
-        Voting Berhasil Dikirim
-      </span>
-      <h3 class="text-2xl font-extrabold text-ink">Terima Kasih Atas Suara Anda!</h3>
-      <p class="text-xs text-umber leading-relaxed">
-        Suara dan apresiasi Anda untuk 10 nominasi guru Ignatius Global School telah sukses tersimpan di database resmi. Terima kasih atas partisipasi Anda!
-      </p>
-    </div>
-
-    <div class="pt-2 flex flex-col sm:flex-row gap-3">
-      <a href="/event" class="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider bg-paper hover:bg-sand text-ink border border-linen transition-colors text-center">
-        Kembali ke Halaman Event
-      </a>
-      <a href="/" class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider bg-terracotta hover:bg-terracottaDark text-white transition-colors text-center">
-        Menuju Beranda
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL ROSTER SEMUA GURU IGS -->
-<div id="modal-all-teachers" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-3xl max-h-[88vh] flex flex-col rounded-lg bg-white border border-linen shadow-xl overflow-hidden">
-
-    <div class="p-5 sm:p-6 border-b border-linen flex items-center justify-between gap-3 bg-paper">
-      <div>
-        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-          Roster Resmi
+      {% if not loop.last %}
+        <div class="hidden md:block" aria-hidden="true">
+          <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="w-full h-8 overflow-visible">
+            {% if loop.index is odd %}
+              <path d="M 240 0 C 240 18, 760 16, 760 34" fill="none" stroke="#FDBA74" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+              <path d="M 240 0 C 240 18, 760 16, 760 34" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            {% else %}
+              <path d="M 760 0 C 760 18, 240 16, 240 34" fill="none" stroke="#FDBA74" stroke-opacity="0.4" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+              <path d="M 760 0 C 760 18, 240 16, 240 34" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            {% endif %}
+          </svg>
         </div>
-        <h3 class="text-lg sm:text-2xl font-extrabold text-ink mt-0.5">
-          Daftar Guru Ignatius Global School ({{ teachers|length }} Guru)
-        </h3>
-        <p class="text-xs text-umber">
-          Daftar seluruh bapak dan ibu guru IGS terdata untuk nominasi Eduvella 2026.
-        </p>
-      </div>
-      <button type="button"
-              id="btn-close-all-teachers"
-              class="w-9 h-9 rounded-md bg-white hover:bg-sand text-ink border border-linen flex items-center justify-center text-lg font-bold transition-colors shrink-0">
-        &times;
-      </button>
-    </div>
-
-    <div class="p-4 border-b border-linen bg-white">
-      <div class="relative">
-        <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"><use href="#i-search"></use></svg>
-        <input type="text"
-               id="modal-teacher-search"
-               placeholder="Cari nama guru di modal ini..."
-               class="w-full pl-10 pr-4 py-2.5 rounded-md bg-paper border border-linen text-xs sm:text-sm text-ink placeholder-muted focus:outline-none focus:border-ink" />
-      </div>
-    </div>
-
-    <div id="modal-teacher-list" class="p-4 sm:p-6 overflow-y-auto text-xs sm:text-sm">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="modal-teacher-grid">
-        {% for t in teachers %}
-        <div class="modal-teacher-item p-2.5 rounded-md bg-paper hover:bg-sand border border-linen transition-colors flex items-center gap-2.5">
-          <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-white text-terracotta shrink-0 border border-linen">
-            {{ loop.index }}
-          </span>
-          <span class="text-ink font-medium teacher-label">{{ t }}</span>
+        <div class="flex md:hidden justify-center" aria-hidden="true">
+          <svg viewBox="0 0 64 28" class="w-16 h-7 overflow-visible">
+            <path d="M 32 0 C 48 9, 16 19, 32 28" fill="none" stroke="#EA580C" stroke-width="2" stroke-linecap="round" />
+          </svg>
         </div>
-        {% endfor %}
-      </div>
-    </div>
+      {% endif %}
+    {% endfor %}
+  </section>
 
-    <div class="p-4 border-t border-linen bg-paper text-right">
-      <button type="button"
-              id="btn-close-all-teachers-bottom"
-              class="px-5 py-2.5 rounded-md bg-ink hover:bg-terracotta text-white text-xs font-bold uppercase tracking-wider transition-colors">
+</div>
+
+<!-- Modal Daftar Guru -->
+<div id="modal-all-teachers" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-xl bg-white border border-zinc-200 shadow-xl overflow-hidden">
+    <div class="p-4 sm:p-5 border-b border-zinc-200 flex items-center justify-between gap-3">
+      <h3 class="text-base font-bold text-zinc-900">Daftar Guru IGS ({{ teachers|length }})</h3>
+      <button type="button" id="btn-close-all-teachers" class="px-2.5 py-1 text-sm text-zinc-500 hover:text-orange-600 cursor-pointer">&times;</button>
+    </div>
+    <div class="p-3.5 border-b border-zinc-200 bg-zinc-50">
+      <input type="text"
+             id="modal-teacher-search"
+             placeholder="Cari nama guru..."
+             class="w-full px-3.5 py-2 rounded-lg bg-white border border-zinc-200 text-xs sm:text-sm text-zinc-900 focus:outline-none focus:border-orange-600" />
+    </div>
+    <div class="p-4 overflow-y-auto text-xs sm:text-sm divide-y divide-zinc-100" id="modal-teacher-list">
+      {% for t in teachers %}
+        <div class="modal-teacher-item py-2 flex items-center gap-3">
+          <span class="text-xs text-zinc-400 tabular-nums w-6 shrink-0">{{ loop.index }}</span>
+          <span class="text-zinc-900 teacher-label">{{ t }}</span>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="p-3 border-t border-zinc-200 text-right bg-zinc-50">
+      <button type="button" id="btn-close-all-teachers-bottom" class="px-4 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold cursor-pointer">
         Tutup
       </button>
     </div>
   </div>
 </div>
 
-<!-- EMBEDDED MASTER DATA -->
-<script id="teachers-data" type="application/json">{{ teachers | tojson | safe }}</script>
-<script id="nominations-data" type="application/json">{{ nominations | tojson | safe }}</script>
-<script id="auth-initial-data" type="application/json">
-  {{ {"current_user": current_user, "has_voted": has_voted, "school_domain": school_domain} | tojson | safe }}
-</script>
-
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  const teachers = JSON.parse(document.getElementById("teachers-data").textContent || "[]");
-  const nominations = JSON.parse(document.getElementById("nominations-data").textContent || "[]");
-  const initialAuth = JSON.parse(document.getElementById("auth-initial-data").textContent || "{}");
+  const btnOpen = document.getElementById("btn-open-teacher-roster");
+  const modal = document.getElementById("modal-all-teachers");
+  const btnCloseTop = document.getElementById("btn-close-all-teachers");
+  const btnCloseBottom = document.getElementById("btn-close-all-teachers-bottom");
+  const searchInput = document.getElementById("modal-teacher-search");
+  const items = document.querySelectorAll(".modal-teacher-item");
 
-  const SCHOOL_DOMAIN = initialAuth.school_domain || "students.ignatiusglobal.sch.id";
-  let currentUser = initialAuth.current_user || null;
-  let userHasVoted = Boolean(initialAuth.has_voted);
-
-  const inputVoterName = document.getElementById("input-voter-name");
-  const voterStatusAlert = document.getElementById("voter-status-alert");
-  const btnSubmit = document.getElementById("btn-submit-vote");
-
-  if (userHasVoted || localStorage.getItem("eduvella_voted_flag") === "true") {
-    userHasVoted = true;
-    const prevName = localStorage.getItem("eduvella_voted_user") || "";
-    if (voterStatusAlert) {
-      voterStatusAlert.classList.remove("hidden");
-      voterStatusAlert.className = "p-3.5 rounded-md text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200";
-      voterStatusAlert.innerHTML = `⚠️ Perangkat ini telah mencatat pengiriman suara${prevName ? ' atas nama <strong>' + prevName + '</strong>' : ''}. Setiap orang hanya berhak memberikan 1 kali suara!`;
-    }
-    if (inputVoterName && prevName) {
-      inputVoterName.value = prevName;
-      inputVoterName.readOnly = true;
-    }
-    if (btnSubmit) {
-      btnSubmit.disabled = false;
-      btnSubmit.classList.remove("opacity-50", "cursor-not-allowed");
-    }
-  }
-
-  let nameCheckTimer = null;
-  if (inputVoterName && !userHasVoted) {
-    inputVoterName.addEventListener("input", function() {
-      const val = inputVoterName.value.trim();
-      clearTimeout(nameCheckTimer);
-      if (val.length < 2) {
-        if (voterStatusAlert) voterStatusAlert.classList.add("hidden");
-        return;
-      }
-      nameCheckTimer = setTimeout(async function() {
-        try {
-          const resp = await fetch("/api/voting/check-name?name=" + encodeURIComponent(val));
-          const res = await resp.json();
-          if (res.has_voted) {
-            showVoterAlert(`⚠️ Nama '${val}' sudah pernah digunakan untuk voting pada ${res.voted_at || 'sebelumnya'}. Setiap siswa hanya berhak memilih 1 kali!`, "error");
-          } else {
-            if (voterStatusAlert) voterStatusAlert.classList.add("hidden");
-          }
-        } catch (e) {}
-      }, 400);
-    });
-  }
-
-  function showVoterAlert(msg, type) {
-    if (!voterStatusAlert) return;
-    voterStatusAlert.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-rose-50", "text-rose-800", "border-rose-200", "border");
-    if (type === "success") {
-      voterStatusAlert.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200", "border");
-    } else {
-      voterStatusAlert.classList.add("bg-rose-50", "text-rose-800", "border-rose-200", "border");
-    }
-    voterStatusAlert.innerText = msg;
-  }
-
-  nominations.forEach(function(nom) {
-    const nomId = nom.id;
-    const cardEl = document.getElementById("nom-card-" + nomId);
-    const searchInput = document.getElementById("search-input-" + nomId);
-    const dropdown = document.getElementById("dropdown-" + nomId);
-    const hiddenInput = document.getElementById("input-nom-" + nomId);
-    const selectedBox = document.getElementById("selected-box-" + nomId);
-    const selectedName = document.getElementById("selected-name-" + nomId);
-    const pillSelected = document.getElementById("pill-selected-" + nomId);
-    const searchContainer = document.getElementById("search-box-container-" + nomId);
-    const nativeSelect = document.getElementById("select-nom-" + nomId);
-    const clearBtn = searchContainer.querySelector(".btn-clear-search");
-
-    function openActiveCard() {
-      document.querySelectorAll(".nomination-card").forEach(function(c) {
-        c.classList.remove("is-active");
-        c.style.zIndex = c.getAttribute("data-base-z") || "";
-      });
-      if (cardEl) {
-        cardEl.classList.add("is-active");
-        cardEl.style.zIndex = "60";
-      }
-    }
-
-    function renderTeachers(query) {
-      const q = (query || "").trim().toLowerCase();
-      dropdown.innerHTML = "";
-
-      let matches = [];
-      if (!q) {
-        matches = teachers;
-      } else {
-        matches = teachers.filter(function(t) {
-          return t.toLowerCase().includes(q);
-        });
-      }
-
-      if (matches.length === 0) {
-        const noRes = document.createElement("div");
-        noRes.className = "p-4 text-xs text-muted text-center";
-        noRes.innerText = "Tidak ada nama guru yang cocok dengan '" + query + "'";
-        dropdown.appendChild(noRes);
-        dropdown.classList.remove("hidden");
-        return;
-      }
-
-      if (!q) {
-        const headerInfo = document.createElement("div");
-        headerInfo.className = "px-4 py-2 text-[11px] font-bold text-ink bg-paper border-b border-linen flex items-center justify-between sticky top-0 z-10";
-        headerInfo.innerHTML = `<span>Daftar Guru IGS (${teachers.length} Guru)</span><span class="text-muted font-normal">Scroll ke bawah &darr;</span>`;
-        dropdown.appendChild(headerInfo);
-      }
-
-      matches.forEach(function(teacher) {
-        const item = document.createElement("button");
-        item.type = "button";
-        item.className = "w-full text-left px-4 py-2.5 text-xs sm:text-sm text-ink hover:bg-paper transition-colors flex items-center justify-between group";
-
-        if (q) {
-          const regex = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ")", "gi");
-          const highlighted = teacher.replace(regex, "<span class='text-terracotta font-extrabold bg-amber-100 px-1 rounded'>$1</span>");
-          item.innerHTML = `<span class='font-medium'>${highlighted}</span><span class='opacity-0 group-hover:opacity-100 text-terracotta font-bold text-xs bg-white px-2 py-0.5 rounded border border-linen'>Pilih &check;</span>`;
-        } else {
-          item.innerHTML = `<span class='font-medium'>${teacher}</span><span class='opacity-0 group-hover:opacity-100 text-terracotta font-bold text-xs bg-white px-2 py-0.5 rounded border border-linen'>Pilih &check;</span>`;
-        }
-
-        item.addEventListener("click", function() {
-          selectTeacher(teacher);
-        });
-
-        dropdown.appendChild(item);
-      });
-
-      openActiveCard();
-      dropdown.classList.remove("hidden");
-    }
-
-    function selectTeacher(teacherName) {
-      hiddenInput.value = teacherName;
-      selectedName.innerText = teacherName;
-      if (nativeSelect) nativeSelect.value = teacherName;
-      selectedBox.classList.remove("hidden");
-      pillSelected.classList.remove("hidden");
-      searchContainer.classList.add("hidden");
-      dropdown.classList.add("hidden");
-      if (cardEl) {
-        cardEl.classList.remove("is-active");
-        cardEl.style.zIndex = cardEl.getAttribute("data-base-z") || "";
-      }
-      searchInput.value = "";
-      if (clearBtn) clearBtn.classList.add("hidden");
-
-      updateProgress();
-    }
-
-    if (nativeSelect) {
-      nativeSelect.addEventListener("change", function() {
-        const val = nativeSelect.value;
-        if (val) {
-          selectTeacher(val);
-        }
-      });
-    }
-
-    searchInput.addEventListener("focus", function() {
-      openActiveCard();
-      renderTeachers(searchInput.value);
-    });
-
-    searchInput.addEventListener("input", function() {
-      const val = searchInput.value;
-      if (val) {
-        if (clearBtn) clearBtn.classList.remove("hidden");
-      } else {
-        if (clearBtn) clearBtn.classList.add("hidden");
-      }
-      renderTeachers(val);
-    });
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function() {
+  if (btnOpen && modal) {
+    const open = function() {
+      modal.classList.remove("hidden");
+      if (searchInput) {
         searchInput.value = "";
-        clearBtn.classList.add("hidden");
-        renderTeachers("");
+        items.forEach(function(el) { el.style.display = ""; });
         searchInput.focus();
-      });
-    }
-
-    const changeBtn = selectedBox.querySelector("[data-change-nom]");
-    if (changeBtn) {
-      changeBtn.addEventListener("click", function() {
-        hiddenInput.value = "";
-        if (nativeSelect) nativeSelect.value = "";
-        selectedBox.classList.add("hidden");
-        pillSelected.classList.add("hidden");
-        searchContainer.classList.remove("hidden");
-        openActiveCard();
-        searchInput.focus();
-        renderTeachers("");
-        updateProgress();
-      });
-    }
-
-    document.addEventListener("click", function(e) {
-      if (!searchContainer.contains(e.target)) {
-        dropdown.classList.add("hidden");
-        if (cardEl && !cardEl.contains(document.activeElement)) {
-          cardEl.classList.remove("is-active");
-          cardEl.style.zIndex = cardEl.getAttribute("data-base-z") || "";
-        }
-      }
-    });
-  });
-
-  function updateProgress() {
-    let filled = 0;
-    nominations.forEach(function(nom) {
-      const val = document.getElementById("input-nom-" + nom.id).value.trim();
-      if (val) filled++;
-    });
-
-    const percent = Math.round((filled / nominations.length) * 100);
-    document.getElementById("progress-text").innerText = `${filled} / ${nominations.length} Nominasi Terisi`;
-    document.getElementById("progress-bar").style.width = `${percent}%`;
-  }
-
-  const votingForm = document.getElementById("voting-form");
-  const submitAlert = document.getElementById("submit-alert");
-
-  if (btnSubmit) {
-    btnSubmit.addEventListener("click", function() {
-      window.location.href = "/voting/pemenang";
-    });
-  }
-
-  if (votingForm) {
-    votingForm.addEventListener("submit", function(e) {
-      e.preventDefault();
-      window.location.href = "/voting/pemenang";
-    });
-  }
-
-  const btnCloseClosedModal = document.getElementById("btn-close-modal-closed");
-  if (btnCloseClosedModal) {
-    btnCloseClosedModal.addEventListener("click", function() {
-      const modal = document.getElementById("modal-voting-closed");
-      if (modal) modal.classList.add("hidden");
-    });
-  }
-
-  const modalVotingClosed = document.getElementById("modal-voting-closed");
-  if (modalVotingClosed) {
-    modalVotingClosed.addEventListener("click", function(e) {
-      if (e.target === modalVotingClosed) {
-        modalVotingClosed.classList.add("hidden");
-      }
-    });
-  }
-
-  function showSubmitAlert(msg, type) {
-    if (!submitAlert) return;
-    submitAlert.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-rose-50", "text-rose-800", "border-rose-200", "border");
-    if (type === "success") {
-      submitAlert.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200", "border");
-    } else {
-      submitAlert.classList.add("bg-rose-50", "text-rose-800", "border-rose-200", "border");
-    }
-    submitAlert.innerText = msg;
-  }
-
-  const btnOpenRoster = document.getElementById("btn-open-teacher-roster");
-  const modalAllTeachers = document.getElementById("modal-all-teachers");
-  const btnCloseAllTeachers = document.getElementById("btn-close-all-teachers");
-  const btnCloseAllTeachersBottom = document.getElementById("btn-close-all-teachers-bottom");
-  const modalTeacherSearch = document.getElementById("modal-teacher-search");
-  const modalTeacherItems = document.querySelectorAll(".modal-teacher-item");
-
-  if (btnOpenRoster && modalAllTeachers) {
-    const openModal = function() {
-      modalAllTeachers.classList.remove("hidden");
-      if (modalTeacherSearch) {
-        modalTeacherSearch.value = "";
-        modalTeacherItems.forEach(function(el) { el.style.display = ""; });
-        setTimeout(function() { modalTeacherSearch.focus(); }, 100);
       }
     };
-    const closeModal = function() {
-      modalAllTeachers.classList.add("hidden");
-    };
+    const close = function() { modal.classList.add("hidden"); };
 
-    btnOpenRoster.addEventListener("click", openModal);
-    if (btnCloseAllTeachers) btnCloseAllTeachers.addEventListener("click", closeModal);
-    if (btnCloseAllTeachersBottom) btnCloseAllTeachersBottom.addEventListener("click", closeModal);
+    btnOpen.addEventListener("click", open);
+    btnCloseTop?.addEventListener("click", close);
+    btnCloseBottom?.addEventListener("click", close);
+    modal.addEventListener("click", function(e) { if (e.target === modal) close(); });
 
-    modalAllTeachers.addEventListener("click", function(e) {
-      if (e.target === modalAllTeachers) closeModal();
-    });
-
-    if (modalTeacherSearch) {
-      modalTeacherSearch.addEventListener("input", function() {
-        const q = modalTeacherSearch.value.trim().toLowerCase();
-        modalTeacherItems.forEach(function(el) {
-          const text = (el.querySelector(".teacher-label")?.textContent || "").toLowerCase();
-          if (!q || text.includes(q)) {
-            el.style.display = "";
-          } else {
-            el.style.display = "none";
-          }
-        });
+    searchInput?.addEventListener("input", function() {
+      const q = searchInput.value.trim().toLowerCase();
+      items.forEach(function(el) {
+        const text = (el.querySelector(".teacher-label")?.textContent || "").toLowerCase();
+        el.style.display = (!q || text.includes(q)) ? "" : "none";
       });
-    }
+    });
   }
 });
 </script>

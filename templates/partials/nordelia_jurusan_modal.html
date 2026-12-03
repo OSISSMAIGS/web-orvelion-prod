@@ -1,42 +1,38 @@
-<!-- MODAL POPUP: BLOKIR KELAS IPS UNTUK 6 CABANG OSN IPA -->
-<div id="modal-ips-blocked" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-md rounded-lg p-6 sm:p-7 bg-white border border-linen shadow-xl text-center">
+<!-- MODAL POPUP: BLOKIR KELAS IPS -->
+<div id="modal-ips-blocked" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="relative w-full max-w-md rounded-xl p-6 sm:p-7 bg-white border border-zinc-200 shadow-xl text-center">
 
-    <button type="button" id="btn-close-ips-blocked" class="absolute top-4 right-4 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen transition-colors" aria-label="Tutup">
+    <button type="button" id="btn-close-ips-blocked" class="absolute top-4 right-4 p-2 rounded-lg bg-zinc-50 text-zinc-500 hover:text-zinc-950 border border-zinc-200 transition-colors cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
-    <div class="mx-auto w-14 h-14 rounded-lg flex items-center justify-center bg-amber-50 text-ochre text-2xl mb-4 border border-amber-200">
-      ⚠️
-    </div>
+    <p class="text-[11px] font-semibold uppercase tracking-wider text-flame mt-1">
+      Ketentuan Peminatan OSN
+    </p>
 
-    <span class="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">
-      Pemberitahuan Peminatan OSN
-    </span>
-
-    <h3 class="text-xl font-extrabold text-ink mt-3 leading-snug">
-      Cabang Tidak Tersedia untuk IPS
+    <h3 class="text-xl font-extrabold text-zinc-950 mt-2 leading-snug">
+      Cabang Khusus Kelas IPA
     </h3>
 
-    <div class="mt-4 p-4 rounded-md bg-paper border border-linen text-left">
-      <p id="ips-blocked-message" class="text-xs text-umber leading-relaxed">
-        Maaf, <strong id="ips-blocked-cabang-name" class="text-terracotta font-bold">Olimpiade Fisika</strong> tidak tersedia untuk kelas IPS. Siswa kelas IPS hanya diperbolehkan mendaftar cabang Matematika, Kebumian, Geografi, dan Ekonomi.
+    <div class="mt-4 p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-left">
+      <p id="ips-blocked-message" class="text-xs text-zinc-600 leading-relaxed">
+        Maaf, <strong id="ips-blocked-cabang-name" class="text-flame font-semibold">Olimpiade Fisika</strong> tidak tersedia untuk kelas IPS. Siswa kelas IPS dapat memilih Matematika, Kebumian, Geografi, dan Ekonomi.
       </p>
     </div>
 
-    <div class="mt-6 space-y-2.5">
+    <div class="mt-6 space-y-2">
       <button type="button" id="btn-switch-to-ipa"
-              class="w-full py-3 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-sky-700 hover:bg-sky-800 transition-colors flex items-center justify-center gap-2">
-        <span>Saya Siswa Kelas IPA (Ganti Peminatan)</span>
+              class="w-full py-2.5 rounded-lg text-xs font-semibold text-white bg-cobalt hover:bg-sky-700 transition-colors cursor-pointer">
+        Saya Siswa Kelas IPA
       </button>
 
       <button type="button" id="btn-show-ips-cabang"
-              class="w-full py-3 rounded-md text-xs font-semibold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
-        <span>Lihat Cabang untuk IPS (Matematika, Kebumian, Geografi, Ekonomi)</span>
+              class="w-full py-2.5 rounded-lg text-xs font-semibold text-zinc-800 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 transition-colors cursor-pointer">
+        Lihat Cabang untuk IPS
       </button>
 
       <button type="button" id="btn-close-ips-modal-footer"
-              class="w-full py-2 text-xs font-semibold text-muted hover:text-ink transition-colors">
+              class="w-full py-2 text-xs font-medium text-zinc-500 hover:text-zinc-950 transition-colors cursor-pointer">
         Tutup
       </button>
     </div>
@@ -44,66 +40,59 @@
   </div>
 </div>
 
-<!-- MODAL PROMPT: PILIH PEMINATAN IPA / IPS SEBELUM DAFTAR CABANG OSN -->
-<div id="modal-confirm-jurusan" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-lg rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl">
+<!-- MODAL PROMPT: PILIH PEMINATAN IPA / IPS -->
+<div id="modal-confirm-jurusan" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="relative w-full max-w-lg rounded-xl p-6 sm:p-8 bg-white border border-zinc-200 shadow-xl">
 
-    <button type="button" id="btn-close-confirm-jurusan" class="absolute top-4 right-4 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen transition-colors" aria-label="Tutup">
+    <button type="button" id="btn-close-confirm-jurusan" class="absolute top-4 right-4 p-2 rounded-lg bg-zinc-50 text-zinc-500 hover:text-zinc-950 border border-zinc-200 transition-colors cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
-    <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-md flex items-center justify-center bg-sky-50 border border-sky-200 text-sky-800">
-        <svg class="w-5 h-5"><use href="#i-trophy"></use></svg>
-      </div>
-      <div>
-        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-          Peminatan Kelas Peserta
-        </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Tentukan Peminatan Kelas</h3>
-      </div>
+    <div class="mb-4">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-cobalt">Peminatan Kelas</p>
+      <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Konfirmasi Peminatan</h3>
     </div>
 
-    <p class="text-xs text-umber mb-5 leading-relaxed">
-      Anda memilih cabang <strong id="confirm-jurusan-cabang-name" class="text-ink">-</strong>. Berdasarkan ketentuan OSN, mohon konfirmasi jenis kelas Anda:
+    <p class="text-xs text-zinc-600 mb-5 leading-relaxed">
+      Cabang terpilih: <strong id="confirm-jurusan-cabang-name" class="text-zinc-950">-</strong>. Pilih jurusan kelas Anda:
     </p>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
       <button type="button" id="btn-choose-ipa"
-              class="p-4 rounded-lg bg-paper hover:bg-white border border-linen hover:border-sky-600 text-left transition-colors group flex flex-col justify-between">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-sky-800">MIPA</span>
-            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">Semua OSN</span>
+              class="p-4 rounded-xl bg-zinc-50 hover:bg-white border border-zinc-200 hover:border-cobalt text-left transition-colors group flex flex-col justify-between cursor-pointer">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-cobalt">
+            <span>MIPA</span>
+            <span class="text-zinc-400">9 Cabang</span>
           </div>
-          <h4 class="font-bold text-ink group-hover:text-sky-800 text-sm">Kelas IPA (MIPA)</h4>
-          <p class="text-[11px] text-umber leading-snug">Dapat mendaftar di seluruh 9 cabang OSN.</p>
+          <h4 class="font-bold text-zinc-950 group-hover:text-cobalt text-sm">Kelas IPA</h4>
+          <p class="text-[11px] text-zinc-500 leading-snug">Seluruh cabang OSN tersedia.</p>
         </div>
-        <div class="mt-3 pt-2 border-t border-linen text-xs font-bold text-sky-800 flex items-center justify-between">
+        <div class="mt-3 pt-2 border-t border-zinc-200 text-xs font-semibold text-cobalt flex items-center justify-between">
           <span>Pilih IPA</span>
           <span>&rarr;</span>
         </div>
       </button>
 
       <button type="button" id="btn-choose-ips"
-              class="p-4 rounded-lg bg-paper hover:bg-white border border-linen hover:border-ochre text-left transition-colors group flex flex-col justify-between">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold text-ochre">Sosial</span>
-            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">4 Cabang</span>
+              class="p-4 rounded-xl bg-zinc-50 hover:bg-white border border-zinc-200 hover:border-flame text-left transition-colors group flex flex-col justify-between cursor-pointer">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-flame">
+            <span>Sosial</span>
+            <span class="text-zinc-400">4 Cabang</span>
           </div>
-          <h4 class="font-bold text-ink group-hover:text-ochre text-sm">Kelas IPS (Sosial)</h4>
-          <p class="text-[11px] text-umber leading-snug">Khusus cabang Matematika, Kebumian, Geografi, dan Ekonomi.</p>
+          <h4 class="font-bold text-zinc-950 group-hover:text-flame text-sm">Kelas IPS</h4>
+          <p class="text-[11px] text-zinc-500 leading-snug">Matematika, Kebumian, Geografi, Ekonomi.</p>
         </div>
-        <div class="mt-3 pt-2 border-t border-linen text-xs font-bold text-ochre flex items-center justify-between">
+        <div class="mt-3 pt-2 border-t border-zinc-200 text-xs font-semibold text-flame flex items-center justify-between">
           <span>Pilih IPS</span>
           <span>&rarr;</span>
         </div>
       </button>
     </div>
 
-    <div class="text-center pt-2 border-t border-linen">
-      <button type="button" id="btn-cancel-confirm-jurusan" class="text-xs text-muted hover:text-ink underline">
+    <div class="text-center pt-2 border-t border-zinc-100">
+      <button type="button" id="btn-cancel-confirm-jurusan" class="text-xs text-zinc-500 hover:text-zinc-950 underline cursor-pointer">
         Batal
       </button>
     </div>

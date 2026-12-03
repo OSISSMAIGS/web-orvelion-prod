@@ -300,7 +300,8 @@ def init_optimizations(app: Flask) -> None:
         # langsung terlihat dan render browser identik sepenuhnya.
         if request.endpoint == "static":
             mt = (response.mimetype or "").lower()
-            if mt not in _JS_MIMETYPES:
+            has_ver = bool(request.args.get("v"))
+            if mt not in _JS_MIMETYPES and not has_ver:
                 response.headers["Cache-Control"] = "no-cache"
 
         response.headers.setdefault("X-Content-Type-Options", "nosniff")

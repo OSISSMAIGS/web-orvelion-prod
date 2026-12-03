@@ -1,109 +1,103 @@
 {% extends "base.html" %}
 
-{% block title %}Hasil Voting Guru Eduvella 2026 - OSIS Orvélion IGS{% endblock %}
+{% block title %}Rekapitulasi Panitia Eduvella 2026 · OSIS Orvélion IGS{% endblock %}
 
 {% block content %}
-<div class="relative min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-ink">
+<div class="relative min-h-screen py-10 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-zinc-950">
 
   <!-- Breadcrumbs & Quick Back -->
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-    <nav class="flex items-center gap-2 text-muted">
-      <a href="/" class="hover:text-ink transition-colors">Beranda</a>
+  <div class="mb-8 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <nav class="flex items-center gap-2 text-zinc-500">
+      <a href="/" class="hover:text-zinc-950 transition-colors">Beranda</a>
       <span>/</span>
-      <a href="/event" class="hover:text-ink transition-colors">Event</a>
+      <a href="/event" class="hover:text-zinc-950 transition-colors">Event</a>
       <span>/</span>
-      <a href="/voting" class="hover:text-ink transition-colors">Voting Eduvella</a>
+      <a href="/voting/pemenang" class="hover:text-zinc-950 transition-colors">Pemenang Eduvella</a>
       <span>/</span>
-      <span class="text-terracotta font-bold">Hasil &amp; Grafik</span>
+      <span class="text-zinc-900 font-medium">Rekapitulasi Panitia</span>
     </nav>
     <div class="flex items-center gap-2">
-      <a href="/voting" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white hover:bg-sand border border-linen text-xs font-semibold text-ink transition-colors">
-        <span>&larr; Formulir Voting</span>
+      <a href="/voting/pemenang" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-zinc-50 border border-zinc-200 text-xs font-semibold text-zinc-700 transition-colors">
+        <span>&larr; Halaman Pemenang</span>
       </a>
       {% if is_authed %}
-      <button id="btn-refresh-data" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-ochre transition-colors cursor-pointer">
+      <button id="btn-refresh-data" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-xs font-semibold text-zinc-800 transition-colors cursor-pointer">
         <svg id="refresh-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
         </svg>
         <span id="refresh-text">Refresh Data</span>
       </button>
       <form action="/voting/hasil/logout" method="POST" class="inline m-0">
-        <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-800 transition-colors cursor-pointer">
+        <button type="submit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-800 transition-colors cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-          <span>Kunci Hasil</span>
+          <span>Kunci</span>
         </button>
       </form>
       {% endif %}
     </div>
   </div>
 
-  <!-- Hero Event Banner -->
-  <div class="editorial-card rounded-lg overflow-hidden mb-8">
-    <div class="relative w-full h-44 sm:h-60 md:h-64 overflow-hidden border-b border-linen bg-sand">
-      <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-           alt="Official Banner Eduvella 2026"
-           class="w-full h-full object-cover object-center" />
-      <div class="absolute top-3.5 left-4">
-        <span class="px-3 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-          Official Results · Eduvella 2026
-        </span>
-      </div>
-    </div>
-    <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-end justify-between gap-3 bg-white">
-      <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-          Hasil Real-Time <span class="font-serif italic text-terracotta">Voting Guru</span>
+  <!-- Page Header -->
+  <div class="rounded-2xl border border-zinc-200 bg-white overflow-hidden mb-8">
+    <div class="orv-gradient-bar"></div>
+    <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-semibold uppercase tracking-wider text-orange-600">Panel Panitia · Eduvella 2026</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 tracking-tight">
+          Rekapitulasi Suara Panitia
         </h1>
-        <p class="text-xs sm:text-sm text-umber">
-          Apresiasi Penganugerahan Guru Favorit Ignatius Global School
+        <p class="text-xs sm:text-sm text-zinc-500">
+          Arsip perhitungan suara internal OSIS SMA Ignatius Global School.
         </p>
       </div>
-      <div class="font-mono text-[11px] text-umber bg-paper px-3 py-1.5 rounded border border-linen self-start sm:self-auto">
-        Update: <span id="last-updated-time" class="text-ink font-bold">{{ results_data.last_updated }}</span>
+      <div class="font-mono text-[11px] text-zinc-600 bg-zinc-50 px-3 py-1.5 rounded-lg border border-zinc-200 self-start sm:self-auto">
+        Update: <span id="last-updated-time" class="text-zinc-950 font-semibold">{{ results_data.last_updated }}</span>
       </div>
     </div>
   </div>
 
   {% if not is_authed %}
   <!-- PASSWORD ACCESS GATE CARD -->
-  <div class="max-w-xl mx-auto my-12 p-6 sm:p-10 editorial-card rounded-lg border-t-4 border-t-terracotta">
-    <div class="text-center space-y-4">
-      <div class="w-14 h-14 mx-auto rounded-lg flex items-center justify-center text-2xl border border-linen bg-paper">
-        🔒
+  <div class="max-w-md mx-auto my-10 rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+    <div class="orv-gradient-bar"></div>
+    <div class="p-6 sm:p-8 text-center space-y-4">
+      <div class="w-11 h-11 mx-auto rounded-lg flex items-center justify-center border border-zinc-200 bg-zinc-50 text-zinc-700">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
       </div>
 
-      <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-terracotta">
-        Akses Terproteksi Panitia OSIS
+      <div class="space-y-1.5">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-orange-600">
+          Akses Terbatas Panitia
+        </p>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight">
+          Rekapitulasi Terkunci
+        </h2>
+        <p class="text-xs text-zinc-500 leading-relaxed">
+          Masukkan password panitia OSIS untuk membuka rincian suara dan grafik perhitungan.
+        </p>
       </div>
-
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-        Akses Hasil &amp; Rekapitulasi Terkunci
-      </h2>
-
-      <p class="text-xs sm:text-sm text-umber max-w-md mx-auto leading-relaxed">
-        Demi menjaga kerahasiaan dan integritas penganugerahan Hari Guru Eduvella 2026, halaman grafik perolehan suara dilindungi password resmi panitia.
-      </p>
 
       {% if error_message %}
-      <div class="p-3.5 rounded-md bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold text-center">
-        ⚠️ {{ error_message }}
+      <div class="p-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 text-xs font-semibold text-center">
+        {{ error_message }}
       </div>
       {% endif %}
 
-      <form method="POST" action="/voting/hasil" class="space-y-4 pt-2">
-        <div>
-          <input type="password"
-                 name="password"
-                 id="input-results-password"
-                 required
-                 placeholder="Ketik password hasil..."
-                 autocomplete="current-password"
-                 class="w-full px-4 py-3 rounded-md bg-paper border border-linen focus:border-ink text-ink placeholder-muted text-sm focus:outline-none text-center tracking-wider transition-colors" />
-        </div>
+      <form method="POST" action="/voting/hasil" class="space-y-3 pt-1">
+        <input type="password"
+               name="password"
+               id="input-results-password"
+               required
+               placeholder="Password panitia..."
+               autocomplete="current-password"
+               class="w-full px-4 py-2.5 rounded-lg bg-zinc-50 border border-zinc-200 focus:bg-white focus:border-orange-600 text-zinc-950 placeholder-zinc-400 text-sm focus:outline-none text-center tracking-wider transition-colors" />
 
         <button type="submit"
-                class="w-full py-3 px-6 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors flex items-center justify-center gap-2 cursor-pointer">
-          <span>Buka Akses Hasil &rarr;</span>
+                class="w-full py-2.5 px-6 rounded-lg font-semibold text-xs uppercase tracking-wider text-white bg-orange-600 hover:bg-orange-700 transition-colors flex items-center justify-center gap-2 cursor-pointer">
+          <span>Buka Akses</span>
+          <span>&rarr;</span>
         </button>
       </form>
     </div>
@@ -111,237 +105,198 @@
 
   {% else %}
   <!-- UNLOCKED VIEW -->
-  <div class="mb-4 flex flex-wrap items-center justify-between gap-2 p-3 rounded-md bg-emerald-50 border border-emerald-200 text-xs">
-    <div class="flex items-center gap-2 text-emerald-900 font-bold">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs">
+    <div class="flex items-center gap-2 text-emerald-900 font-semibold">
       <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-      <span>Autentikasi Terverifikasi · Mode Panitia Aktif</span>
+      <span>Mode Panitia Aktif</span>
     </div>
     <button type="button"
             id="btn-admin-reset-ballots"
-            class="px-3 py-1 rounded bg-white hover:bg-rose-50 text-rose-800 border border-rose-200 font-bold text-[11px] transition-colors cursor-pointer">
+            class="px-3 py-1 rounded-md bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-semibold text-[11px] transition-colors cursor-pointer">
       Hapus Data Testing (Reset Bersih)
     </button>
   </div>
 
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-    <div class="editorial-card p-5 rounded-lg">
-      <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-muted">Total Suara Masuk</div>
-      <div class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1" id="stat-total-ballots">
+    <div class="rounded-xl border border-zinc-200 bg-white p-5">
+      <div class="text-[11px] font-medium text-zinc-500">Total Suara Masuk</div>
+      <div class="text-2xl sm:text-3xl font-extrabold text-zinc-950 mt-1 tabular-nums" id="stat-total-ballots">
         {{ results_data.total_ballots }}
       </div>
-      <div class="text-[11px] text-umber mt-0.5">Surat suara terekam</div>
     </div>
 
-    <div class="editorial-card p-5 rounded-lg">
-      <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-muted">Siswa Memilih</div>
-      <div class="font-serif text-2xl sm:text-3xl font-bold text-sky-800 mt-1" id="stat-total-students">
+    <div class="rounded-xl border border-zinc-200 bg-white p-5">
+      <div class="text-[11px] font-medium text-zinc-500">Siswa Memilih</div>
+      <div class="text-2xl sm:text-3xl font-extrabold text-cobalt mt-1 tabular-nums" id="stat-total-students">
         {{ results_data.total_students_voted }}
       </div>
-      <div class="text-[11px] text-umber mt-0.5">Akun terverifikasi</div>
     </div>
 
-    <div class="editorial-card p-5 rounded-lg">
-      <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-muted">Kategori Nominasi</div>
-      <div class="font-serif text-2xl sm:text-3xl font-bold text-emerald-800 mt-1">
-        10
-      </div>
-      <div class="text-[11px] text-umber mt-0.5">Kategori apresiasi resmi</div>
+    <div class="rounded-xl border border-zinc-200 bg-white p-5">
+      <div class="text-[11px] font-medium text-zinc-500">Kategori Nominasi</div>
+      <div class="text-2xl sm:text-3xl font-extrabold text-zinc-950 mt-1 tabular-nums">10</div>
     </div>
 
-    <div class="editorial-card p-5 rounded-lg">
-      <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-muted">Status Validitas</div>
-      <div class="text-sm sm:text-base font-extrabold text-terracotta mt-1.5 flex items-center gap-1.5">
-        <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-        <span>1 Siswa = 1x Vote</span>
-      </div>
-      <div class="font-mono text-[10px] text-muted mt-0.5 truncate">@students.ignatiusglobal.sch.id</div>
+    <div class="rounded-xl border border-zinc-200 bg-white p-5">
+      <div class="text-[11px] font-medium text-zinc-500">Aturan Suara</div>
+      <div class="text-sm font-bold text-flame mt-1.5">1 Siswa = 1x Vote</div>
     </div>
   </div>
 
   <!-- Category Filter Tab Buttons -->
-  <div class="mb-8 p-3 rounded-lg bg-white border border-linen">
-    <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-muted px-1 pb-2">
-      Pilih Kategori Nominasi:
-    </div>
-    <div class="flex items-center gap-2 overflow-x-auto pb-1">
-      <button class="category-filter-btn active whitespace-nowrap px-3.5 py-2 rounded-md text-xs font-bold transition-colors flex items-center gap-1.5 border border-linen"
+  <div class="mb-8 p-3 rounded-xl bg-zinc-50 border border-zinc-200">
+    <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+      <button class="category-filter-btn active whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors border border-zinc-200"
               data-cat-target="all">
-        <span>Semua Nominasi</span>
+        Semua Nominasi
       </button>
       {% for nom in results_data.categories %}
-      <button class="category-filter-btn whitespace-nowrap px-3.5 py-2 rounded-md text-xs font-semibold text-umber hover:text-ink hover:bg-sand border border-transparent transition-colors flex items-center gap-1.5"
+      <button class="category-filter-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-xs font-medium text-zinc-600 hover:text-zinc-950 hover:bg-white border border-transparent transition-colors"
               data-cat-target="cat-{{ nom.id }}">
-        <span>{{ nom.icon }}</span>
-        <span>{{ nom.number }}. {{ nom.title }}</span>
+        {{ "%02d" | format(nom.number) }}. {{ nom.title }}
       </button>
       {% endfor %}
     </div>
   </div>
 
   {% if results_data.total_ballots == 0 %}
-  <div class="p-12 text-center editorial-card rounded-lg mb-12 space-y-4">
-    <div class="text-5xl">🗳️</div>
-    <h3 class="text-2xl font-extrabold text-ink">Belum Ada Suara yang Masuk</h3>
-    <p class="text-sm text-umber max-w-md mx-auto">
-      Kotak suara digital untuk Eduvella 2026 masih kosong. Jadilah yang pertama memberikan suara apresiasi untuk bapak dan ibu guru IGS!
+  <div class="p-12 text-center rounded-xl border border-zinc-200 bg-white mb-12 space-y-3">
+    <h3 class="text-xl font-bold text-zinc-950">Belum Ada Suara di Database</h3>
+    <p class="text-sm text-zinc-500 max-w-md mx-auto">
+      Data suara live pada database saat ini kosong.
     </p>
     <div class="pt-2">
-      <a href="/voting" class="inline-flex items-center gap-2 px-6 py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors">
-        Mulai Voting Sekarang &rarr;
+      <a href="/voting/pemenang" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wider text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+        Lihat Halaman Pemenang &rarr;
       </a>
     </div>
   </div>
   {% endif %}
 
   <!-- Categories Loop -->
-  <div class="space-y-8" id="categories-container">
+  <div class="space-y-6" id="categories-container">
     {% for cat in results_data.categories %}
-    <section id="cat-{{ cat.id }}" class="category-section editorial-card rounded-lg p-5 sm:p-8 border-t-4 border-t-terracotta">
+    <section id="cat-{{ cat.id }}" class="category-section rounded-xl border border-zinc-200 bg-white p-5 sm:p-7">
 
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-linen">
-        <div class="flex items-start sm:items-center gap-4">
-          <div class="w-14 h-14 rounded-md flex items-center justify-center text-3xl border border-linen bg-paper shrink-0">
-            {{ cat.icon }}
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-ochre border border-amber-200">
-                Nominasi #{{ cat.number }}
-              </span>
-              {% if cat.badge %}
-              <span class="px-2 py-0.5 rounded font-mono text-[10px] font-medium bg-paper text-umber border border-linen">
-                {{ cat.badge }}
-              </span>
-              {% endif %}
-            </div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-ink tracking-tight">
-              {{ cat.title }}
-            </h2>
-            <div class="font-serif italic text-sm text-sky-800">{{ cat.subtitle }}</div>
-            <p class="text-xs text-umber mt-1 max-w-2xl leading-relaxed">{{ cat.description }}</p>
-          </div>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-zinc-100">
+        <div>
+          <span class="text-xs font-semibold text-flame tabular-nums">{{ "%02d" | format(cat.number) }} · {{ cat.badge or 'Nominasi' }}</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 tracking-tight mt-0.5">
+            {{ cat.title }}
+          </h2>
+          <p class="text-xs text-zinc-500 mt-1 max-w-2xl leading-relaxed">{{ cat.description }}</p>
         </div>
 
-        <div class="text-left md:text-right shrink-0 bg-paper px-4 py-2.5 rounded-md border border-linen self-start md:self-auto">
-          <div class="font-mono text-[10px] uppercase tracking-wider font-bold text-muted">Total Suara Kategori</div>
-          <div class="font-serif text-2xl font-bold text-ink">
-            {{ cat.total_votes }} <span class="font-sans text-xs font-normal text-umber">suara</span>
+        <div class="text-left md:text-right shrink-0 bg-zinc-50 px-4 py-2.5 rounded-lg border border-zinc-200 self-start md:self-auto">
+          <div class="text-[11px] font-medium text-zinc-500">Total Kategori</div>
+          <div class="text-xl font-bold text-zinc-950 tabular-nums">
+            {{ cat.total_votes }} <span class="text-xs font-normal text-zinc-500">suara</span>
           </div>
         </div>
       </div>
 
       {% if cat.ranked_results %}
-      <div class="pt-6 pb-4">
-        <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-muted mb-4">
-          Peringkat 3 Teratas (Pemimpin Suara Sementara):
+      <div class="pt-5 pb-4">
+        <div class="text-xs font-semibold text-zinc-500 mb-3">
+          Peringkat 3 Teratas:
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
           {% if cat.top3|length >= 1 %}
           {% set top1 = cat.top3[0] %}
-          <div class="p-4 rounded-md border-2 border-ochre bg-amber-50/60 order-1 md:order-2">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ochre">
-              🥇 Juara 1 Sementara
+          <div class="p-4 rounded-xl border-2 border-flame bg-orange-50/40 order-1 md:order-2">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-flame">
+              Peringkat 1
             </div>
-            <div class="text-lg font-extrabold text-ink mt-1 truncate" title="{{ top1.name }}">
+            <div class="text-base font-bold text-zinc-950 mt-1 truncate" title="{{ top1.name }}">
               {{ top1.name }}
             </div>
             <div class="flex items-baseline gap-2 mt-2">
-              <span class="font-serif text-2xl font-bold text-ink">{{ top1.count }}</span>
-              <span class="text-xs text-umber">suara ({{ top1.percentage }}%)</span>
+              <span class="text-2xl font-extrabold text-zinc-950 tabular-nums">{{ top1.count }}</span>
+              <span class="text-xs text-zinc-500">suara ({{ top1.percentage }}%)</span>
             </div>
-            <div class="w-full bg-white h-2 rounded-full overflow-hidden mt-3 border border-amber-200">
-              <div class="bg-ochre h-full rounded-full" style="width: {{ top1.percentage }}%"></div>
+            <div class="w-full bg-white h-1.5 rounded-full overflow-hidden mt-3 border border-orange-200">
+              <div class="bg-flame h-full rounded-full" style="width: {{ top1.percentage }}%"></div>
             </div>
           </div>
           {% endif %}
 
           {% if cat.top3|length >= 2 %}
           {% set top2 = cat.top3[1] %}
-          <div class="p-4 rounded-md border border-linen bg-paper order-2 md:order-1">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-umber">
-              🥈 Juara 2 Sementara
+          <div class="p-4 rounded-xl border border-zinc-200 bg-zinc-50 order-2 md:order-1">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Peringkat 2
             </div>
-            <div class="text-base font-extrabold text-ink mt-1 truncate" title="{{ top2.name }}">
+            <div class="text-base font-bold text-zinc-950 mt-1 truncate" title="{{ top2.name }}">
               {{ top2.name }}
             </div>
             <div class="flex items-baseline gap-2 mt-2">
-              <span class="font-serif text-xl font-bold text-ink">{{ top2.count }}</span>
-              <span class="text-xs text-umber">suara ({{ top2.percentage }}%)</span>
+              <span class="text-xl font-bold text-zinc-950 tabular-nums">{{ top2.count }}</span>
+              <span class="text-xs text-zinc-500">suara ({{ top2.percentage }}%)</span>
             </div>
-            <div class="w-full bg-white h-2 rounded-full overflow-hidden mt-3 border border-linen">
-              <div class="bg-stone-500 h-full rounded-full" style="width: {{ top2.percentage }}%"></div>
+            <div class="w-full bg-white h-1.5 rounded-full overflow-hidden mt-3 border border-zinc-200">
+              <div class="bg-cobalt h-full rounded-full" style="width: {{ top2.percentage }}%"></div>
             </div>
           </div>
           {% endif %}
 
           {% if cat.top3|length >= 3 %}
           {% set top3 = cat.top3[2] %}
-          <div class="p-4 rounded-md border border-linen bg-paper order-3 md:order-3">
-            <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-              🥉 Juara 3 Sementara
+          <div class="p-4 rounded-xl border border-zinc-200 bg-zinc-50 order-3 md:order-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Peringkat 3
             </div>
-            <div class="text-base font-extrabold text-ink mt-1 truncate" title="{{ top3.name }}">
+            <div class="text-base font-bold text-zinc-950 mt-1 truncate" title="{{ top3.name }}">
               {{ top3.name }}
             </div>
             <div class="flex items-baseline gap-2 mt-2">
-              <span class="font-serif text-xl font-bold text-ink">{{ top3.count }}</span>
-              <span class="text-xs text-umber">suara ({{ top3.percentage }}%)</span>
+              <span class="text-xl font-bold text-zinc-950 tabular-nums">{{ top3.count }}</span>
+              <span class="text-xs text-zinc-500">suara ({{ top3.percentage }}%)</span>
             </div>
-            <div class="w-full bg-white h-2 rounded-full overflow-hidden mt-3 border border-linen">
-              <div class="bg-terracotta h-full rounded-full" style="width: {{ top3.percentage }}%"></div>
+            <div class="w-full bg-white h-1.5 rounded-full overflow-hidden mt-3 border border-zinc-200">
+              <div class="bg-zinc-500 h-full rounded-full" style="width: {{ top3.percentage }}%"></div>
             </div>
           </div>
           {% endif %}
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-4">
-        <!-- CHART.JS CONTAINER -->
-        <div class="lg:col-span-7 bg-paper p-5 rounded-md border border-linen flex flex-col justify-between">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-4">
+        <div class="lg:col-span-7 bg-zinc-50 p-5 rounded-xl border border-zinc-200 flex flex-col justify-between">
           <div class="flex items-center justify-between mb-4">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-ink flex items-center gap-1.5">
-              <span>Grafik Perolehan Suara (Top Kandidat)</span>
-            </div>
-            <span class="font-mono text-[10px] text-muted">Chart.js</span>
+            <span class="text-xs font-bold text-zinc-900">Grafik Perolehan Suara</span>
+            <span class="text-[11px] text-zinc-400">Top 8</span>
           </div>
 
           <div class="relative w-full h-64 sm:h-72">
             <canvas id="chart-cat-{{ cat.id }}"></canvas>
           </div>
-
-          <div class="text-[10px] text-muted text-center mt-3 pt-2 border-t border-linen">
-            *Menampilkan hingga 8 guru dengan suara terbanyak pada kategori ini
-          </div>
         </div>
 
-        <!-- LEADERBOARD TABLE -->
-        <div class="lg:col-span-5 bg-paper p-4 rounded-md border border-linen flex flex-col">
+        <div class="lg:col-span-5 bg-zinc-50 p-4 rounded-xl border border-zinc-200 flex flex-col">
           <div class="flex items-center justify-between mb-3 px-1">
-            <div class="font-mono text-xs font-bold uppercase tracking-wider text-ink">
-              Daftar Lengkap Peringkat
-            </div>
-            <span class="font-mono text-[10px] text-muted">{{ cat.ranked_results|length }} Guru</span>
+            <span class="text-xs font-bold text-zinc-900">Daftar Peringkat</span>
+            <span class="text-[11px] text-zinc-400">{{ cat.ranked_results|length }} Guru</span>
           </div>
 
           <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">
             {% for row in cat.ranked_results %}
-            <div class="p-2.5 rounded-md bg-white border border-linen flex items-center justify-between gap-3">
+            <div class="p-2.5 rounded-lg bg-white border border-zinc-200 flex items-center justify-between gap-3">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="w-6 h-6 rounded font-mono flex items-center justify-center text-xs font-bold shrink-0
-                             {% if row.rank == 1 %}bg-ochre text-white
-                             {% elif row.rank == 2 %}bg-stone-600 text-white
-                             {% elif row.rank == 3 %}bg-terracotta text-white
-                             {% else %}bg-sand text-umber{% endif %}">
+                             {% if row.rank == 1 %}bg-flame text-white
+                             {% elif row.rank == 2 %}bg-cobalt text-white
+                             {% elif row.rank == 3 %}bg-zinc-700 text-white
+                             {% else %}bg-zinc-100 text-zinc-600{% endif %}">
                   {{ row.rank }}
                 </span>
-                <span class="text-xs font-bold text-ink truncate" title="{{ row.name }}">
+                <span class="text-xs font-semibold text-zinc-900 truncate" title="{{ row.name }}">
                   {{ row.name }}
                 </span>
               </div>
               <div class="text-right shrink-0">
-                <div class="text-xs font-bold text-ink">{{ row.count }} suara</div>
-                <div class="font-mono text-[10px] text-muted">{{ row.percentage }}%</div>
+                <div class="text-xs font-bold text-zinc-950 tabular-nums">{{ row.count }} suara</div>
+                <div class="text-[10px] text-zinc-400 tabular-nums">{{ row.percentage }}%</div>
               </div>
             </div>
             {% endfor %}
@@ -350,31 +305,13 @@
       </div>
 
       {% else %}
-      <div class="py-8 text-center text-muted text-xs">
-        Belum ada guru yang dipilih pada kategori ini.
+      <div class="py-8 text-center text-zinc-400 text-xs">
+        Belum ada suara untuk kategori ini.
       </div>
       {% endif %}
 
     </section>
     {% endfor %}
-  </div>
-
-  <!-- Bottom Action Card -->
-  <div class="mt-12 p-8 editorial-card rounded-lg text-center">
-    <div class="max-w-2xl mx-auto space-y-4">
-      <h3 class="text-2xl font-extrabold text-ink">Belum Ikut Memberikan Suara?</h3>
-      <p class="text-sm text-umber">
-        Setiap suara Anda sangat berarti sebagai wujud apresiasi mendalam bagi para guru Ignatius Global School. Cukup masukkan nama Anda untuk berpartisipasi.
-      </p>
-      <div class="pt-2 flex flex-wrap justify-center gap-3">
-        <a href="/voting" class="px-6 py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors">
-          Buka Formulir Voting Sekarang &rarr;
-        </a>
-        <a href="/event" class="px-5 py-3 rounded-md font-semibold text-xs uppercase tracking-wider text-ink bg-paper hover:bg-sand border border-linen transition-colors">
-          Kembali ke Halaman Event
-        </a>
-      </div>
-    </div>
   </div>
   {% endif %}
 
@@ -384,9 +321,9 @@
 
 <style>
   .category-filter-btn.active {
-    background-color: #1A1613 !important;
+    background-color: #09090B !important;
     color: #FFFFFF !important;
-    border-color: #1A1613 !important;
+    border-color: #09090B !important;
   }
 </style>
 
@@ -396,14 +333,14 @@ document.addEventListener("DOMContentLoaded", function () {
   const chartInstances = {};
 
   const editorialBarColors = [
-    "#B83B14",
-    "#0369A1",
-    "#B45309",
-    "#15803D",
-    "#9F1239",
-    "#4338CA",
-    "#0F766E",
-    "#57534E",
+    "#EA580C",
+    "#0284C7",
+    "#D97706",
+    "#16A34A",
+    "#E11D48",
+    "#4F46E5",
+    "#0D9488",
+    "#52525B",
   ];
 
   function initCharts() {
@@ -445,10 +382,10 @@ document.addEventListener("DOMContentLoaded", function () {
           plugins: {
             legend: { display: false },
             tooltip: {
-              backgroundColor: "#1A1613",
-              titleColor: "#FAF7F2",
+              backgroundColor: "#09090B",
+              titleColor: "#FAFAFA",
               bodyColor: "#FFFFFF",
-              borderColor: "#E3DACB",
+              borderColor: "#E4E4E7",
               borderWidth: 1,
               padding: 10,
               boxPadding: 4,
@@ -467,9 +404,9 @@ document.addEventListener("DOMContentLoaded", function () {
           },
           scales: {
             x: {
-              grid: { color: "rgba(26, 22, 19, 0.08)" },
+              grid: { color: "rgba(9, 9, 11, 0.06)" },
               ticks: {
-                color: "#5C534A",
+                color: "#52525B",
                 precision: 0,
                 stepSize: 1,
                 font: { size: 11 }
@@ -478,7 +415,7 @@ document.addEventListener("DOMContentLoaded", function () {
             y: {
               grid: { display: false },
               ticks: {
-                color: "#1A1613",
+                color: "#09090B",
                 font: { size: 11, weight: "bold" }
               }
             }

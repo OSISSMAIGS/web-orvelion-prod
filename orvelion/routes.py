@@ -160,15 +160,8 @@ def home():
 def event():
     return render_cached(
         "event.html",
-        lambda: _ctx(
-            active_page="event",
-            events=EVENTS,
-            categories=EVENT_CATEGORIES,
-            roadmap=ROADMAP,
-            nordelia_events=load_nordelia_events(),
-        ),
-        ttl=15.0,
-        extra_key=("events_json", _f_mtime(_EVENTS_JSON_PATH)),
+        lambda: _ctx(active_page="event"),
+        ttl=30.0,
     )
 
 
@@ -192,38 +185,14 @@ def _decode_jwt_payload(token_str: str) -> dict:
 @bp.get("/eduvella")
 @bp.get("/event/voting")
 def voting():
-    google_user = session.get("google_user")
-    has_voted = False
-    voted_at = None
-
-    # Lapisan Proteksi: Cookie perangkat atau flag sesi
-    cookie_token = request.cookies.get("eduvella_voted_token")
-    if cookie_token or session.get("eduvella_has_voted"):
-        has_voted = True
-        voted_at = "Perangkat ini telah mencatat pengiriman suara sebelumnya."
-
-    if google_user and not has_voted:
-        has_voted, voted_at = voting_storage.check_email_voted(google_user.get("email", ""))
-
-    stats = {"total_votes": 0, "total_students": 0, "verified_coupons": 0}
-    try:
-        stats = voting_storage.get_stats()
-    except Exception as e:
-        print(f"[VOTING-STATS] Info: {e}")
-
-    return render_template(
+    return render_cached(
         "voting.html",
-        **_ctx(
-            active_page="voting",
+        lambda: _ctx(
+            active_page="event",
             nominations=NOMINATIONS,
             teachers=TEACHERS,
-            stats=stats,
-            google_client_id=get_config("GOOGLE_CLIENT_ID", ""),
-            school_domain=SCHOOL_DOMAIN,
-            current_user=google_user,
-            has_voted=has_voted,
-            voted_at=voted_at,
         ),
+        ttl=30.0,
     )
 
 
@@ -232,13 +201,13 @@ def voting():
 @bp.get("/event/voting/pemenang")
 def voting_winners():
     from orvelion.voting_data import OFFICIAL_WINNERS_2026
-    return render_template(
+    return render_cached(
         "voting_winners.html",
-        **_ctx(
+        lambda: _ctx(
             active_page="event",
             winners=OFFICIAL_WINNERS_2026,
-            total_ballots=377,
         ),
+        ttl=30.0,
     )
 
 

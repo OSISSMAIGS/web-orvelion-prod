@@ -1,62 +1,51 @@
 <!-- MODAL POP-UP: PENDAFTARAN SUDAH DITUTUP -->
-<div id="modal-pendaftaran-ditutup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm transition-opacity duration-200">
-  <div class="relative w-full max-w-lg rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl text-center space-y-5">
+<div id="modal-pendaftaran-ditutup" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="relative w-full max-w-md rounded-xl p-6 sm:p-8 bg-white border border-zinc-200 shadow-xl text-center space-y-5">
 
-    <button type="button" id="btn-close-closed-modal" class="absolute top-5 right-5 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen transition-colors" aria-label="Tutup">
+    <button type="button" id="btn-close-closed-modal" class="absolute top-5 right-5 p-2 rounded-lg bg-zinc-50 text-zinc-500 hover:text-zinc-950 border border-zinc-200 transition-colors cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
-    <div class="mx-auto w-14 h-14 rounded-lg flex items-center justify-center bg-rose-50 border border-rose-200 text-rose-700">
-      <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-      </svg>
-    </div>
-
-    <div class="space-y-1.5">
-      <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-800 border border-rose-200">
-        <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
-        <span>Pendaftaran Telah Ditutup</span>
-      </div>
-      <h3 class="text-xl sm:text-2xl font-extrabold text-ink">
-        Maaf, Pendaftaran Sudah Ditutup
-      </h3>
-      <p id="closed-modal-cabang-name" class="text-xs font-bold text-terracotta"></p>
-    </div>
-
-    <div class="p-4 rounded-md bg-paper border border-linen text-xs sm:text-sm text-umber leading-relaxed text-left space-y-2">
-      <p>
-        Periode pendaftaran untuk cabang ini dan seluruh kompetisi <strong class="text-ink">NORDELIA 2026</strong> telah <strong class="text-ink">resmi ditutup</strong> karena batas waktu pendaftaran telah selesai.
+    <div class="space-y-1.5 pt-1">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-rose-700">
+        Pendaftaran Ditutup
       </p>
-      <p class="text-muted text-xs">
-        Terima kasih yang sebesar-besarnya atas partisipasi dan antusiasme luar biasa dari seluruh siswa-siswi <strong class="text-ink">SMA Ignatius Global School (IGS) Palembang</strong>!
+      <h3 class="text-xl sm:text-2xl font-extrabold text-zinc-950">
+        Masa Pendaftaran Telah Usai
+      </h3>
+      <p id="closed-modal-cabang-name" class="text-xs font-semibold text-flame"></p>
+    </div>
+
+    <div class="p-4 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-zinc-600 leading-relaxed text-left space-y-1.5">
+      <p>
+        Pendaftaran untuk cabang ini dan rangkaian <strong class="text-zinc-950">Nordelia 2026</strong> telah resmi ditutup.
+      </p>
+      <p class="text-zinc-500">
+        Terima kasih atas partisipasi seluruh siswa SMA Ignatius Global School Palembang.
       </p>
     </div>
 
     <div class="space-y-2 text-left pt-1">
-      <p class="font-mono text-[10px] font-bold text-muted uppercase tracking-wider text-center">
-        Akses Petunjuk Teknis &amp; Dokumentasi Event:
-      </p>
-
       <a id="closed-modal-juknis-btn"
          href="#"
          target="_blank"
          rel="noopener noreferrer"
-         class="w-full py-2.5 px-4 rounded-md text-xs font-bold text-ink bg-paper hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
+         class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-zinc-800 bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 transition-colors flex items-center justify-center gap-2">
         <span>Lihat Ketentuan &amp; Juknis Lengkap</span>
-        <svg class="w-3.5 h-3.5 text-terracotta"><use href="#i-external"></use></svg>
+        <svg class="w-3.5 h-3.5 text-cobalt"><use href="#i-external"></use></svg>
       </a>
 
       <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
          target="_blank"
          rel="noopener noreferrer"
-         class="w-full py-2.5 px-4 rounded-md text-xs font-bold text-ink bg-white hover:bg-sand border border-linen transition-colors flex items-center justify-center gap-2">
-        <svg class="w-4 h-4 text-sky-700"><use href="#i-download"></use></svg>
-        <span>Buka Google Drive Dokumentasi &rarr;</span>
+         class="w-full py-2.5 px-4 rounded-lg text-xs font-semibold text-zinc-800 bg-white hover:bg-zinc-50 border border-zinc-200 transition-colors flex items-center justify-center gap-2">
+        <svg class="w-4 h-4 text-cobalt"><use href="#i-download"></use></svg>
+        <span>Google Drive Dokumentasi &rarr;</span>
       </a>
     </div>
 
-    <div class="pt-2 border-t border-linen">
-      <button type="button" id="btn-close-closed-footer" class="w-full py-2.5 rounded-md text-xs font-semibold text-umber bg-paper hover:bg-sand border border-linen transition-colors">
+    <div class="pt-2 border-t border-zinc-100">
+      <button type="button" id="btn-close-closed-footer" class="w-full py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-100 hover:bg-zinc-200 transition-colors cursor-pointer">
         Tutup
       </button>
     </div>

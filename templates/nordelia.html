@@ -1,499 +1,185 @@
 {% extends "base.html" %}
-{% block title %}Nordelia 2026 | Kilas Balik & Dokumentasi | {{ site.name }}{% endblock %}
+{% block title %}Nordelia 2026 | {{ site.name }}{% endblock %}
 {% block content %}
-<div>
-  <!-- HERO SECTION -->
-  <section class="pt-8 pb-12 sm:pb-16 border-b border-linen bg-sand/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
 
-        <!-- Left Hero Text -->
-        <div class="lg:col-span-7 space-y-5 text-left">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded font-mono text-[11px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
-            <span>Festival Bulan Bahasa &amp; Prestasi SMA IGS 2026 · Event Selesai</span>
-          </div>
-
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink tracking-tight leading-none">
-            FESTIVAL<br class="hidden sm:inline" />
-            <span class="font-serif italic text-sky-800">Nordelia</span>
-            <span class="text-xl sm:text-2xl font-mono font-bold text-muted sm:ml-2">2026</span>
-          </h1>
-
-          <!-- Etimologi Card -->
-          <div class="editorial-card rounded-lg p-5 space-y-3 border-l-4 border-l-sky-700">
-            <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-ink">
-              <svg class="w-4 h-4 text-ochre"><use href="#i-trophy"></use></svg>
-              <span>Filosofi &amp; Makna Kata “NORDELIA”</span>
-            </div>
-            <p class="text-xs sm:text-sm text-umber leading-relaxed">
-              Dari kata <strong class="text-ink">Nike</strong> (kemenangan),
-              <strong class="text-terracotta">sports</strong>,
-              <strong class="text-sky-800">academic</strong>, dan
-              <strong class="text-rose-700">arts</strong>.
-              <strong class="text-ink">Nordelia</strong> menggambarkan kesempatan para siswa untuk memenangi bidang yang mereka dalami di berbagai kategori kompetisi yang hadir di festival ini.
-            </p>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-center text-xs">
-              <div class="p-2.5 rounded-md border border-amber-200 bg-amber-50 text-amber-900">
-                <div class="font-mono text-[9px] uppercase tracking-wider text-amber-700">Nike</div>
-                <div class="font-bold">Kemenangan</div>
-              </div>
-              <div class="p-2.5 rounded-md border border-orange-200 bg-orange-50 text-orange-900">
-                <div class="font-mono text-[9px] uppercase tracking-wider text-orange-700">Sports</div>
-                <div class="font-bold">Olahraga</div>
-              </div>
-              <div class="p-2.5 rounded-md border border-sky-200 bg-sky-50 text-sky-900">
-                <div class="font-mono text-[9px] uppercase tracking-wider text-sky-700">Academic</div>
-                <div class="font-bold">Akademik</div>
-              </div>
-              <div class="p-2.5 rounded-md border border-rose-200 bg-rose-50 text-rose-900">
-                <div class="font-mono text-[9px] uppercase tracking-wider text-rose-700">Arts</div>
-                <div class="font-bold">Seni &amp; Bahasa</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Stats -->
-          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-linen text-emerald-800 font-semibold">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-              20 – 21 Nov 2026
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-linen font-semibold text-ink">
-              {{ summary.total_cabang }} Cabang Lomba
-            </span>
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-white border border-linen text-umber font-medium">
-              <svg class="w-3.5 h-3.5 text-ochre"><use href="#i-check"></use></svg>
-              <span>{{ summary.counts.total }} Peserta Terdaftar</span>
-            </span>
-          </div>
-
-          <!-- HERO ACTION BUTTONS -->
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <button type="button"
-                    id="btn-open-review-modal"
-                    class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-bold text-xs uppercase tracking-wider text-white bg-ink hover:bg-terracotta transition-colors">
-              <span>Review Event Nordelia 2026</span>
-            </button>
-
-            <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md font-semibold text-xs uppercase tracking-wider text-ink bg-white hover:bg-sand border border-linen transition-colors">
-              <svg class="w-4 h-4 text-sky-700"><use href="#i-download"></use></svg>
-              <span>Google Drive Dokumentasi</span>
-            </a>
-
-            <a href="#section-memories"
-               class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md font-semibold text-xs uppercase tracking-wider text-terracotta hover:text-terracottaDark underline underline-offset-4">
-              <span>Galeri Foto Wave &darr;</span>
-            </a>
-          </div>
-
-        </div>
-
-        <!-- Right Hero: NORDELIA OFFICIAL BANNER -->
-        <div class="lg:col-span-5 flex flex-col items-center justify-center">
-          <div class="w-full max-w-sm sm:max-w-md art-frame rounded-lg">
-            <div class="relative w-full rounded overflow-hidden border border-linen bg-paper">
-              <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
-                   alt="Banner Resmi Nordelia 2026"
-                   class="w-full h-auto object-cover" fetchpriority="high" decoding="async" />
-              <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-white/95 text-emerald-800 border border-emerald-200 flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                <span>Event Sudah Selesai</span>
-              </div>
-            </div>
-
-            <div class="pt-3 pb-1 px-2 space-y-1 text-center">
-              <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-800">
-                Festival Bulan Bahasa &amp; Prestasi SMA IGS
-              </div>
-              <h3 class="text-lg font-extrabold text-ink">Semangat Sang Pemenang!</h3>
-              <p class="text-xs text-umber max-w-xs mx-auto">
-                “Terima kasih kepada 786 peserta yang telah memberikan performa terbaik di Nordelia 2026!”
-              </p>
-            </div>
-
-            <div class="mt-3 px-1 pb-1">
-              <a href="#section-memories" class="p-2.5 rounded-md bg-terracotta hover:bg-terracottaDark text-white font-bold text-xs block text-center transition-colors">
-                Lihat Dokumentasi &amp; Memori Event &rarr;
-              </a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION: DOKUMENTASI & MEMORI TIMELINE WAVE -->
-  <section id="section-memories" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 scroll-mt-20">
-    <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-      <div class="font-mono text-[11px] font-semibold uppercase tracking-widest text-terracotta">
-        Galeri Foto &amp; Rekam Jejak Kegiatan
-      </div>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
-        Timeline Wave <span class="font-serif italic text-sky-800">Dokumentasi &amp; Memori</span>
-      </h2>
-      <p class="text-xs sm:text-sm text-umber max-w-xl mx-auto leading-relaxed">
-        Jelajahi alur gelombang momen bersejarah Nordelia 2026 dari upacara pembukaan, ketegangan kompetisi, hingga panggung penganugerahan sang juara.
-      </p>
-
-      <div class="pt-2">
-        <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold text-sky-800 bg-sky-50 hover:bg-sky-100 border border-sky-200 transition-colors">
-          <svg class="w-4 h-4"><use href="#i-download"></use></svg>
-          <span>Akses Folder Google Drive Dokumentasi Resmi &rarr;</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- WAVE TIMELINE CONTAINER -->
-    <div class="relative">
-
-      <div class="hidden lg:block absolute left-1/2 top-10 bottom-10 -translate-x-1/2 w-32 pointer-events-none z-0 opacity-60">
-        <svg viewBox="0 0 100 1200" preserveAspectRatio="none" class="w-full h-full stroke-linen" fill="none" stroke-width="2" stroke-dasharray="6 6">
-          <path d="M 50 0 Q 10 200, 50 400 T 50 800 T 50 1200" />
-        </svg>
-      </div>
-
-      <div class="space-y-12 sm:space-y-16 relative z-10">
-
-        <!-- Frame 1: Opening Ceremony -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 lg:text-right space-y-2 order-2 lg:order-1">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200">
-              Babak 01 · 20 November 2026
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Opening Ceremony &amp; Parade Kontingen</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md lg:ml-auto leading-relaxed">
-              Pembukaan megah Festival Nordelia 2026 diawali dengan parade semarak kontingen siswa dari tiap angkatan kelas X, XI, dan XII SMA Ignatius Global School.
-            </p>
-          </div>
-          <div class="lg:col-span-6 order-1 lg:order-2">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/opening.svg') }}"
-                     alt="Opening Ceremony Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ink border border-linen">
-                  Foto Dokumentasi #01
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto dokumentasi pembukaan
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Frame 2: Olahraga -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 order-1">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/sports.svg') }}"
-                     alt="Kompetisi Olahraga Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-terracotta border border-linen">
-                  Foto Dokumentasi #02
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto arena pertandingan olahraga
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-6 space-y-2 order-2">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-orange-50 text-orange-900 border border-orange-200">
-              Babak 02 · 20 November 2026
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Gelora Kompetisi Olahraga</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md leading-relaxed">
-              Pertandingan sengit dan sportif di cabang Futsal, Bola Basket 3x3, Bulu Tangkis, dan Tenis Meja menyatukan semangat juang pantang menyerah.
-            </p>
-          </div>
-        </div>
-
-        <!-- Frame 3: Akademik & AI -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 lg:text-right space-y-2 order-2 lg:order-1">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-900 border border-sky-200">
-              Babak 03 · 20 – 21 November 2026
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Adu Prestasi: OSN 9 Cabang &amp; AI Challenge</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md lg:ml-auto leading-relaxed">
-              Uji ketangkasan logika, daya nalar ilmiah, dan inovasi masa depan pada 9 bidang olimpiade sains serta kompetisi Kecerdasan Artifisial (AI).
-            </p>
-          </div>
-          <div class="lg:col-span-6 order-1 lg:order-2">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/academic.svg') }}"
-                     alt="Olimpiade OSN & AI Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-sky-800 border border-linen">
-                  Foto Dokumentasi #03
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto suasana olimpiade &amp; lab AI
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Frame 4: Seni, Bahasa & Debat -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 order-1">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/arts.svg') }}"
-                     alt="Seni Bahasa & Debat Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-rose-800 border border-linen">
-                  Foto Dokumentasi #04
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto panggung seni &amp; debat
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-6 space-y-2 order-2">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-900 border border-rose-200">
-              Babak 04 · 21 November 2026
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Harmoni Seni, Bulan Bahasa &amp; Debat</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md leading-relaxed">
-              Kilau panggung vokal solo, tari kreasi tradisional, cipta puisi, dan argumentasi kritis debat bahasa Indonesia yang memukau dewan juri.
-            </p>
-          </div>
-        </div>
-
-        <!-- Frame 5: Awarding Night -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 lg:text-right space-y-2 order-2 lg:order-1">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200">
-              Babak 05 · 21 November 2026
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Awarding &amp; Penyerahan Medali Juara</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md lg:ml-auto leading-relaxed">
-              Momen sakral pengumuman para juara dari 48 cabang perlombaan serta penyerahan piala dan medali kehormatan bagi para sang pemenang.
-            </p>
-          </div>
-          <div class="lg:col-span-6 order-1 lg:order-2">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/awarding.svg') }}"
-                     alt="Awarding Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-ochre border border-linen">
-                  Foto Dokumentasi #05
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto panggung penganugerahan medali
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Frame 6: Euforia & Kebersamaan -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-6 order-1">
-            <div class="memory-frame group art-frame rounded-lg">
-              <div class="relative aspect-video rounded overflow-hidden bg-sand border border-linen">
-                <img src="{{ url_for('static', filename='images/memories/euphoria.svg') }}"
-                     alt="Euforia Nordelia 2026"
-                     class="w-full h-full object-cover" />
-                <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase tracking-wider bg-white/95 text-emerald-800 border border-linen">
-                  Foto Dokumentasi #06
-                </div>
-              </div>
-              <div class="pt-2 text-center text-[11px] text-muted font-medium">
-                Bingkai siap diisi foto kebersamaan panitia &amp; peserta
-              </div>
-            </div>
-          </div>
-          <div class="lg:col-span-6 space-y-2 order-2">
-            <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-900 border border-emerald-200">
-              Babak 06 · Kilas Balik
-            </span>
-            <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Euforia &amp; Kebersamaan Keluarga Besar IGS</h3>
-            <p class="text-xs sm:text-sm text-umber max-w-md leading-relaxed">
-              Tawa, kebanggaan, dan memori tak terlupakan yang terukir bersama jajaran panitia OSIS Kabinet Orvélion serta seluruh guru dan siswa tercinta.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- STRUKTUR PANITIA PELAKSANA NORDELIA 2026 -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
-    <div class="editorial-card rounded-lg p-7 sm:p-10">
-      <div class="max-w-2xl mb-8 space-y-1.5">
-        <div class="font-mono text-[11px] font-bold uppercase tracking-widest text-terracotta">
-          Organizing Committee
-        </div>
-        <h3 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
-          Panitia Pelaksana <span class="font-serif italic text-sky-800">Nordelia 2026</span>
-        </h3>
-        <p class="text-xs sm:text-sm text-umber">
-          Tim inti kepengurusan OSIS SMA Ignatius Global School yang telah mengawal suksesnya seluruh rangkaian kompetisi.
+  <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
+    <div class="orv-gradient-bar"></div>
+    <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
+      <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-4">
+        <div class="text-xs font-semibold text-orange-600">Arsip Event · 20–21 November 2026</div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">Nordelia 2026</h1>
+        <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+          Festival {{ summary.total_cabang }} cabang olahraga, akademik OSN &amp; AI, seni, dan bahasa SMA IGS ({{ summary.counts.total }} peserta).
         </p>
+
+        <div class="pt-1 flex flex-wrap items-center gap-3">
+          <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+            Google Drive Dokumentasi &rarr;
+          </a>
+          <button type="button"
+                  id="btn-open-review-modal"
+                  class="px-4 py-2.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer">
+            Ringkasan Acara
+          </button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 rounded-lg border border-linen border-t-4 border-t-terracotta bg-paper text-center space-y-2">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">Ketua Panitia</div>
-          <h4 class="text-base font-extrabold text-ink pt-0.5">Rahmat Ardhani Arba'a</h4>
-          <p class="text-xs text-umber">Penanggung Jawab Utama Pelaksanaan Nordelia 2026</p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-linen border-t-4 border-t-sky-700 bg-paper text-center space-y-2">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-sky-800">Wakil Ketua Panitia 1</div>
-          <h4 class="text-base font-extrabold text-ink pt-0.5">Syarafana Aziza</h4>
-          <p class="text-xs text-umber">Koordinasi Operasional &amp; Teknis Perlombaan</p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-linen border-t-4 border-t-ochre bg-paper text-center space-y-2">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-ochre">Wakil Ketua Panitia 2</div>
-          <h4 class="text-base font-extrabold text-ink pt-0.5">Shabrina Fadillah Yunar</h4>
-          <p class="text-xs text-umber">Administrasi, Regulasi &amp; Logistik Kegiatan</p>
-        </div>
-
-        <div class="p-5 rounded-lg border border-linen border-t-4 border-t-emerald-700 bg-paper text-center space-y-2">
-          <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-800">Ketua Acara</div>
-          <h4 class="text-base font-extrabold text-ink pt-0.5">Radithya Emiraldin Astro</h4>
-          <p class="text-xs text-umber">Manajemen Panggung, Rundown &amp; Show Management</p>
-        </div>
+      <div class="md:col-span-5 bg-zinc-50 p-5 flex items-center justify-center">
+        <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
+             alt="Banner Nordelia 2026"
+             class="w-full h-auto rounded-xl border border-zinc-200 object-cover" fetchpriority="high" decoding="async" />
       </div>
     </div>
   </section>
-</div>
 
-<!-- MODAL: REVIEW EVENT NORDELIA 2026 -->
-<div id="modal-review" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-2xl rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl max-h-[90vh] overflow-y-auto space-y-5">
-
-    <button type="button" id="btn-close-review-modal" class="absolute top-5 right-5 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen" aria-label="Tutup">
-      <svg class="w-4 h-4"><use href="#i-x"></use></svg>
-    </button>
-
-    <div class="flex items-center gap-3">
-      <div class="w-11 h-11 rounded-md flex items-center justify-center bg-amber-50 border border-amber-200 text-ochre shrink-0">
-        <svg class="w-5 h-5"><use href="#i-trophy"></use></svg>
-      </div>
+  <!-- Dokumentasi Kegiatan: Curved S-Curve Winding Timeline -->
+  <section id="section-memories" class="space-y-6 scroll-mt-20">
+    <div class="flex items-center justify-between pb-2.5 border-b border-zinc-200 px-1">
       <div>
-        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-          Kilas Balik Resmi
-        </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Review &amp; Rekap Nordelia 2026</h3>
+        <h2 class="text-lg font-extrabold text-zinc-900">Dokumentasi Kegiatan</h2>
+        <p class="text-xs text-zinc-500 mt-0.5">Alur rangkaian acara Nordelia 2026 dari pembukaan hingga penutupan.</p>
       </div>
-    </div>
-
-    <div class="space-y-4 text-xs sm:text-sm text-umber leading-relaxed">
-      <div class="p-4 rounded-md bg-paper border border-linen space-y-2">
-        <h4 class="font-bold text-ink text-sm">Pencapaian Akbar Nordelia 2026:</h4>
-        <ul class="space-y-1.5 list-disc list-inside">
-          <li><strong class="text-ink">786 Peserta</strong> terdaftar resmi dari seluruh angkatan kelas X, XI, dan XII SMA IGS Palembang.</li>
-          <li><strong class="text-ink">48 Cabang Lomba</strong> tuntas dilaksanakan mencakup Olahraga, Olimpiade Sains, Kecerdasan Artifisial, Seni Musik &amp; Tari, serta Bahasa.</li>
-          <li>Penyelenggaraan berjalan tertib, tepat waktu, dan penuh atmosfer sportivitas tinggi.</li>
-        </ul>
-      </div>
-
-      <div class="p-4 rounded-md bg-emerald-50 border border-emerald-200 space-y-1">
-        <div class="font-bold text-sm text-emerald-900">Pesan Apresiasi Panitia Pelaksana:</div>
-        <p class="text-xs text-emerald-950/85 leading-relaxed">
-          “Terima kasih yang sebesar-besarnya kepada Bapak/Ibu Guru pembina, seluruh panitia OSIS Kabinet Orvélion, serta seluruh siswa SMA IGS yang telah berpartisipasi dan mengerahkan segenap daya terbaiknya. Nordelia 2026 telah membuktikan bahwa siswa IGS adalah para juara!”
-        </p>
-      </div>
-    </div>
-
-    <div class="pt-2 flex flex-col sm:flex-row gap-3">
       <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
          target="_blank"
          rel="noopener noreferrer"
-         class="w-full py-3 rounded-md font-semibold text-xs uppercase tracking-wider text-center bg-paper hover:bg-sand text-ink border border-linen transition-colors flex items-center justify-center gap-2">
-        <svg class="w-4 h-4 text-sky-700"><use href="#i-download"></use></svg>
-        <span>Buka Google Drive Dokumentasi</span>
+         class="text-xs font-semibold text-orange-600 hover:underline shrink-0">
+        Buka Google Drive &rarr;
       </a>
-      <button type="button" id="btn-close-review-footer" class="w-full py-3 rounded-md font-bold text-xs uppercase tracking-wider text-center bg-ink hover:bg-terracotta text-white transition-colors">
-        Tutup Review
-      </button>
     </div>
 
-  </div>
+    {% set moments = [
+      ("opening.svg", "01", "Opening Ceremony", "Parade kontingen & pembukaan festival."),
+      ("sports.svg", "02", "Kompetisi Olahraga", "Futsal, Basket 3x3, Bulu Tangkis & Tenis Meja."),
+      ("academic.svg", "03", "OSN & AI Challenge", "9 bidang olimpiade sains & kecerdasan artifisial."),
+      ("arts.svg", "04", "Seni, Bahasa & Debat", "Pentas vokal, tari tradisional & debat."),
+      ("awarding.svg", "05", "Awarding", "Penganugerahan medali & piala juara umum."),
+      ("euphoria.svg", "06", "Penutupan", "Kilas balik & dokumentasi kebersamaan.")
+    ] %}
+
+    <div class="space-y-1">
+      {% for img, num, title, desc in moments %}
+        <article class="w-full md:w-[48%] {% if loop.index is odd %}mr-auto{% else %}ml-auto{% endif %} rounded-2xl border border-zinc-200 hover:border-orange-300 bg-white overflow-hidden transition-colors">
+          <div class="px-5 py-2.5 bg-amber-50/70 border-b border-zinc-200 flex items-center justify-between text-xs font-bold">
+            <span class="inline-flex items-center gap-2 text-orange-700">
+              <span class="w-2 h-2 rounded-full {% if loop.index is odd %}bg-orange-600{% else %}bg-amber-500{% endif %}"></span>
+              <span class="tabular-nums">{{ num }} · {{ title }}</span>
+            </span>
+            <span class="text-[11px] font-medium text-zinc-400">Nordelia</span>
+          </div>
+          <div class="p-4 flex items-center gap-4">
+            <div class="w-28 sm:w-32 shrink-0 rounded-xl overflow-hidden border border-amber-200/80 orv-bg-grid-amber aspect-video">
+              <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+            </div>
+            <p class="text-xs text-zinc-600 leading-relaxed">{{ desc }}</p>
+          </div>
+        </article>
+
+        {% if not loop.last %}
+          <!-- Desktop Sweeping S-Curve Connector -->
+          <div class="hidden md:block" aria-hidden="true">
+            <svg viewBox="0 0 1000 52" preserveAspectRatio="none" class="w-full h-14 overflow-visible">
+              {% if loop.index is odd %}
+                <path d="M 240 0 C 240 28, 760 24, 760 52" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 240 0 C 240 28, 760 24, 760 52" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <circle cx="240" cy="2" r="4" fill="#EA580C" />
+                <circle cx="760" cy="50" r="4" fill="#F59E0B" />
+              {% else %}
+                <path d="M 760 0 C 760 28, 240 24, 240 52" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 760 0 C 760 28, 240 24, 240 52" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <circle cx="760" cy="2" r="4" fill="#F59E0B" />
+                <circle cx="240" cy="50" r="4" fill="#EA580C" />
+              {% endif %}
+            </svg>
+          </div>
+          <!-- Mobile S-Wave Connector -->
+          <div class="flex md:hidden justify-center" aria-hidden="true">
+            <svg viewBox="0 0 64 36" class="w-16 h-9 overflow-visible">
+              <path d="M 32 0 C 52 10, 12 26, 32 36" fill="none" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
+              <path d="M 32 0 C 52 10, 12 26, 32 36" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="32" cy="2" r="3" fill="#EA580C" />
+              <circle cx="32" cy="34" r="3" fill="#F59E0B" />
+            </svg>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Panitia -->
+  <section class="space-y-4">
+    <h2 class="text-base font-bold text-zinc-950 px-1">Panitia Pelaksana</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden">
+      <div class="p-5 bg-white space-y-1">
+        <div class="text-xs text-zinc-500">Ketua Panitia</div>
+        <div class="text-sm font-bold text-zinc-950">Rahmat Ardhani Arba'a</div>
+      </div>
+      <div class="p-5 bg-white space-y-1">
+        <div class="text-xs text-zinc-500">Wakil Ketua 1</div>
+        <div class="text-sm font-bold text-zinc-950">Syarafana Aziza</div>
+      </div>
+      <div class="p-5 bg-white space-y-1">
+        <div class="text-xs text-zinc-500">Wakil Ketua 2</div>
+        <div class="text-sm font-bold text-zinc-950">Shabrina Fadillah Yunar</div>
+      </div>
+      <div class="p-5 bg-white space-y-1">
+        <div class="text-xs text-zinc-500">Ketua Acara</div>
+        <div class="text-sm font-bold text-zinc-950">Radithya Emiraldin Astro</div>
+      </div>
+    </div>
+  </section>
+
 </div>
 
-<!-- MODAL PEMILIHAN JURUSAN IPA / IPS UNTUK OSN -->
-<div id="modal-osn-jurusan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm">
-  <div class="relative w-full max-w-2xl rounded-lg p-6 sm:p-8 bg-white border border-linen shadow-xl max-h-[92vh] overflow-y-auto">
-    <button type="button" id="btn-close-osn-modal" class="absolute top-5 right-5 p-2 rounded-md bg-paper text-umber hover:text-ink border border-linen" aria-label="Tutup">
+<!-- MODAL: REVIEW NORDELIA 2026 -->
+<div id="modal-review" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="relative w-full max-w-lg rounded-xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
+    <button type="button" id="btn-close-review-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-orange-600 cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
-    <div class="flex items-center gap-3 mb-4">
-      <div class="w-10 h-10 rounded-md flex items-center justify-center bg-sky-50 border border-sky-200 text-sky-800">
-        <svg class="w-5 h-5"><use href="#i-trophy"></use></svg>
-      </div>
-      <div>
-        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-terracotta">
-          Peminatan Kelas Peserta
-        </span>
-        <h3 class="text-xl sm:text-2xl font-extrabold text-ink">Pilih Peminatan untuk OSN</h3>
-      </div>
-    </div>
+    <h3 class="text-lg font-bold text-zinc-900">Ringkasan Nordelia 2026</h3>
+    <ul class="space-y-1.5 text-xs sm:text-sm text-zinc-600 list-disc list-inside">
+      <li>786 peserta terdaftar dari kelas X, XI, dan XII SMA IGS.</li>
+      <li>48 cabang lomba selesai dilaksanakan di bidang olahraga, OSN &amp; AI, seni, dan bahasa.</li>
+    </ul>
 
-    <p class="text-xs text-umber mb-6 leading-relaxed">
-      Sesuai ketentuan, cabang OSN Fisika, Kimia, Biologi, Informatika, dan Astronomi khusus diperuntukkan bagi siswa kelas <strong class="text-ink">IPA</strong>. Siswa kelas <strong class="text-ink">IPS</strong> dapat memilih cabang <strong class="text-ink">Matematika</strong>, <strong class="text-ink">Kebumian</strong>, <strong class="text-ink">Geografi</strong>, dan <strong class="text-ink">Ekonomi</strong>. Silakan tentukan jenis kelas Anda:
-    </p>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <a href="/nordelia/osn?jurusan=ipa"
-         class="group p-5 rounded-lg border border-linen bg-paper hover:bg-white hover:border-sky-600 transition-colors flex flex-col justify-between">
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold uppercase text-sky-800">MIPA</span>
-            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-sky-50 text-sky-800 border border-sky-200">9 Cabang</span>
-          </div>
-          <h4 class="text-lg font-extrabold text-ink group-hover:text-sky-800 transition-colors">Kelas IPA (MIPA)</h4>
-          <p class="text-xs text-umber">Seluruh 9 cabang OSN.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-linen flex items-center justify-between text-xs font-bold text-sky-800">
-          <span>Pilih Kelas IPA</span>
-          <span>&rarr;</span>
-        </div>
+    <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+      <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800">
+        Buka Google Drive
       </a>
-
-      <a href="/nordelia/osn?jurusan=ips"
-         class="group p-5 rounded-lg border border-linen bg-paper hover:bg-white hover:border-ochre transition-colors flex flex-col justify-between">
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-xs font-bold uppercase text-ochre">Sosial</span>
-            <span class="font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-50 text-amber-900 border border-amber-200">4 Cabang</span>
-          </div>
-          <h4 class="text-lg font-extrabold text-ink group-hover:text-ochre transition-colors">Kelas IPS (Sosial)</h4>
-          <p class="text-xs text-umber">Matematika, Kebumian, Geografi, dan Ekonomi.</p>
-        </div>
-        <div class="mt-4 pt-3 border-t border-linen flex items-center justify-between text-xs font-bold text-ochre">
-          <span>Pilih Kelas IPS</span>
-          <span>&rarr;</span>
-        </div>
-      </a>
-    </div>
-
-    <div class="mt-6 pt-4 border-t border-linen text-center">
-      <button type="button" id="btn-cancel-osn-modal" class="text-xs text-muted hover:text-ink underline">
-        Batal / Kembali
+      <button type="button" id="btn-close-review-footer" class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-orange-600 hover:bg-orange-700 text-white cursor-pointer">
+        Tutup
       </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL OSN JURUSAN -->
+<div id="modal-osn-jurusan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
+  <div class="relative w-full max-w-lg rounded-xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
+    <button type="button" id="btn-close-osn-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-zinc-950 cursor-pointer" aria-label="Tutup">
+      <svg class="w-4 h-4"><use href="#i-x"></use></svg>
+    </button>
+    <h3 class="text-lg font-bold text-zinc-950">Pilih Peminatan Kelas</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="/nordelia/osn?jurusan=ipa" class="p-4 rounded-xl border border-zinc-200 hover:border-orange-600 transition-colors">
+        <div class="font-bold text-sm text-zinc-950">Kelas IPA (9 Cabang)</div>
+        <div class="text-xs text-zinc-500 mt-1">Seluruh cabang OSN.</div>
+      </a>
+      <a href="/nordelia/osn?jurusan=ips" class="p-4 rounded-xl border border-zinc-200 hover:border-orange-600 transition-colors">
+        <div class="font-bold text-sm text-zinc-950">Kelas IPS (4 Cabang)</div>
+        <div class="text-xs text-zinc-500 mt-1">Matematika, Kebumian, Geografi, Ekonomi.</div>
+      </a>
+    </div>
+    <div class="text-center pt-1">
+      <button type="button" id="btn-cancel-osn-modal" class="text-xs text-zinc-500 hover:text-zinc-950 underline cursor-pointer">Batal</button>
     </div>
   </div>
 </div>
@@ -504,47 +190,23 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const modalReview = document.getElementById("modal-review");
-  const btnOpenReview = document.getElementById("btn-open-review-modal");
-  const btnCloseReview = document.getElementById("btn-close-review-modal");
-  const btnCloseReviewFooter = document.getElementById("btn-close-review-footer");
-
-  if (btnOpenReview && modalReview) {
-    btnOpenReview.addEventListener("click", function() {
-      modalReview.classList.remove("hidden");
-    });
-  }
-  if (btnCloseReview && modalReview) {
-    btnCloseReview.addEventListener("click", function() {
-      modalReview.classList.add("hidden");
-    });
-  }
-  if (btnCloseReviewFooter && modalReview) {
-    btnCloseReviewFooter.addEventListener("click", function() {
-      modalReview.classList.add("hidden");
-    });
-  }
+  document.getElementById("btn-open-review-modal")?.addEventListener("click", () => modalReview?.classList.remove("hidden"));
+  document.getElementById("btn-close-review-modal")?.addEventListener("click", () => modalReview?.classList.add("hidden"));
+  document.getElementById("btn-close-review-footer")?.addEventListener("click", () => modalReview?.classList.add("hidden"));
 
   const modalOsn = document.getElementById("modal-osn-jurusan");
-  const btnCancelOsn = document.getElementById("btn-cancel-osn-modal");
-  const btnCloseOsn = document.getElementById("btn-close-osn-modal");
-
   document.querySelectorAll("[data-category-select]").forEach(function(btn) {
     btn.addEventListener("click", function() {
       const catId = btn.getAttribute("data-category-select");
       if (catId === "olimpiade-9-cabang" || catId === "osn") {
-        if (modalOsn) modalOsn.classList.remove("hidden");
+        modalOsn?.classList.remove("hidden");
       } else {
         window.location.href = "/nordelia/" + catId;
       }
     });
   });
-
-  if (btnCancelOsn && modalOsn) {
-    btnCancelOsn.addEventListener("click", function() { modalOsn.classList.add("hidden"); });
-  }
-  if (btnCloseOsn && modalOsn) {
-    btnCloseOsn.addEventListener("click", function() { modalOsn.classList.add("hidden"); });
-  }
+  document.getElementById("btn-cancel-osn-modal")?.addEventListener("click", () => modalOsn?.classList.add("hidden"));
+  document.getElementById("btn-close-osn-modal")?.addEventListener("click", () => modalOsn?.classList.add("hidden"));
 });
 </script>
 {% endblock %}

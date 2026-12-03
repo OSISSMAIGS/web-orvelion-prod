@@ -1,135 +1,95 @@
-:root {
-  --paper: #FAF7F2;
-  --sand: #F1EBE0;
-  --card: #FFFFFF;
-  --linen: #E3DACB;
-  --ink: #1A1613;
-  --umber: #5C534A;
-  --muted: #847A6F;
-  --terracotta: #B83B14;
-  --terracotta-dark: #912B0B;
-  --ochre: #B45309;
-  --cobalt: #0369A1;
-}
-
 html {
   scroll-behavior: smooth;
   color-scheme: light;
 }
 
 body {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: #FFFFFF;
+  color: #27272A;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #F1EBE0; }
-::-webkit-scrollbar-thumb {
-  background: #C9BFA9;
-  border-radius: 4px;
-  border: 2px solid #F1EBE0;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #B83B14;
-}
-
-/* Editorial typography helpers (solid ink, no AI gradient text) */
-.text-gradient-orvelion,
-.text-gradient-gold,
-.text-gradient-nordelia,
-.text-gradient-nordelia-sky,
-.text-gradient-nordelia-warm,
-.text-gradient-nordelia-gold,
-.text-gradient-nordelia-aurora {
-  color: var(--terracotta);
-  background: none;
-  -webkit-text-fill-color: currentColor;
+/* Crisp multi-scale architectural grid on pure white with subtle warm tint rules */
+.orv-bg-grid {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(234, 88, 12, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(234, 88, 12, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(24, 24, 27, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.032) 1px, transparent 1px);
+  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px;
 }
 
-/* Archival editorial surface cards */
-.editorial-card,
-.glass-card,
-.nordelia-glass-card,
-.card-nordelia-decorated {
-  background: #FFFFFF;
-  border: 1px solid var(--linen);
-  box-shadow: 0 1px 2px rgba(26, 22, 19, 0.04);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+/* Soft sunlit-amber gallery grid bay for logo & banner frames */
+.orv-bg-grid-amber {
+  background-color: #FFFBEB;
+  background-image:
+    linear-gradient(to right, rgba(217, 119, 6, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(217, 119, 6, 0.11) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
-.card-nordelia-decorated:hover {
-  border-color: #C7B9A3;
-  box-shadow: 0 6px 18px rgba(26, 22, 19, 0.06);
-  transform: translateY(-2px);
+/* Rich fiery flame-to-gold architectural bay for Upcoming Spotlight (Zero black) */
+.orv-bg-grid-flame {
+  background-color: #EA580C;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #C2410C 0%, #EA580C 52%, #D97706 100%);
+  background-size: 32px 32px, 32px 32px, 100% 100%;
 }
 
-.glass-nav {
-  background: rgba(250, 247, 242, 0.98);
-  border-bottom: 1px solid var(--linen);
+/* Tricolor accent rule aligned to Orvélion flame & gold (Zero black) */
+.orv-gradient-bar {
+  height: 3px;
+  background: linear-gradient(90deg, #C2410C 0%, #EA580C 38%, #F59E0B 76%, #FDE68A 100%);
 }
 
-#site-header {
-  background: rgba(250, 247, 242, 0.92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--linen);
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-#site-header.is-scrolled {
-  background: rgba(250, 247, 242, 0.98);
-  box-shadow: 0 4px 16px rgba(26, 22, 19, 0.05);
+/* Vertical Past Events timeline cord ("tali timeline") */
+.orv-timeline-cord {
+  background: linear-gradient(180deg, #EA580C 0%, #F59E0B 55%, #FDBA74 100%);
 }
 
-/* Art-print matboard framing for illustrations */
-.art-frame {
-  background: #FFFFFF;
-  border: 1px solid var(--linen);
-  padding: 0.625rem;
-  box-shadow: 0 2px 8px rgba(26, 22, 19, 0.05);
+/* Directional pointer animation for top-right Event Mendatang CTA */
+@keyframes orv-nudge-right {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
 }
 
-.nordelia-banner-frame {
-  position: relative;
-  border-radius: 0.5rem;
-  overflow: hidden;
-  border: 1px solid var(--linen);
-  background: #FFFFFF;
-  padding: 0.5rem;
-  box-shadow: 0 2px 10px rgba(26, 22, 19, 0.06);
+.orv-nudge-icon {
+  animation: orv-nudge-right 1.2s ease-in-out infinite;
 }
 
-.btn-nordelia-gold {
-  background: var(--terracotta);
-  color: #FFFFFF;
-  font-weight: 700;
-  transition: background-color 0.2s ease, transform 0.15s ease;
-}
-.btn-nordelia-gold:hover {
-  background: var(--terracotta-dark);
+/* Lightweight live beacon pulse for Coming Soon indicator */
+@keyframes orv-beacon-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
 }
 
-/* Tab & cabinet selection states */
+.orv-beacon {
+  animation: orv-beacon-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orv-nudge-icon,
+  .orv-beacon {
+    animation: none;
+  }
+}
+
 [data-tab-target].is-active,
 [data-category].is-active {
-  background-color: var(--ink);
+  background-color: #EA580C;
   color: #FFFFFF;
-  border-color: var(--ink);
-}
-
-.nordelia-theme [data-category].is-active,
-.nordelia-theme [data-tab-target].is-active {
-  background-color: var(--ink) !important;
-  color: #FFFFFF !important;
-  border-color: var(--ink) !important;
+  border-color: #EA580C;
 }
 
 [data-cabinet].is-selected {
-  background-color: #FFFFFF;
-  border-color: var(--terracotta);
-  box-shadow: 0 4px 12px rgba(184, 59, 20, 0.1);
+  background-color: #FFF7ED;
+  border-color: #EA580C;
 }
 
 .icon {
@@ -153,12 +113,9 @@ body {
   overflow: hidden;
 }
 
-/* ==================================================================
-   PJAX: transisi fade-out -> fade-in murni pada <main> saja.
-   ================================================================== */
 main.orv-pjax-exit {
   opacity: 0;
-  transition: opacity 120ms ease-out;
+  transition: opacity 100ms ease-out;
 }
 
 @keyframes orv-pjax-enter {
@@ -166,7 +123,7 @@ main.orv-pjax-exit {
   to   { opacity: 1; }
 }
 main.orv-pjax-enter {
-  animation: orv-pjax-enter 180ms ease-out;
+  animation: orv-pjax-enter 140ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,8 +141,8 @@ main.orv-pjax-enter {
   left: 0;
   width: 0%;
   height: 2px;
-  background: var(--terracotta);
+  background: #EA580C;
   z-index: 2147483000;
   opacity: 0;
-  transition: width 260ms ease-out, opacity 160ms linear;
+  transition: width 220ms ease-out, opacity 140ms linear;
 }

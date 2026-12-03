@@ -2,14 +2,17 @@
 {% block title %}Halaman tidak ditemukan | {{ site.name }}{% endblock %}
 {% block content %}
 <section class="min-h-[70vh] flex items-center justify-center px-4">
-  <div class="max-w-lg text-center space-y-4">
-    <p class="text-terracotta font-mono text-sm font-bold tracking-widest">404</p>
-    <h1 class="text-3xl font-extrabold text-ink">Halaman tidak ditemukan</h1>
-    <p class="text-sm text-umber">Tautan yang dibuka tidak tersedia di portal Orvélion.</p>
-    <div class="pt-2">
-      <a href="/" class="inline-flex px-5 py-2.5 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-terracotta hover:bg-terracottaDark transition-colors">
-        Kembali ke Beranda
-      </a>
+  <div class="max-w-md w-full rounded-2xl border border-zinc-200 bg-white overflow-hidden text-center">
+    <div class="orv-gradient-bar"></div>
+    <div class="p-8 space-y-3">
+      <p class="text-xs font-bold uppercase tracking-wider text-orange-600">Error 404</p>
+      <h1 class="text-2xl font-extrabold text-zinc-950">Halaman tidak ditemukan</h1>
+      <p class="text-sm text-zinc-600">Tautan yang Anda buka tidak tersedia atau sudah dipindahkan.</p>
+      <div class="pt-3">
+        <a href="/" class="inline-flex px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
+          Kembali ke Beranda &rarr;
+        </a>
+      </div>
     </div>
   </div>
 </section>

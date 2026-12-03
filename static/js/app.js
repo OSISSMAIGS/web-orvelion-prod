@@ -406,7 +406,7 @@ function initNordelia() {
     `;
 
     const hasKetentuan = !!(ketentuanData && (ketentuanData[c.id] || (c.id === 'ai' && ketentuanData['olimpiade-ai']) || (c.id.includes('ai') && ketentuanData['olimpiade-ai'])));
-    const juknisUrl = c.juknis_url || ((c.id === 'ai' || c.id === 'olimpiade-ai') ? 'https://drive.google.com/drive/folders/1QjuO7vX9MhtvZt92LAbHpCFfwKd3IPGF?usp=drive_link' : '');
+    const juknisUrl = c.juknis_url || ((c.id === 'ai' || c.id === 'olimpiade-ai') ? 'https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM' : '');
     if (juknisUrl) {
       formRuleBox.innerHTML += `
         <div class="mt-2.5 pt-2 border-t border-linen">
