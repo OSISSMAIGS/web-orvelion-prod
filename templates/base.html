@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F5F5F7" />
   <meta name="description" content="{{ site.description }}" />
   <title>{% block title %}{{ site.title }}{% endblock %}</title>
   <link rel="icon" href="{{ url_for('static', filename='images/orvelion.jpg') }}" />
@@ -13,17 +13,44 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.min.css', v=asset_v('css/tailwind.min.css')) }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=asset_v('css/app.css')) }}" />
 </head>
-<body class="min-h-screen flex flex-col orv-bg-grid text-zinc-800 font-sans antialiased selection:bg-orange-600 selection:text-white">
+<body class="min-h-screen flex flex-col orv-bg-grid text-zinc-800 font-sans antialiased selection:bg-orange-700 selection:text-white">
   {% include "partials/icons.html" %}
   {% if show_chrome %}
     {% include "partials/navbar.html" %}
   {% endif %}
-  <main class="flex-1 {% if show_chrome %}pt-[68px]{% endif %}">
+  <main class="flex-1 {% if show_chrome %}pt-16{% endif %}">
     {% block content %}{% endblock %}
   </main>
   {% if show_chrome %}
     {% include "partials/footer.html" %}
   {% endif %}
+
+  <!-- Global Image Zoom Lightbox Modal -->
+  <div id="orv-zoom-modal" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 bg-zinc-900/50" role="dialog" aria-modal="true" aria-labelledby="orv-zoom-title">
+    <div class="w-full max-w-4xl max-h-[90vh] flex flex-col rounded-2xl bg-white border border-zinc-200 shadow-xl overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-zinc-200 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="orv-zoom-title" class="text-sm sm:text-base font-bold text-zinc-900 truncate">Pratinjau Gambar</h3>
+          <p id="orv-zoom-caption" class="text-xs text-zinc-500 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="orv-zoom-toggle" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-amber-50 border border-zinc-200 hover:border-amber-300 text-xs font-semibold text-zinc-700 hover:text-orange-700 transition-colors cursor-pointer" aria-label="Zoom gambar">
+            <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+            </svg>
+            <span id="orv-zoom-toggle-label">1.5x</span>
+          </button>
+          <button type="button" id="orv-zoom-close" class="px-2.5 py-1.5 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-xs font-semibold text-zinc-700 cursor-pointer" aria-label="Tutup">
+            &times;
+          </button>
+        </div>
+      </div>
+      <div id="orv-zoom-stage" class="flex-1 overflow-auto max-h-[75vh] bg-zinc-100/80 p-4 sm:p-6 flex items-center justify-center">
+        <img id="orv-zoom-img" src="" alt="" class="max-w-full max-h-[66vh] object-contain rounded-xl border border-zinc-200 bg-white transition-transform cursor-zoom-in" />
+      </div>
+    </div>
+  </div>
+
   <script src="{{ url_for('static', filename='js/pjax.js', v=asset_v('js/pjax.js')) }}"></script>
   <script src="{{ url_for('static', filename='js/app.js', v=asset_v('js/app.js')) }}"></script>
 </body>

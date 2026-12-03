@@ -1,52 +1,33 @@
-<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-zinc-200">
-  <div class="orv-gradient-bar"></div>
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
-    <!-- Brand Crest -->
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-zinc-200/80">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <!-- Brand -->
     <a href="/" class="flex items-center gap-2.5 shrink-0" data-close-nav>
-      <img src="{{ url_for('static', filename='images/orvelion.jpg') }}" alt="Orvélion" class="w-8 h-8 rounded-lg object-cover border border-amber-400" decoding="async" />
-      <div class="leading-none">
-        <span class="font-extrabold text-sm tracking-tight text-zinc-900 block">Orvélion</span>
-        <span class="hidden sm:block text-[10px] font-semibold text-zinc-500 mt-0.5">OSIS SMA IGS · 26–27</span>
-      </div>
+      <img src="{{ url_for('static', filename='images/orvelion.jpg') }}" alt="Orvélion" class="w-8 h-8 rounded-lg object-cover border border-amber-200" decoding="async" />
+      <span class="font-bold text-sm tracking-tight text-zinc-900">Orvélion</span>
     </a>
 
-    <!-- Center Links (Event lampau tidak ditampilkan di navbar) -->
-    <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
-      <a href="/" class="px-3 py-1.5 rounded-lg text-[13px] transition-colors {% if active_page == 'home' %}bg-orange-50 text-orange-700 border border-orange-200 font-semibold{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/70{% endif %}">
+    <!-- Navigation Links -->
+    <nav class="hidden md:flex items-center gap-7" aria-label="Navigasi Utama">
+      <a href="/" class="text-[13px] transition-colors {% if active_page == 'home' %}text-orange-700 font-semibold underline underline-offset-4{% else %}text-zinc-500 hover:text-zinc-900{% endif %}">
         Beranda
       </a>
-      <a href="/event" class="px-3 py-1.5 rounded-lg text-[13px] transition-colors {% if active_page in ('event', 'voting', 'nordelia') %}bg-orange-50 text-orange-700 border border-orange-200 font-semibold{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/70{% endif %}">
+      <a href="/event" class="text-[13px] transition-colors {% if active_page in ('event', 'voting', 'nordelia') %}text-orange-700 font-semibold underline underline-offset-4{% else %}text-zinc-500 hover:text-zinc-900{% endif %}">
         Event
       </a>
-      <a href="/before-us" class="px-3 py-1.5 rounded-lg text-[13px] transition-colors {% if active_page == 'before-us' %}bg-orange-50 text-orange-700 border border-orange-200 font-semibold{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/70{% endif %}">
+      <a href="/before-us" class="text-[13px] transition-colors {% if active_page == 'before-us' %}text-orange-700 font-semibold underline underline-offset-4{% else %}text-zinc-500 hover:text-zinc-900{% endif %}">
         Before Us
       </a>
     </nav>
 
-    <!-- Top-Right: External Animated Pointer -> [ Event Mendatang · Coming Soon ] -->
-    <div class="flex items-center gap-2 shrink-0">
-      <a href="/event#event-mendatang"
-         class="group inline-flex items-center gap-1.5"
-         data-close-nav>
-        <svg class="w-4 h-4 text-orange-600 orv-nudge-icon shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
-        </svg>
-        <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-orange-600 group-hover:bg-orange-700 text-white border border-orange-700 transition-colors whitespace-nowrap">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 orv-beacon shrink-0"></span>
-          <span>Event Mendatang<span class="hidden sm:inline"> · Coming Soon</span></span>
-        </span>
-      </a>
-
-      <button id="nav-toggle" type="button" class="md:hidden p-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-orange-600" aria-label="Menu">
-        <svg class="w-5 h-5"><use href="#i-menu"></use></svg>
-      </button>
-    </div>
+    <button id="nav-toggle" type="button" class="md:hidden p-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-orange-700" aria-label="Menu">
+      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="nav-drawer" class="hidden md:hidden bg-white border-b border-zinc-200 px-4 py-3 space-y-1.5">
-    <a href="/" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'home' %}bg-orange-50 text-orange-700 font-semibold{% else %}text-zinc-700 hover:bg-amber-50/70{% endif %}">Beranda</a>
-    <a href="/event" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page in ('event', 'voting', 'nordelia') %}bg-orange-50 text-orange-700 font-semibold{% else %}text-zinc-700 hover:bg-amber-50/70{% endif %}">Event</a>
-    <a href="/before-us" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'before-us' %}bg-orange-50 text-orange-700 font-semibold{% else %}text-zinc-700 hover:bg-amber-50/70{% endif %}">Before Us</a>
+  <div id="nav-drawer" class="hidden md:hidden bg-white border-b border-zinc-200 px-4 py-3 space-y-1">
+    <a href="/" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'home' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Beranda</a>
+    <a href="/event" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page in ('event', 'voting', 'nordelia') %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Event</a>
+    <a href="/before-us" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'before-us' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Before Us</a>
   </div>
 </header>

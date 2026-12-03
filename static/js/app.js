@@ -141,6 +141,8 @@ function initCabinets() {
   const cabinets = JSON.parse($("#cabinets-data").textContent);
 
   const render = (cab) => {
+    spotlight.classList.remove("orv-cab-ardraxis", "orv-cab-valiance", "orv-cab-asteration", "orv-cab-credence");
+    spotlight.classList.add(`orv-cab-${cab.id}`);
     $("#cab-image").src = `/static/images/${cab.image}`;
     $("#cab-image").alt = cab.name;
     $("#cab-period").textContent = `Emblem Resmi • ${cab.period}`;
@@ -1043,6 +1045,111 @@ function initNordelia() {
 
 }
 
+function initImageZoom() {
+  if (window.__orvZoomBound) return;
+  window.__orvZoomBound = true;
+
+  let zoomed = false;
+
+  const setZoomState = (next) => {
+    zoomed = next;
+    const img = $("#orv-zoom-img");
+    const label = $("#orv-zoom-toggle-label");
+    if (img) {
+      img.style.transform = zoomed ? "scale(1.45)" : "scale(1)";
+      img.style.transformOrigin = "center center";
+      img.style.cursor = zoomed ? "zoom-out" : "zoom-in";
+    }
+    if (label) {
+      label.textContent = zoomed ? "1x" : "1.5x";
+    }
+  };
+
+  const openZoomModal = (src, title, caption) => {
+    const modal = $("#orv-zoom-modal");
+    const img = $("#orv-zoom-img");
+    const titleEl = $("#orv-zoom-title");
+    const capEl = $("#orv-zoom-caption");
+    const stage = $("#orv-zoom-stage");
+    if (!modal || !img || !src) return;
+
+    setZoomState(false);
+    img.src = src;
+    img.alt = title || "Pratinjau Gambar";
+    if (titleEl) titleEl.textContent = title || "Pratinjau Gambar";
+    if (capEl) {
+      capEl.textContent = caption || "";
+      capEl.classList.toggle("hidden", !caption);
+    }
+    if (stage) {
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+    modal.classList.remove("hidden");
+    document.body.classList.add("overflow-hidden");
+  };
+
+  const closeZoomModal = () => {
+    const modal = $("#orv-zoom-modal");
+    const img = $("#orv-zoom-img");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.classList.remove("overflow-hidden");
+    setZoomState(false);
+    if (img) img.removeAttribute("src");
+  };
+
+  document.addEventListener("click", (e) => {
+    const closeBtn = e.target.closest("#orv-zoom-close");
+    if (closeBtn) {
+      closeZoomModal();
+      return;
+    }
+
+    const toggleBtn = e.target.closest("#orv-zoom-toggle");
+    if (toggleBtn || e.target.closest("#orv-zoom-img")) {
+      setZoomState(!zoomed);
+      return;
+    }
+
+    const modal = $("#orv-zoom-modal");
+    if (modal && e.target === modal) {
+      closeZoomModal();
+      return;
+    }
+
+    const trigger = e.target.closest("[data-zoom-src], [data-zoom-target]");
+    if (!trigger) return;
+    e.preventDefault();
+    const targetSel = trigger.getAttribute("data-zoom-target");
+    const src = trigger.getAttribute("data-zoom-src") || (targetSel ? $(targetSel)?.getAttribute("src") : "");
+    const title = trigger.getAttribute("data-zoom-title") || "";
+    const caption = trigger.getAttribute("data-zoom-caption") || "";
+    openZoomModal(src, title, caption);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      const modal = $("#orv-zoom-modal");
+      if (modal && !modal.classList.contains("hidden")) closeZoomModal();
+      return;
+    }
+    if (e.key === "Enter" || e.key === " ") {
+      const trigger = document.activeElement?.closest?.("[data-zoom-src], [data-zoom-target]");
+      if (trigger && document.activeElement.tagName !== "A" && document.activeElement.tagName !== "BUTTON") {
+        e.preventDefault();
+        const targetSel = trigger.getAttribute("data-zoom-target");
+        const src = trigger.getAttribute("data-zoom-src") || (targetSel ? $(targetSel)?.getAttribute("src") : "");
+        openZoomModal(
+          src,
+          trigger.getAttribute("data-zoom-title") || "",
+          trigger.getAttribute("data-zoom-caption") || ""
+        );
+      }
+    }
+  });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1053,6 +1160,7 @@ function initAllPages() {
   initCabinets();
   initWaitingRoom();
   initNordelia();
+  initImageZoom();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman

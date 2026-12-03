@@ -1,53 +1,82 @@
 {% extends "base.html" %}
 {% block title %}Nordelia 2026 | {{ site.name }}{% endblock %}
 {% block content %}
-<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
 
-  <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
-    <div class="orv-gradient-bar"></div>
-    <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-      <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-4">
-        <div class="text-xs font-semibold text-orange-600">Arsip Event · 20–21 November 2026</div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">Nordelia 2026</h1>
-        <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
-          Festival {{ summary.total_cabang }} cabang olahraga, akademik OSN &amp; AI, seni, dan bahasa SMA IGS ({{ summary.counts.total }} peserta).
-        </p>
+  <!-- Elevated Hero Card (Matched Cerulean Sky Blue Nordelia Palette) -->
+  <section class="orv-card-static orv-cab-card orv-cab-nordelia rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+    <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-4">
+      <div class="text-xs font-semibold orv-cab-accent">Arsip Event · 20–21 November 2026</div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h1>
+      <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+        Festival {{ summary.total_cabang }} cabang olahraga, akademik OSN &amp; AI, seni, dan bahasa SMA IGS ({{ summary.counts.total }} peserta).
+      </p>
 
-        <div class="pt-1 flex flex-wrap items-center gap-3">
-          <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
-             target="_blank"
-             rel="noopener noreferrer"
-             class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
-            Google Drive Dokumentasi &rarr;
-          </a>
-          <button type="button"
-                  id="btn-open-review-modal"
-                  class="px-4 py-2.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer">
-            Ringkasan Acara
-          </button>
-        </div>
+      <div class="pt-1 flex flex-wrap items-center gap-3">
+        <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+          Google Drive Dokumentasi &rarr;
+        </a>
+        <button type="button"
+                id="btn-open-review-modal"
+                class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-sky-200 transition-colors cursor-pointer">
+          Ringkasan Acara
+        </button>
       </div>
+    </div>
 
-      <div class="md:col-span-5 bg-zinc-50 p-5 flex items-center justify-center">
+    <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+      <div role="button"
+           tabindex="0"
+           data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
+           data-zoom-title="Nordelia 2026"
+           data-zoom-caption="Festival 48 cabang olahraga, OSN & AI, seni, dan bahasa SMA IGS"
+           class="relative group rounded-xl overflow-hidden border border-zinc-200 w-full cursor-zoom-in">
         <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
              alt="Banner Nordelia 2026"
-             class="w-full h-auto rounded-xl border border-zinc-200 object-cover" fetchpriority="high" decoding="async" />
+             class="w-full h-auto object-cover" fetchpriority="high" decoding="async" />
+        {% include "partials/zoom_badge.html" %}
       </div>
     </div>
   </section>
 
-  <!-- Dokumentasi Kegiatan: Curved S-Curve Winding Timeline -->
+  <!-- Panitia -->
+  <section class="space-y-4">
+    <h2 class="text-base font-bold text-zinc-900 px-1">Panitia Pelaksana</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="orv-card p-5 rounded-2xl space-y-1">
+        <div class="text-xs text-zinc-500">Ketua Panitia</div>
+        <div class="text-sm font-bold text-zinc-900">Rahmat Ardhani Arba'a</div>
+      </div>
+      <div class="orv-card p-5 rounded-2xl space-y-1">
+        <div class="text-xs text-zinc-500">Wakil Ketua 1</div>
+        <div class="text-sm font-bold text-zinc-900">Syarafana Aziza</div>
+      </div>
+      <div class="orv-card p-5 rounded-2xl space-y-1">
+        <div class="text-xs text-zinc-500">Wakil Ketua 2</div>
+        <div class="text-sm font-bold text-zinc-900">Shabrina Fadillah Yunar</div>
+      </div>
+      <div class="orv-card p-5 rounded-2xl space-y-1">
+        <div class="text-xs text-zinc-500">Ketua Acara</div>
+        <div class="text-sm font-bold text-zinc-900">Radithya Emiraldin Astro</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dokumentasi Kegiatan: Elevated Cards + Elegant Winding Spline + Zoom -->
   <section id="section-memories" class="space-y-6 scroll-mt-20">
-    <div class="flex items-center justify-between pb-2.5 border-b border-zinc-200 px-1">
+    <div class="flex items-center justify-between px-1">
       <div>
         <h2 class="text-lg font-extrabold text-zinc-900">Dokumentasi Kegiatan</h2>
-        <p class="text-xs text-zinc-500 mt-0.5">Alur rangkaian acara Nordelia 2026 dari pembukaan hingga penutupan.</p>
+        <p class="text-xs text-zinc-500 mt-0.5">Klik kartu atau tombol perbesar untuk membuka gambar.</p>
       </div>
       <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
          target="_blank"
          rel="noopener noreferrer"
-         class="text-xs font-semibold text-orange-600 hover:underline shrink-0">
-        Buka Google Drive &rarr;
+         class="text-xs font-semibold text-orange-700 hover:underline shrink-0">
+        Google Drive &rarr;
       </a>
     </div>
 
@@ -60,84 +89,113 @@
       ("euphoria.svg", "06", "Penutupan", "Kilas balik & dokumentasi kebersamaan.")
     ] %}
 
-    <div class="space-y-1">
+    <div>
       {% for img, num, title, desc in moments %}
-        <article class="w-full md:w-[48%] {% if loop.index is odd %}mr-auto{% else %}ml-auto{% endif %} rounded-2xl border border-zinc-200 hover:border-orange-300 bg-white overflow-hidden transition-colors">
-          <div class="px-5 py-2.5 bg-amber-50/70 border-b border-zinc-200 flex items-center justify-between text-xs font-bold">
-            <span class="inline-flex items-center gap-2 text-orange-700">
-              <span class="w-2 h-2 rounded-full {% if loop.index is odd %}bg-orange-600{% else %}bg-amber-500{% endif %}"></span>
-              <span class="tabular-nums">{{ num }} · {{ title }}</span>
-            </span>
-            <span class="text-[11px] font-medium text-zinc-400">Nordelia</span>
-          </div>
-          <div class="p-4 flex items-center gap-4">
-            <div class="w-28 sm:w-32 shrink-0 rounded-xl overflow-hidden border border-amber-200/80 orv-bg-grid-amber aspect-video">
-              <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
-            </div>
-            <p class="text-xs text-zinc-600 leading-relaxed">{{ desc }}</p>
-          </div>
-        </article>
-
-        {% if not loop.last %}
-          <!-- Desktop Sweeping S-Curve Connector -->
-          <div class="hidden md:block" aria-hidden="true">
-            <svg viewBox="0 0 1000 52" preserveAspectRatio="none" class="w-full h-14 overflow-visible">
-              {% if loop.index is odd %}
-                <path d="M 240 0 C 240 28, 760 24, 760 52" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 240 0 C 240 28, 760 24, 760 52" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <circle cx="240" cy="2" r="4" fill="#EA580C" />
-                <circle cx="760" cy="50" r="4" fill="#F59E0B" />
+        <div class="relative pl-9 md:pl-0 flex flex-col md:flex-row md:items-stretch">
+          <!-- Mobile Left Gutter Winding Wave -->
+          <div class="md:hidden absolute top-0 bottom-0 left-0 w-9" aria-hidden="true">
+            <svg viewBox="0 0 36 120" preserveAspectRatio="none" class="w-full h-full block overflow-visible">
+              {% if loop.first %}
+                <path d="M 18 16 C 6 32, 34 44, 34 60 C 34 80, 4 94, 18 120" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 18 16 C 28 34, 8 48, 28 60 C 8 76, 28 94, 18 120" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="4 4" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+              {% elif loop.last %}
+                <path d="M 18 0 C 4 26, 34 40, 34 60 C 34 80, 8 92, 18 106" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
               {% else %}
-                <path d="M 760 0 C 760 28, 240 24, 240 52" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <path d="M 760 0 C 760 28, 240 24, 240 52" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-                <circle cx="760" cy="2" r="4" fill="#F59E0B" />
-                <circle cx="240" cy="50" r="4" fill="#EA580C" />
+                <path d="M 18 0 C 4 26, 34 40, 34 60 C 34 80, 4 94, 18 120" fill="none" stroke="{% if loop.index is odd %}#C2410C{% else %}#D97706{% endif %}" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 18 0 C 28 28, 8 44, 28 60 C 8 78, 28 94, 18 120" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="4 4" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
               {% endif %}
             </svg>
+            <span class="absolute top-1/2 -translate-y-1/2 -right-1.5 w-3 h-3 rounded-full {% if loop.index is odd %}bg-orange-700{% else %}bg-amber-600{% endif %} border-2 border-white shadow-sm"></span>
           </div>
-          <!-- Mobile S-Wave Connector -->
-          <div class="flex md:hidden justify-center" aria-hidden="true">
-            <svg viewBox="0 0 64 36" class="w-16 h-9 overflow-visible">
-              <path d="M 32 0 C 52 10, 12 26, 32 36" fill="none" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
-              <path d="M 32 0 C 52 10, 12 26, 32 36" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" />
-              <circle cx="32" cy="2" r="3" fill="#EA580C" />
-              <circle cx="32" cy="34" r="3" fill="#F59E0B" />
-            </svg>
-          </div>
-        {% endif %}
-      {% endfor %}
-    </div>
-  </section>
 
-  <!-- Panitia -->
-  <section class="space-y-4">
-    <h2 class="text-base font-bold text-zinc-950 px-1">Panitia Pelaksana</h2>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden">
-      <div class="p-5 bg-white space-y-1">
-        <div class="text-xs text-zinc-500">Ketua Panitia</div>
-        <div class="text-sm font-bold text-zinc-950">Rahmat Ardhani Arba'a</div>
-      </div>
-      <div class="p-5 bg-white space-y-1">
-        <div class="text-xs text-zinc-500">Wakil Ketua 1</div>
-        <div class="text-sm font-bold text-zinc-950">Syarafana Aziza</div>
-      </div>
-      <div class="p-5 bg-white space-y-1">
-        <div class="text-xs text-zinc-500">Wakil Ketua 2</div>
-        <div class="text-sm font-bold text-zinc-950">Shabrina Fadillah Yunar</div>
-      </div>
-      <div class="p-5 bg-white space-y-1">
-        <div class="text-xs text-zinc-500">Ketua Acara</div>
-        <div class="text-sm font-bold text-zinc-950">Radithya Emiraldin Astro</div>
-      </div>
+          <!-- Left Track (43%) -->
+          <div class="w-full md:w-[43%] {% if loop.index is odd %}py-2.5{% endif %} flex items-center">
+            {% if loop.index is odd %}
+              <article role="button"
+                       tabindex="0"
+                       data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
+                       data-zoom-title="{{ num }} · {{ title }}"
+                       data-zoom-caption="{{ desc }}"
+                       class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex items-center gap-4 cursor-zoom-in">
+                <div class="w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                  <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                </div>
+                <div class="space-y-1.5 min-w-0 flex-1">
+                  <div class="text-[11px] font-bold text-orange-700 tabular-nums">{{ num }}</div>
+                  <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
+                  <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
+                  <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+                    </svg>
+                  </span>
+                </div>
+              </article>
+            {% endif %}
+          </div>
+
+          <!-- Desktop Center Winding Spline (14% Width, Refined Thin Stroke) -->
+          <div class="hidden md:block md:w-[14%] relative" aria-hidden="true">
+            <svg viewBox="0 0 140 160" preserveAspectRatio="none" class="absolute inset-0 w-full h-full block overflow-visible">
+              {% if loop.first %}
+                <path d="M 106 8 C 128 34, 0 38, 0 80 C 0 116, 42 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 106 8 C 44 18, 106 52, 14 80 C 38 112, 104 124, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                <circle cx="106" cy="8" r="3" fill="#D97706" />
+              {% elif loop.last %}
+                {% if loop.index is odd %}
+                  <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 110 118, 98 150" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  <path d="M 70 0 C 116 34, 16 52, 14 80 C 18 108, 110 122, 98 150" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                {% else %}
+                  <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 120, 24 118, 42 150" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                  <path d="M 70 0 C 24 34, 124 52, 126 80 C 122 108, 30 122, 42 150" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+                {% endif %}
+              {% elif loop.index is odd %}
+                <path d="M 70 0 C 30 32, 0 42, 0 80 C 0 118, 30 128, 70 160" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 70 0 C 116 34, 16 52, 14 80 C 16 108, 116 126, 70 160" fill="none" stroke="#D97706" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+              {% else %}
+                <path d="M 70 0 C 110 32, 140 42, 140 80 C 140 118, 110 128, 70 160" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+                <path d="M 70 0 C 24 34, 124 52, 126 80 C 124 108, 24 126, 70 160" fill="none" stroke="#C2410C" stroke-opacity="0.45" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+              {% endif %}
+            </svg>
+            <span class="absolute top-1/2 -translate-y-1/2 {% if loop.index is odd %}-left-1.5 bg-orange-700{% else %}-right-1.5 bg-amber-600{% endif %} w-3 h-3 rounded-full border-2 border-white shadow-sm"></span>
+          </div>
+
+          <!-- Right Track (43%, Rata Kanan di Desktop) -->
+          <div class="w-full md:w-[43%] {% if loop.index is even %}py-2.5{% endif %} flex items-center">
+            {% if loop.index is even %}
+              <article role="button"
+                       tabindex="0"
+                       data-zoom-src="{{ url_for('static', filename='images/memories/' + img) }}"
+                       data-zoom-title="{{ num }} · {{ title }}"
+                       data-zoom-caption="{{ desc }}"
+                       class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex md:flex-row-reverse items-center gap-4 md:text-right cursor-zoom-in">
+                <div class="w-24 sm:w-28 shrink-0 rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                  <img src="{{ url_for('static', filename='images/memories/' + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+                </div>
+                <div class="space-y-1.5 min-w-0 flex-1 flex flex-col md:items-end">
+                  <div class="text-[11px] font-bold text-amber-700 tabular-nums">{{ num }}</div>
+                  <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
+                  <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
+                  <span class="inline-flex items-center justify-center p-1.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-500 group-hover:text-orange-700 group-hover:border-amber-300 transition-colors" aria-label="Perbesar gambar" title="Perbesar">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/>
+                    </svg>
+                  </span>
+                </div>
+              </article>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
     </div>
   </section>
 
 </div>
 
 <!-- MODAL: REVIEW NORDELIA 2026 -->
-<div id="modal-review" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
-  <div class="relative w-full max-w-lg rounded-xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
-    <button type="button" id="btn-close-review-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-orange-600 cursor-pointer" aria-label="Tutup">
+<div id="modal-review" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/50">
+  <div class="relative w-full max-w-lg rounded-2xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
+    <button type="button" id="btn-close-review-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-orange-700 cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
 
@@ -151,10 +209,10 @@
       <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
          target="_blank"
          rel="noopener noreferrer"
-         class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800">
+         class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-zinc-50 hover:bg-amber-50 border border-zinc-200 text-zinc-700">
         Buka Google Drive
       </a>
-      <button type="button" id="btn-close-review-footer" class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-orange-600 hover:bg-orange-700 text-white cursor-pointer">
+      <button type="button" id="btn-close-review-footer" class="w-full py-2.5 rounded-lg text-xs font-semibold text-center bg-orange-700 hover:bg-orange-800 text-white cursor-pointer">
         Tutup
       </button>
     </div>
@@ -162,24 +220,24 @@
 </div>
 
 <!-- MODAL OSN JURUSAN -->
-<div id="modal-osn-jurusan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/35">
-  <div class="relative w-full max-w-lg rounded-xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
-    <button type="button" id="btn-close-osn-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-zinc-950 cursor-pointer" aria-label="Tutup">
+<div id="modal-osn-jurusan" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/50">
+  <div class="relative w-full max-w-lg rounded-2xl p-6 bg-white border border-zinc-200 shadow-xl space-y-4">
+    <button type="button" id="btn-close-osn-modal" class="absolute top-4 right-4 p-1.5 text-zinc-400 hover:text-orange-700 cursor-pointer" aria-label="Tutup">
       <svg class="w-4 h-4"><use href="#i-x"></use></svg>
     </button>
-    <h3 class="text-lg font-bold text-zinc-950">Pilih Peminatan Kelas</h3>
+    <h3 class="text-lg font-bold text-zinc-900">Pilih Peminatan Kelas</h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <a href="/nordelia/osn?jurusan=ipa" class="p-4 rounded-xl border border-zinc-200 hover:border-orange-600 transition-colors">
-        <div class="font-bold text-sm text-zinc-950">Kelas IPA (9 Cabang)</div>
+        <div class="font-bold text-sm text-zinc-900">Kelas IPA (9 Cabang)</div>
         <div class="text-xs text-zinc-500 mt-1">Seluruh cabang OSN.</div>
       </a>
       <a href="/nordelia/osn?jurusan=ips" class="p-4 rounded-xl border border-zinc-200 hover:border-orange-600 transition-colors">
-        <div class="font-bold text-sm text-zinc-950">Kelas IPS (4 Cabang)</div>
+        <div class="font-bold text-sm text-zinc-900">Kelas IPS (4 Cabang)</div>
         <div class="text-xs text-zinc-500 mt-1">Matematika, Kebumian, Geografi, Ekonomi.</div>
       </a>
     </div>
     <div class="text-center pt-1">
-      <button type="button" id="btn-cancel-osn-modal" class="text-xs text-zinc-500 hover:text-zinc-950 underline cursor-pointer">Batal</button>
+      <button type="button" id="btn-cancel-osn-modal" class="text-xs text-zinc-500 hover:text-orange-700 underline cursor-pointer">Batal</button>
     </div>
   </div>
 </div>
@@ -190,23 +248,20 @@
 <script>
 document.addEventListener("DOMContentLoaded", function() {
   const modalReview = document.getElementById("modal-review");
-  document.getElementById("btn-open-review-modal")?.addEventListener("click", () => modalReview?.classList.remove("hidden"));
-  document.getElementById("btn-close-review-modal")?.addEventListener("click", () => modalReview?.classList.add("hidden"));
-  document.getElementById("btn-close-review-footer")?.addEventListener("click", () => modalReview?.classList.add("hidden"));
+  const btnOpenReview = document.getElementById("btn-open-review-modal");
+  const btnCloseReview = document.getElementById("btn-close-review-modal");
+  const btnCloseReviewFooter = document.getElementById("btn-close-review-footer");
+  const closeR = () => modalReview?.classList.add("hidden");
+  btnOpenReview?.addEventListener("click", () => modalReview?.classList.remove("hidden"));
+  btnCloseReview?.addEventListener("click", closeR);
+  btnCloseReviewFooter?.addEventListener("click", closeR);
+  modalReview?.addEventListener("click", (e) => { if (e.target === modalReview) closeR(); });
 
   const modalOsn = document.getElementById("modal-osn-jurusan");
-  document.querySelectorAll("[data-category-select]").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      const catId = btn.getAttribute("data-category-select");
-      if (catId === "olimpiade-9-cabang" || catId === "osn") {
-        modalOsn?.classList.remove("hidden");
-      } else {
-        window.location.href = "/nordelia/" + catId;
-      }
-    });
-  });
-  document.getElementById("btn-cancel-osn-modal")?.addEventListener("click", () => modalOsn?.classList.add("hidden"));
-  document.getElementById("btn-close-osn-modal")?.addEventListener("click", () => modalOsn?.classList.add("hidden"));
+  const closeOsnModal = () => modalOsn?.classList.add("hidden");
+  document.getElementById("btn-close-osn-modal")?.addEventListener("click", closeOsnModal);
+  document.getElementById("btn-cancel-osn-modal")?.addEventListener("click", closeOsnModal);
+  modalOsn?.addEventListener("click", (e) => { if (e.target === modalOsn) closeOsnModal(); });
 });
 </script>
 {% endblock %}

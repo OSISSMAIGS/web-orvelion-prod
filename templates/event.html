@@ -6,152 +6,134 @@
   <header class="pb-6 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
     <div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">Event</h1>
-      <p class="text-sm text-zinc-600 mt-1.5">Agenda berjalan dan lini masa kegiatan OSIS SMA Ignatius Global School.</p>
+      <p class="text-sm text-zinc-500 mt-1.5">Agenda berjalan dan lini masa kegiatan OSIS SMA Ignatius Global School.</p>
     </div>
-    <span class="text-xs font-semibold text-orange-700 bg-amber-50 border border-amber-300 px-3 py-1 rounded-full self-start sm:self-auto">
-      Periode {{ site.period }}
-    </span>
+    <span class="text-xs font-medium text-zinc-500">Periode {{ site.period }}</span>
   </header>
 
-  <!-- Event Berjalan / Mendatang (Coming Soon) -->
-  <section id="event-mendatang" class="scroll-mt-24 rounded-2xl border border-orange-600 orv-bg-grid-flame text-white overflow-hidden">
-    <div class="p-6 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-      <div class="space-y-2.5">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-amber-100">
-          <span class="w-2 h-2 rounded-full bg-amber-300 orv-beacon"></span>
-          <span>Event Berjalan · Mendatang</span>
-        </div>
-        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">Coming Soon</h2>
-        <p class="text-xs sm:text-sm text-white/90 max-w-xl leading-relaxed">
-          Program kerja berikutnya sedang dipersiapkan oleh Kabinet Orvélion. Ikuti pengumuman resmi melalui Instagram @osis.smaigs.
-        </p>
-      </div>
-      <a href="https://www.instagram.com/osis.smaigs/"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="shrink-0 px-5 py-3 rounded-lg text-xs font-bold bg-white text-orange-700 hover:bg-amber-100 transition-colors text-center">
-        @osis.smaigs &rarr;
-      </a>
+  <!-- Event Berjalan / Mendatang (Elevated Warm-Gold Accent Card) -->
+  <section id="event-mendatang" class="scroll-mt-24 orv-card-warm rounded-2xl border-l-4 border-l-amber-600 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="space-y-2">
+      <div class="text-xs font-semibold text-orange-700">Event Mendatang · Sedang Disiapkan</div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Coming Soon</h2>
+      <p class="text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed">
+        Program kerja berikutnya sedang dipersiapkan oleh Kabinet Orvélion. Ikuti pengumuman resmi melalui Instagram @osis.smaigs.
+      </p>
     </div>
+    <a href="https://www.instagram.com/osis.smaigs/"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="shrink-0 px-5 py-2.5 rounded-lg text-xs font-semibold bg-orange-700 hover:bg-orange-800 text-white transition-colors text-center">
+      @osis.smaigs &rarr;
+    </a>
   </section>
 
-  <!-- Past Events: Curved S-Curve Timeline ("Garis Lengkung-Lengkung"), Terbaru di Atas -->
-  <section class="space-y-5">
-    <div class="flex items-center justify-between pb-2.5 border-b border-zinc-200">
-      <h2 class="text-lg sm:text-xl font-extrabold text-zinc-900 tracking-tight">Past Events</h2>
-      <span class="text-xs font-semibold text-zinc-500">Urutan: Terbaru &rarr; Sebelumnya</span>
+  <!-- Past Events: Refined Winding Timeline ("Meliuk-liuk"), Kanan Rata Kanan -->
+  <section class="space-y-6">
+    <div class="flex items-center justify-between px-1">
+      <h2 class="text-lg font-extrabold text-zinc-900 tracking-tight">Past Events</h2>
+      <span class="text-xs text-zinc-500">Terbaru &rarr; Sebelumnya</span>
     </div>
 
-    <div class="space-y-1">
-      <!-- 1. Eduvella 2026 (Terbaru — Offset Kiri) -->
-      <article class="w-full md:w-[88%] mr-auto rounded-2xl border border-zinc-200 bg-white overflow-hidden">
-        <div class="px-6 py-2.5 bg-orange-50/70 border-b border-zinc-200 flex items-center justify-between gap-2 text-[11px] font-bold">
-          <span class="inline-flex items-center gap-2 text-orange-700">
-            <span class="w-2 h-2 rounded-full bg-orange-600"></span>
-            <span>01 · TERBARU · SELESAI</span>
-          </span>
-          <span class="text-zinc-500">Hari Guru SMA IGS</span>
+    <div>
+      <!-- 1. Eduvella 2026 (Terbaru — Kiri, Rata Kiri, Aksen Rose-Trophy Banner) -->
+      <article class="orv-card orv-cab-card orv-cab-eduvella w-full md:w-[84%] mr-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+        <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+          <div class="text-xs font-semibold orv-cab-accent tabular-nums">01 · 25 November 2026 · Selesai</div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
+          <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+            Penghargaan Hari Guru SMA Ignatius Global School dalam sepuluh kategori nominasi terpilih.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="/voting/pemenang" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+              Lihat Pemenang &rarr;
+            </a>
+            <a href="/voting" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-rose-200 transition-colors">
+              Nominasi
+            </a>
+            <a href="/voting/hasil" class="px-2 py-2 text-xs text-zinc-400 hover:text-zinc-700 transition-colors">
+              Panitia
+            </a>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">Eduvella 2026</h3>
-            <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
-              Penghargaan Hari Guru SMA Ignatius Global School dalam sepuluh kategori nominasi terpilih.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="/voting/pemenang" class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
-                Lihat Pemenang &rarr;
-              </a>
-              <a href="/voting" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-orange-300 transition-colors">
-                Daftar Nominasi
-              </a>
-              <a href="/voting/hasil" class="px-2 py-2 text-xs text-zinc-400 hover:text-orange-600 transition-colors">
-                Panitia
-              </a>
-            </div>
-          </div>
-
-          <div class="md:col-span-5 orv-bg-grid-amber p-5 flex items-center justify-center">
-            <a href="/voting/pemenang" class="block rounded-xl overflow-hidden border border-amber-300 w-full">
-              <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-                   alt="Banner Eduvella 2026"
-                   class="w-full h-auto object-cover" loading="lazy" decoding="async" />
-            </a>
+        <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+          <div role="button"
+               tabindex="0"
+               data-zoom-src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
+               data-zoom-title="Eduvella 2026"
+               data-zoom-caption="Penghargaan Hari Guru SMA Ignatius Global School"
+               class="relative group rounded-xl overflow-hidden border border-zinc-200 w-full cursor-zoom-in">
+            <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
+                 alt="Banner Eduvella 2026"
+                 class="w-full h-auto object-cover" loading="lazy" decoding="async" />
+            {% include "partials/zoom_badge.html" %}
           </div>
         </div>
       </article>
 
-      <!-- Garis Lengkung SVG Connector: 01 (Kiri) -> 02 (Kanan) -->
+      <!-- Garis Meliuk-liuk SVG (Rose Eduvella -> Gold -> Cerulean Nordelia) -->
       <div class="hidden md:block" aria-hidden="true">
-        <svg viewBox="0 0 1000 64" preserveAspectRatio="none" class="w-full h-16 overflow-visible">
+        <svg viewBox="0 0 1000 104" preserveAspectRatio="none" class="w-full h-24 overflow-visible">
           <defs>
-            <linearGradient id="ev-curve-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#EA580C"/>
-              <stop offset="100%" stop-color="#F59E0B"/>
+            <linearGradient id="ev-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#BE185D"/>
+              <stop offset="50%" stop-color="#D97706"/>
+              <stop offset="100%" stop-color="#0369A1"/>
             </linearGradient>
           </defs>
-          <path d="M 280 0 C 280 34, 720 30, 720 64" fill="none" stroke="#FDBA74" stroke-opacity="0.38" stroke-width="8" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-          <path d="M 280 0 C 280 34, 720 30, 720 64" fill="none" stroke="url(#ev-curve-grad)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-          <circle cx="280" cy="2" r="4.5" fill="#EA580C" />
-          <circle cx="720" cy="62" r="4.5" fill="#F59E0B" />
+          <path d="M 240 0 C 240 46, 840 12, 500 52 C 160 92, 760 58, 760 104"
+                fill="none" stroke="url(#ev-wave-grad)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+          <path d="M 240 0 C 120 40, 740 26, 500 52 C 260 78, 880 64, 760 104"
+                fill="none" stroke="#D97706" stroke-opacity="0.4" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+          <circle cx="240" cy="2" r="3.5" fill="#BE185D" />
+          <circle cx="760" cy="102" r="3.5" fill="#0369A1" />
         </svg>
       </div>
       <div class="flex md:hidden justify-center" aria-hidden="true">
-        <svg viewBox="0 0 64 44" class="w-16 h-11 overflow-visible">
-          <path d="M 32 0 C 54 14, 10 30, 32 44" fill="none" stroke="#FDBA74" stroke-opacity="0.45" stroke-width="6" stroke-linecap="round" />
-          <path d="M 32 0 C 54 14, 10 30, 32 44" fill="none" stroke="#EA580C" stroke-width="2.5" stroke-linecap="round" />
-          <circle cx="32" cy="2" r="3.5" fill="#EA580C" />
-          <circle cx="32" cy="42" r="3.5" fill="#F59E0B" />
+        <svg viewBox="0 0 72 64" class="w-16 h-16 overflow-visible">
+          <path d="M 36 0 C 66 16, 6 24, 36 32 C 66 40, 6 48, 36 64" fill="none" stroke="#BE185D" stroke-width="2" stroke-linecap="round" />
+          <path d="M 36 0 C 12 16, 60 24, 36 32 C 12 40, 60 48, 36 64" fill="none" stroke="#0369A1" stroke-opacity="0.5" stroke-width="1.25" stroke-dasharray="4 4" stroke-linecap="round" class="orv-wave-flow" />
+          <circle cx="36" cy="2" r="3" fill="#BE185D" />
+          <circle cx="36" cy="62" r="3" fill="#0369A1" />
         </svg>
       </div>
 
-      <!-- 2. Nordelia 2026 (Sebelumnya — Offset Kanan) -->
-      <article class="w-full md:w-[88%] ml-auto rounded-2xl border border-zinc-200 bg-white overflow-hidden">
-        <div class="px-6 py-2.5 bg-amber-50/70 border-b border-zinc-200 flex items-center justify-between gap-2 text-[11px] font-bold">
-          <span class="inline-flex items-center gap-2 text-amber-800">
-            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-            <span>02 · 20–21 NOVEMBER 2026 · SELESAI</span>
-          </span>
-          <span class="text-zinc-500">48 Cabang</span>
+      <!-- 2. Nordelia 2026 (Sebelumnya — Kanan, Rata Kanan, Aksen Sky Cobalt Banner) -->
+      <article class="orv-card orv-cab-card orv-cab-nordelia w-full md:w-[84%] ml-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+        <div class="md:col-span-5 md:order-1 orv-cab-soft-bg p-5 flex items-center justify-center">
+          <div role="button"
+               tabindex="0"
+               data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
+               data-zoom-title="Nordelia 2026"
+               data-zoom-caption="Kompetisi olahraga, akademik OSN & AI, seni budaya, dan bahasa SMA IGS"
+               class="relative group rounded-xl overflow-hidden border border-zinc-200 w-full cursor-zoom-in">
+            <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
+                 alt="Banner Nordelia 2026"
+                 class="w-full h-auto object-cover" loading="lazy" decoding="async" />
+            {% include "partials/zoom_badge.html" %}
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight">Nordelia 2026</h3>
-            <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
-              Kompetisi olahraga, akademik OSN &amp; AI, seni budaya, dan bahasa antarsiswa SMA IGS.
-            </p>
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="/nordelia" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-white bg-amber-600 hover:bg-orange-600 transition-colors">
-                Kilas Balik &rarr;
-              </a>
-              <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-amber-300 transition-colors">
-                Google Drive Dokumentasi
-              </a>
-            </div>
-          </div>
-
-          <div class="md:col-span-5 bg-zinc-50 p-5 flex items-center justify-center">
-            <a href="/nordelia" class="block rounded-xl overflow-hidden border border-zinc-200 w-full">
-              <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
-                   alt="Banner Nordelia 2026"
-                   class="w-full h-auto object-cover" loading="lazy" decoding="async" />
+        <div class="md:col-span-7 md:order-2 p-6 sm:p-8 flex flex-col justify-center md:items-end md:text-right space-y-4">
+          <div class="text-xs font-semibold orv-cab-accent tabular-nums">02 · 20–21 November 2026 · Selesai</div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h3>
+          <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+            Kompetisi olahraga, akademik OSN &amp; AI, seni budaya, dan bahasa antarsiswa SMA IGS.
+          </p>
+          <div class="flex flex-wrap items-center md:justify-end gap-3 pt-1">
+            <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-sky-200 transition-colors">
+              Google Drive
+            </a>
+            <a href="/nordelia" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+              Kilas Balik &rarr;
             </a>
           </div>
         </div>
       </article>
-
-      <!-- Garis Ekor Penutup Timeline -->
-      <div class="hidden md:block" aria-hidden="true">
-        <svg viewBox="0 0 1000 34" preserveAspectRatio="none" class="w-full h-9 overflow-visible">
-          <path d="M 720 0 C 720 18, 500 16, 500 32" fill="none" stroke="#FDBA74" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-          <circle cx="500" cy="32" r="4" fill="#F59E0B" />
-        </svg>
-      </div>
     </div>
   </section>
 

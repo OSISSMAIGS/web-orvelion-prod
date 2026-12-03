@@ -1,116 +1,89 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
 
-  <!-- Main Framed Architectural Grid Hero (Pure White + Sunlit Amber Emblem Bay) -->
-  <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden">
-    <!-- Top Ruled Meta Bar -->
-    <div class="px-6 sm:px-8 py-2.5 bg-zinc-50 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold">
-      <span class="text-zinc-500 uppercase tracking-wider">OSIS {{ site.school }} · Kabinet {{ site.period }}</span>
-      <a href="/event#event-mendatang" class="inline-flex items-center gap-1.5 text-orange-600 hover:underline">
-        <span class="w-1.5 h-1.5 rounded-full bg-orange-600 orv-beacon"></span>
-        <span>Event: Coming Soon</span>
-      </a>
+  <!-- Main Elevated Studio Frame Hero -->
+  <section class="orv-card-static orv-cab-card orv-cab-orvelion rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+    <div class="md:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-5">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
+        OSIS {{ site.school }} · {{ site.period }}
+      </p>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-zinc-900">
+        Kabinet <span class="orv-text-orvelion">Orvélion</span>
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-md">
+        Mengaum bersama, mengabdi sepenuh jiwa untuk siswa SMA Ignatius Global School Palembang.
+      </p>
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a href="/event" class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-700 hover:bg-orange-800 transition-colors">
+          Lihat Event &rarr;
+        </a>
+        <a href="/before-us" class="px-5 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 hover:bg-amber-50 border border-zinc-200 hover:border-amber-300 transition-colors">
+          Before Us
+        </a>
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-      <div class="md:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-5">
-        <div class="orv-gradient-bar w-14 rounded-full"></div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-zinc-900">
-          Kabinet <span class="text-orange-600">Orvélion</span>
-        </h1>
-        <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-md">
-          Mengaum bersama, mengabdi sepenuh jiwa untuk siswa SMA Ignatius Global School Palembang.
-        </p>
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a href="/event" class="px-5 py-2.5 rounded-lg text-xs font-semibold text-white bg-orange-600 hover:bg-orange-700 transition-colors">
-            Timeline Event &rarr;
-          </a>
-          <a href="/before-us" class="px-5 py-2.5 rounded-lg text-xs font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-300 transition-colors">
-            Before Us
-          </a>
-        </div>
-        <div class="pt-4 mt-2 border-t border-zinc-100 grid grid-cols-3 gap-4 text-xs">
-          <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block">Periode</span>
-            <span class="font-bold text-zinc-900 tabular-nums">2026–2027</span>
-          </div>
-          <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block">Pendahulu</span>
-            <span class="font-bold text-zinc-900">4 Kabinet</span>
-          </div>
-          <div>
-            <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 block">Arsip Event</span>
-            <span class="font-bold text-orange-600">2 Tersimpan</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sunlit Amber Grid Emblem Bay (Zero black) -->
-      <div class="md:col-span-5 orv-bg-grid-amber p-7 sm:p-10 flex flex-col items-center justify-center gap-3">
+    <div class="md:col-span-5 bg-zinc-50/70 p-7 sm:p-10 flex items-center justify-center">
+      <div role="button"
+           tabindex="0"
+           data-zoom-src="{{ url_for('static', filename='images/orvelion.jpg') }}"
+           data-zoom-title="Kabinet Orvélion"
+           data-zoom-caption="OSIS SMA Ignatius Global School Periode {{ site.period }}"
+           class="relative group rounded-2xl overflow-hidden border border-zinc-200/80 shadow-sm cursor-zoom-in">
         <img src="{{ url_for('static', filename='images/orvelion.jpg') }}"
              alt="Logo Orvélion"
              width="320"
              height="320"
-             class="w-56 sm:w-64 aspect-square rounded-2xl object-cover border-2 border-amber-300 shadow-sm" />
-        <span class="text-[11px] font-bold text-amber-800 tracking-wider uppercase">Or · Gold &middot; Lion Crest</span>
+             class="w-56 sm:w-64 aspect-square object-cover" />
+        {% include "partials/zoom_badge.html" %}
       </div>
     </div>
   </section>
 
-  <!-- 3-Cell Structural Bento Grid (White + Soft Amber Tint + Flame Grid Highlight) -->
-  <section class="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden">
-    <div class="bg-white p-6 space-y-2 border-t-4 border-t-amber-500 md:border-t-0">
-      <div class="flex items-center justify-between text-xs font-bold">
-        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">Or</span>
-        <span class="text-zinc-400 tabular-nums">01</span>
-      </div>
+  <!-- Floating Identity Cards -->
+  <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+    <div class="orv-card rounded-2xl p-6 space-y-2">
+      <div class="text-xs font-bold text-amber-700 tabular-nums">01 · Or</div>
       <p class="text-sm text-zinc-600 leading-relaxed">Emas (Prancis) — standar mutu, nilai luhur, dan integritas kerja.</p>
     </div>
 
-    <div class="bg-zinc-50 p-6 space-y-2">
-      <div class="flex items-center justify-between text-xs font-bold">
-        <span class="px-2 py-0.5 rounded bg-orange-50 text-orange-700 border border-orange-200">Vélion</span>
-        <span class="text-zinc-400 tabular-nums">02</span>
-      </div>
+    <div class="orv-card rounded-2xl p-6 space-y-2">
+      <div class="text-xs font-bold text-orange-700 tabular-nums">02 · Vélion</div>
       <p class="text-sm text-zinc-600 leading-relaxed">Sinergi dan aksi nyata seluruh siswa SMA IGS yang progresif.</p>
     </div>
 
-    <div class="orv-bg-grid-flame p-6 flex flex-col justify-between gap-4 text-white">
+    <div class="orv-card orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
       <div class="space-y-1.5">
-        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-100">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 orv-beacon"></span>
-          <span>Event · Coming Soon</span>
-        </div>
-        <p class="text-xs text-white/90 leading-relaxed">Agenda terbaru sedang disiapkan oleh Orvélion.</p>
+        <div class="text-xs font-bold text-orange-700">Agenda · Coming Soon</div>
+        <p class="text-xs text-zinc-600 leading-relaxed">Kegiatan berikutnya sedang disiapkan. Arsip Eduvella &amp; Nordelia tersedia.</p>
       </div>
-      <div class="pt-3 border-t border-white/20 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <a href="/event" class="font-bold text-amber-200 hover:text-white transition-colors">
+      <div class="pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <a href="/event" class="font-semibold text-orange-700 hover:underline">
           Timeline &rarr;
         </a>
-        <div class="flex items-center gap-3 text-[11px] text-white/85">
-          <a href="/voting/pemenang" class="hover:text-white underline-offset-4 hover:underline transition-colors">Eduvella</a>
-          <a href="/nordelia" class="hover:text-white underline-offset-4 hover:underline transition-colors">Nordelia</a>
+        <div class="flex items-center gap-3 text-[11px] text-zinc-500">
+          <a href="/voting/pemenang" class="hover:text-orange-700 transition-colors">Eduvella</a>
+          <a href="/nordelia" class="hover:text-orange-700 transition-colors">Nordelia</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Before Us Preview Grid -->
-  <section class="space-y-4 pt-1">
+  <!-- Before Us Preview Cards -->
+  <section class="space-y-4">
     <div class="flex items-center justify-between px-1">
       <h2 class="text-base font-bold text-zinc-900">Kabinet Pendahulu</h2>
-      <a href="/before-us" class="text-xs font-semibold text-orange-600 hover:underline">Selengkapnya &rarr;</a>
+      <a href="/before-us" class="text-xs font-semibold text-orange-700 hover:underline">Selengkapnya &rarr;</a>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-px bg-zinc-200 border border-zinc-200 rounded-2xl overflow-hidden">
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       {% for name, period, file in [("Credence","2022–2023","credence.png"),("Asteration","2023–2024","asteration.png"),("Valiance","2024–2025","valiance.png"),("Ardraxis","2025–2026","ardraxis.png")] %}
-        <a href="/before-us" class="bg-white hover:bg-orange-50/40 p-5 transition-colors flex flex-col items-center text-center">
-          <div class="w-full flex items-center justify-between text-[10px] font-semibold text-zinc-400 mb-2">
-            <span class="tabular-nums">{{ "%02d" | format(loop.index) }}</span>
-            <span>{{ period }}</span>
+        <a href="/before-us" class="orv-card orv-cab-card orv-cab-{{ name | lower }} rounded-2xl p-5 flex flex-col items-center text-center">
+          <div class="w-16 h-16 flex items-center justify-center">
+            <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" width="64" height="64" class="w-full h-full object-contain" loading="lazy" decoding="async" />
           </div>
-          <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" width="56" height="56" class="w-14 h-14 object-contain" loading="lazy" decoding="async" />
-          <span class="text-sm font-bold text-zinc-900 mt-3">{{ name }}</span>
+          <span class="text-sm font-bold orv-cab-accent mt-3">{{ name }}</span>
+          <span class="text-[11px] text-zinc-400 mt-0.5 tabular-nums">{{ period }}</span>
         </a>
       {% endfor %}
     </div>

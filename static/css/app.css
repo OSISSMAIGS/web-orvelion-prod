@@ -4,7 +4,7 @@ html {
 }
 
 body {
-  background-color: #FFFFFF;
+  background-color: #F5F5F7;
   color: #27272A;
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
@@ -12,84 +12,179 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Crisp multi-scale architectural grid on pure white with subtle warm tint rules */
+/* Bright architectural canvas with hairline grid so pure white cards pop clearly */
 .orv-bg-grid {
+  background-color: #F5F5F7;
+  background-image:
+    linear-gradient(to right, rgba(24, 24, 27, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.038) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Tactile elevated white card surface ("menonjol dari background") */
+.orv-card {
   background-color: #FFFFFF;
-  background-image:
-    linear-gradient(to right, rgba(234, 88, 12, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(234, 88, 12, 0.065) 1px, transparent 1px),
-    linear-gradient(to right, rgba(24, 24, 27, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.032) 1px, transparent 1px);
-  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow:
+    0 1px 2px rgba(24, 24, 27, 0.04),
+    0 10px 26px -6px rgba(24, 24, 27, 0.075);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 180ms ease;
 }
 
-/* Soft sunlit-amber gallery grid bay for logo & banner frames */
-.orv-bg-grid-amber {
-  background-color: #FFFBEB;
-  background-image:
-    linear-gradient(to right, rgba(217, 119, 6, 0.11) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(217, 119, 6, 0.11) 1px, transparent 1px);
-  background-size: 32px 32px;
+.orv-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(194, 65, 12, 0.28);
+  box-shadow:
+    0 2px 6px rgba(24, 24, 27, 0.05),
+    0 18px 36px -10px rgba(180, 83, 9, 0.13);
 }
 
-/* Rich fiery flame-to-gold architectural bay for Upcoming Spotlight (Zero black) */
-.orv-bg-grid-flame {
-  background-color: #EA580C;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(135deg, #C2410C 0%, #EA580C 52%, #D97706 100%);
-  background-size: 32px 32px, 32px 32px, 100% 100%;
+/* Static elevated frame without hover lift (hero & structural panels) */
+.orv-card-static {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow:
+    0 1px 3px rgba(24, 24, 27, 0.04),
+    0 12px 30px -8px rgba(24, 24, 27, 0.08);
 }
 
-/* Tricolor accent rule aligned to Orvélion flame & gold (Zero black) */
-.orv-gradient-bar {
-  height: 3px;
-  background: linear-gradient(90deg, #C2410C 0%, #EA580C 38%, #F59E0B 76%, #FDE68A 100%);
+/* Subtle warm-ivory elevated highlight card (restrained Orvélion gold warmth) */
+.orv-card-warm {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF2 100%);
+  border: 1px solid rgba(217, 119, 6, 0.24);
+  box-shadow:
+    0 1px 3px rgba(180, 83, 9, 0.04),
+    0 12px 28px -6px rgba(180, 83, 9, 0.10);
 }
 
-/* Vertical Past Events timeline cord ("tali timeline") */
-.orv-timeline-cord {
-  background: linear-gradient(180deg, #EA580C 0%, #F59E0B 55%, #FDBA74 100%);
-}
-
-/* Directional pointer animation for top-right Event Mendatang CTA */
+/* Gentle directional pointer nudge for top-right Upcoming Event link */
 @keyframes orv-nudge-right {
   0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(5px); }
+  50% { transform: translateX(4px); }
 }
 
 .orv-nudge-icon {
-  animation: orv-nudge-right 1.2s ease-in-out infinite;
+  animation: orv-nudge-right 1.6s ease-in-out infinite;
 }
 
-/* Lightweight live beacon pulse for Coming Soon indicator */
-@keyframes orv-beacon-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.82); }
+/* Delicate flowing highlight glint along timeline curve */
+@keyframes orv-wave-flow {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -40; }
 }
 
-.orv-beacon {
-  animation: orv-beacon-pulse 1.8s ease-in-out infinite;
+.orv-wave-flow {
+  animation: orv-wave-flow 2.8s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .orv-nudge-icon,
-  .orv-beacon {
+  .orv-wave-flow,
+  .orv-card:hover {
     animation: none;
+    transform: none;
   }
 }
 
 [data-tab-target].is-active,
 [data-category].is-active {
-  background-color: #EA580C;
+  background-color: #C2410C;
   color: #FFFFFF;
-  border-color: #EA580C;
+  border-color: #C2410C;
 }
 
 [data-cabinet].is-selected {
-  background-color: #FFF7ED;
-  border-color: #EA580C;
+  background-image:
+    linear-gradient(135deg, var(--cab-soft, #FFFBF2) 0%, #FFFFFF 100%),
+    linear-gradient(180deg, var(--cab-accent, #C2410C) 0%, var(--cab-accent, #C2410C) 100%);
+  box-shadow: 0 8px 20px -8px var(--cab-glow, rgba(194, 65, 12, 0.22));
+}
+
+/* Smooth wrap-around transitional border (top + corners seamlessly fading down left/right edges) */
+.orv-cab-card {
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(180deg, var(--cab-soft, #FFFFFF) 0%, #FFFFFF 46%),
+    linear-gradient(180deg, var(--cab-accent, #D97706) 0%, var(--cab-ring, rgba(217, 119, 6, 0.42)) 48%, rgba(24, 24, 27, 0.09) 100%);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.orv-cab-card:hover {
+  border-color: transparent;
+  background-image:
+    linear-gradient(180deg, var(--cab-soft, #FFFFFF) 0%, #FFFFFF 46%),
+    linear-gradient(180deg, var(--cab-accent, #D97706) 0%, var(--cab-accent, #D97706) 35%, var(--cab-ring, rgba(217, 119, 6, 0.42)) 100%);
+  box-shadow:
+    0 2px 6px rgba(24, 24, 27, 0.04),
+    0 18px 36px -10px var(--cab-glow, rgba(217, 119, 6, 0.16));
+}
+
+/* Editorial gradient typography matched to Orvélion, Eduvella, and Nordelia */
+.orv-text-orvelion {
+  background: linear-gradient(120deg, #B45309 0%, #EA580C 55%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orv-text-eduvella {
+  background: linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orv-text-nordelia {
+  background: linear-gradient(120deg, #075985 0%, #0284C7 55%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.orv-cab-accent { color: var(--cab-accent, #B45309); }
+.orv-cab-soft-bg { background-color: var(--cab-soft, #FAFAFA); }
+.orv-cab-btn {
+  background-color: var(--cab-accent, #C2410C);
+  color: #FFFFFF;
+}
+.orv-cab-btn:hover { filter: brightness(0.92); }
+
+.orv-cab-credence   { --cab-accent: #6E6A63; --cab-soft: #F9F8F6; --cab-ring: rgba(110, 106, 99, 0.36); --cab-glow: rgba(110, 106, 99, 0.18); }
+.orv-cab-asteration { --cab-accent: #7A4B35; --cab-soft: #FBF7F4; --cab-ring: rgba(122, 75, 53, 0.36); --cab-glow: rgba(122, 75, 53, 0.18); }
+.orv-cab-valiance   { --cab-accent: #DF4A27; --cab-soft: #FFF7F4; --cab-ring: rgba(223, 74, 39, 0.36); --cab-glow: rgba(223, 74, 39, 0.20); }
+.orv-cab-ardraxis   { --cab-accent: #1F6E78; --cab-soft: #F3FAFA; --cab-ring: rgba(31, 110, 120, 0.36); --cab-glow: rgba(31, 110, 120, 0.20); }
+.orv-cab-orvelion   { --cab-accent: #C96A14; --cab-soft: #FFFBF2; --cab-ring: rgba(201, 106, 20, 0.40); --cab-glow: rgba(201, 106, 20, 0.20); }
+.orv-cab-eduvella   { --cab-accent: #BE185D; --cab-soft: #FFF5F8; --cab-ring: rgba(190, 24, 93, 0.32); --cab-glow: rgba(190, 24, 93, 0.16); }
+.orv-cab-nordelia   { --cab-accent: #0369A1; --cab-soft: #F2F9FD; --cab-ring: rgba(3, 105, 161, 0.32); --cab-glow: rgba(3, 105, 161, 0.16); }
+
+/* Hover tooltip tag for social media icon buttons */
+.orv-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 8px;
+  border-radius: 6px;
+  background-color: #FFFFFF;
+  color: #27272A;
+  border: 1px solid rgba(24, 24, 27, 0.12);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.08);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 20;
+}
+
+.group:hover .orv-tooltip,
+.group:focus-visible .orv-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .icon {
@@ -141,7 +236,7 @@ main.orv-pjax-enter {
   left: 0;
   width: 0%;
   height: 2px;
-  background: #EA580C;
+  background: #C2410C;
   z-index: 2147483000;
   opacity: 0;
   transition: width 220ms ease-out, opacity 140ms linear;

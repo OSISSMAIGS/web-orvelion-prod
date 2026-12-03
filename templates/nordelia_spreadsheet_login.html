@@ -2,37 +2,34 @@
 {% block title %}Akses Data | Nordelia 2026{% endblock %}
 {% block content %}
 <div class="min-h-[75vh] flex items-center justify-center px-4 py-12">
-  <div class="w-full max-w-sm rounded-2xl border border-zinc-200 bg-white overflow-hidden">
-    <div class="orv-gradient-bar"></div>
-    <div class="p-6 space-y-5">
-      <div class="space-y-1 text-center">
-        <h1 class="text-xl font-extrabold text-zinc-950">Data Spreadsheet Nordelia</h1>
-        <p class="text-xs text-zinc-500">Khusus panitia OSIS.</p>
-      </div>
-
-      {% if error %}
-        <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium text-center">
-          {{ error }}
-        </div>
-      {% endif %}
-
-      <form method="POST" action="/nordelia/spreadsheet" class="space-y-3">
-        <div class="relative">
-          <input type="password" id="input-password" name="password" required autofocus
-                 placeholder="Password panitia..."
-                 class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-950 text-sm focus:outline-none focus:bg-white focus:border-orange-600" />
-          <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs cursor-pointer">
-            <span id="pw-toggle-text">Lihat</span>
-          </button>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-lg font-semibold text-xs text-white bg-orange-600 hover:bg-orange-700 transition-colors cursor-pointer">
-          Masuk
-        </button>
-        <div class="text-center pt-1">
-          <a href="/nordelia" class="text-xs text-zinc-500 hover:text-orange-600">&larr; Kembali</a>
-        </div>
-      </form>
+  <div class="orv-card-static w-full max-w-sm rounded-2xl p-6 space-y-5">
+    <div class="space-y-1 text-center">
+      <h1 class="text-xl font-extrabold text-zinc-900">Data Spreadsheet Nordelia</h1>
+      <p class="text-xs text-zinc-500">Khusus panitia OSIS.</p>
     </div>
+
+    {% if error %}
+      <div class="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium text-center">
+        {{ error }}
+      </div>
+    {% endif %}
+
+    <form method="POST" action="/nordelia/spreadsheet" class="space-y-3">
+      <div class="relative">
+        <input type="password" id="input-password" name="password" required autofocus
+               placeholder="Password panitia..."
+               class="w-full px-3.5 py-2.5 rounded-lg bg-zinc-50 border border-zinc-200 text-zinc-900 text-sm focus:outline-none focus:bg-white focus:border-orange-700" />
+        <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs cursor-pointer">
+          <span id="pw-toggle-text">Lihat</span>
+        </button>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-lg font-semibold text-xs text-white bg-orange-700 hover:bg-orange-800 transition-colors cursor-pointer">
+        Masuk
+      </button>
+      <div class="text-center pt-1">
+        <a href="/nordelia" class="text-xs text-zinc-500 hover:text-orange-700">&larr; Kembali</a>
+      </div>
+    </form>
   </div>
 </div>
 <script>
