@@ -185,15 +185,7 @@ def _decode_jwt_payload(token_str: str) -> dict:
 @bp.get("/eduvella")
 @bp.get("/event/voting")
 def voting():
-    return render_cached(
-        "voting.html",
-        lambda: _ctx(
-            active_page="event",
-            nominations=NOMINATIONS,
-            teachers=TEACHERS,
-        ),
-        ttl=30.0,
-    )
+    return redirect("/voting/pemenang")
 
 
 @bp.get("/voting/pemenang")
