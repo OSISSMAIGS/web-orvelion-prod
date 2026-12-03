@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="100%" height="100%">
+  <rect width="800" height="480" fill="#F9F5F7"/>
+  <rect x="28" y="28" width="744" height="424" rx="14" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+  <rect x="28" y="28" width="744" height="6" rx="3" fill="#D97706"/>
+  <text x="400" y="192" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#B45309" letter-spacing="0.08em">02 / PEMUNGUTAN SUARA</text>
+  <text x="400" y="238" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#18181B">Partisipasi Siswa IGS</text>
+  <text x="400" y="274" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="500" fill="#52525B">Pemilihan guru favorit siswa secara digital &amp; transparan</text>
+</svg>
