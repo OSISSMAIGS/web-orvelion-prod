@@ -81,7 +81,7 @@
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
       <div>
         <h2 class="text-lg font-extrabold text-zinc-900">Dokumentasi Kegiatan</h2>
-        <p class="text-xs text-zinc-500 mt-0.5">Arsip momen Hari Guru Eduvella 2026. Klik kartu untuk membuka pratinjau penuh.</p>
+        <p class="text-xs text-zinc-500 mt-0.5">Arsip momen Hari Guru Eduvella 2026. Klik kartu atau ikon zoom untuk membuka gambar.</p>
       </div>
       <span class="text-xs font-semibold orv-cab-accent shrink-0">25 November 2026 · SMA IGS</span>
     </div>
@@ -95,30 +95,20 @@
       ("kenangan.svg", "06", "Foto Bersama", "Kilas balik kebersamaan panitia Orvélion dan keluarga besar IGS.")
     ] %}
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {% for img, num, title, desc in docs %}
-        <article role="button"
-                 tabindex="0"
-                 data-zoom-src="{{ url_for('static', filename='images/eduvella/' + img) }}"
-                 data-zoom-title="{{ num }} · {{ title }}"
-                 data-zoom-caption="{{ desc }}"
-                 class="orv-card group rounded-2xl p-4 space-y-3 cursor-zoom-in flex flex-col">
-          <div class="relative rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
-            <img src="{{ url_for('static', filename='images/eduvella/' + img) }}"
-                 alt="{{ title }}"
-                 class="w-full h-full object-cover"
-                 loading="lazy"
-                 decoding="async" />
-            {% include "partials/zoom_badge.html" %}
-          </div>
-          <div class="space-y-1 flex-1">
-            <div class="text-[11px] font-bold {% if loop.index is odd %}orv-cab-accent{% else %}text-amber-700{% endif %} tabular-nums">{{ num }}</div>
-            <h3 class="text-sm font-bold text-zinc-900">{{ title }}</h3>
-            <p class="text-xs text-zinc-500 leading-relaxed">{{ desc }}</p>
-          </div>
-        </article>
-      {% endfor %}
-    </div>
+    {% with
+      doc_items=docs,
+      doc_prefix="images/eduvella/",
+      spine_primary="#BE185D",
+      spine_secondary="#D97706",
+      dot_primary_class="orv-dot-accent",
+      dot_secondary_class="bg-amber-600",
+      num_primary_class="orv-cab-accent",
+      num_secondary_class="text-amber-700",
+      hover_zoom_class="group-hover:text-zinc-900 group-hover:border-rose-200",
+      swipe_hint="Geser dokumentasi"
+    %}
+      {% include "partials/doc_timeline.html" %}
+    {% endwith %}
   </section>
 
 </div>

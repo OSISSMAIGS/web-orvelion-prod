@@ -241,6 +241,7 @@ body {
 }
 
 .orv-cab-accent { color: var(--cab-accent, #B45309); }
+.orv-dot-accent { background-color: var(--cab-accent, #C2410C); }
 .orv-cab-soft-bg { background-color: var(--cab-soft, #FAFAFA); }
 .orv-cab-btn {
   background-color: var(--cab-accent, #C2410C);

@@ -1173,8 +1173,13 @@ function initSwipeCards() {
       return btn;
     });
 
-    const updateActive = () => {
-      if (window.innerWidth >= 768) return;
+    const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
+
+    const getActiveIndex = () => {
+      const maxScroll = getMaxScroll();
+      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 10) {
+        return cards.length - 1;
+      }
       const trackRect = track.getBoundingClientRect();
       let bestIdx = 0;
       let bestDist = Infinity;
@@ -1185,7 +1190,20 @@ function initSwipeCards() {
           bestIdx = idx;
         }
       });
+      return bestIdx;
+    };
+
+    const updateActive = () => {
+      if (window.innerWidth >= 768) return;
+      const bestIdx = getActiveIndex();
       dots.forEach((d, idx) => d.classList.toggle("is-active", idx === bestIdx));
+    };
+
+    let cooldownUntil = 0;
+    const loopBackToStart = () => {
+      cooldownUntil = Date.now() + 450;
+      track.scrollTo({ left: 0, behavior: "smooth" });
+      dots.forEach((d, idx) => d.classList.toggle("is-active", idx === 0));
     };
 
     let rafId = 0;
@@ -1195,6 +1213,37 @@ function initSwipeCards() {
         rafId = 0;
         updateActive();
       });
+    }, { passive: true });
+
+    let startX = 0;
+    let startY = 0;
+    let startedAtEnd = false;
+
+    track.addEventListener("touchstart", (e) => {
+      if (window.innerWidth >= 768 || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      const maxScroll = getMaxScroll();
+      startedAtEnd = maxScroll > 0 && (maxScroll - track.scrollLeft <= 20 || getActiveIndex() === cards.length - 1);
+    }, { passive: true });
+
+    track.addEventListener("touchend", (e) => {
+      if (window.innerWidth >= 768 || !e.changedTouches.length || Date.now() < cooldownUntil) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (startedAtEnd && dx < -32 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+        loopBackToStart();
+      }
+    }, { passive: true });
+
+    track.addEventListener("wheel", (e) => {
+      if (window.innerWidth >= 768 || Date.now() < cooldownUntil) return;
+      const maxScroll = getMaxScroll();
+      if (maxScroll <= 0) return;
+      const atEnd = maxScroll - track.scrollLeft <= 12;
+      if (atEnd && e.deltaX > 24 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        loopBackToStart();
+      }
     }, { passive: true });
   });
 }
