@@ -12,17 +12,20 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Bright architectural canvas with hairline grid so pure white cards pop clearly */
+/* Bright architectural canvas with hairline grid and warm ambient washes */
 .orv-bg-grid {
   background-color: #F5F5F7;
   background-image:
-    linear-gradient(to right, rgba(24, 24, 27, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.038) 1px, transparent 1px);
-  background-size: 44px 44px;
+    radial-gradient(ellipse 68% 42% at 10% 0%, rgba(217, 119, 6, 0.065), transparent 65%),
+    radial-gradient(ellipse 56% 38% at 92% 14%, rgba(190, 24, 93, 0.042), transparent 65%),
+    linear-gradient(to right, rgba(24, 24, 27, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 24, 27, 0.036) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
 }
 
 /* Tactile elevated white card surface ("menonjol dari background") */
 .orv-card {
+  position: relative;
   background-color: #FFFFFF;
   border: 1px solid rgba(24, 24, 27, 0.08);
   box-shadow:
@@ -31,6 +34,23 @@ body {
   transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orv-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 15%), var(--cab-glow, rgba(217, 119, 6, 0.11)), transparent 70%);
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .orv-card:hover::after {
+    opacity: 0.72;
+  }
 }
 
 .orv-card:hover {
@@ -83,6 +103,7 @@ body {
   .orv-nudge-icon,
   .orv-wave-flow,
   .orv-node-pulse,
+  .orv-ping-dot,
   .orv-spotlight-swap,
   .orv-enter,
   #nav-drawer:not(.hidden),
@@ -116,6 +137,49 @@ body {
   box-shadow: 0 8px 24px -12px rgba(24, 24, 27, 0.14);
 }
 
+/* Scroll reading progress accent line under sticky header */
+#orv-scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #B45309 0%, #EA580C 52%, #BE185D 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-p, 0));
+  opacity: 0.85;
+  pointer-events: none;
+  transition: transform 80ms linear;
+}
+
+/* Shared architectural accent primitives */
+.orv-accent-rule {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(217, 119, 6, 0.45) 28%, rgba(190, 24, 93, 0.35) 55%, rgba(3, 105, 161, 0.42) 78%, transparent 100%);
+}
+
+.orv-accent-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background-color: var(--cab-soft, #FFFBF2);
+  color: var(--cab-accent, #B45309);
+  border: 1px solid var(--cab-ring, rgba(217, 119, 6, 0.32));
+}
+
+.orv-cab-spotlight-glow {
+  background: radial-gradient(circle at 50% 48%, var(--cab-soft, #FFFBF2) 0%, #FAFAFA 82%);
+}
+
+.orv-ping-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background-color: var(--cab-accent, #D97706);
+  animation: orv-node-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
 @keyframes orv-drawer-in {
   from { opacity: 0; transform: translateY(-6px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -140,7 +204,8 @@ a.orv-cab-card img,
 
 a.orv-cab-card:hover img,
 [data-cabinet]:hover img,
-[data-cabinet].is-selected img {
+[data-cabinet].is-selected img,
+#site-header a.group:hover img {
   transform: scale(1.07);
 }
 
@@ -255,10 +320,10 @@ a.orv-cab-card:hover img,
 }
 
 .orv-zig-row .orv-emoji-badge {
-  background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F8 100%);
-  border: 1.5px solid rgba(190, 24, 93, 0.22);
+  background: linear-gradient(145deg, #FFFFFF 0%, var(--cab-soft, #FFF5F8) 100%);
+  border: 1.5px solid var(--cab-ring, rgba(190, 24, 93, 0.24));
   box-shadow:
-    0 3px 10px rgba(190, 24, 93, 0.08),
+    0 3px 10px var(--cab-glow, rgba(190, 24, 93, 0.10)),
     0 10px 22px -8px rgba(24, 24, 27, 0.10);
   transform: rotate(var(--orv-tilt, -10deg));
   animation: orv-emoji-sway 4.4s ease-in-out infinite;
@@ -276,8 +341,8 @@ a.orv-cab-card:hover img,
 .orv-zig-row:hover .orv-emoji-badge {
   animation-play-state: paused;
   transform: translateY(-2px) scale(1.12) rotate(0deg);
-  border-color: rgba(190, 24, 93, 0.45);
-  box-shadow: 0 12px 26px -6px rgba(190, 24, 93, 0.18);
+  border-color: var(--cab-accent, #BE185D);
+  box-shadow: 0 12px 26px -6px var(--cab-glow, rgba(190, 24, 93, 0.22));
 }
 
 /* Mobile horizontal swipe-card track (timelines switch to swipe-cards below md) */
@@ -395,6 +460,7 @@ a.orv-cab-card:hover img,
 .orv-cab-ardraxis   { --cab-accent: #1F6E78; --cab-soft: #F3FAFA; --cab-ring: rgba(31, 110, 120, 0.36); --cab-glow: rgba(31, 110, 120, 0.20); }
 .orv-cab-orvelion   { --cab-accent: #C96A14; --cab-soft: #FFFBF2; --cab-ring: rgba(201, 106, 20, 0.40); --cab-glow: rgba(201, 106, 20, 0.20); }
 .orv-cab-eduvella   { --cab-accent: #BE185D; --cab-soft: #FFF5F8; --cab-ring: rgba(190, 24, 93, 0.32); --cab-glow: rgba(190, 24, 93, 0.16); }
+.orv-cab-trophy     { --cab-accent: #B45309; --cab-soft: #FFFBEB; --cab-ring: rgba(217, 119, 6, 0.34); --cab-glow: rgba(217, 119, 6, 0.18); }
 .orv-cab-nordelia   { --cab-accent: #0369A1; --cab-soft: #F2F9FD; --cab-ring: rgba(3, 105, 161, 0.32); --cab-glow: rgba(3, 105, 161, 0.16); }
 
 /* Hover tooltip tag for social media icon buttons */

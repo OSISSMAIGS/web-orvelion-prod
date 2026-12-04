@@ -6,7 +6,9 @@
   <!-- Elevated Hero Card (Matched Cerulean Sky Blue Nordelia Palette) -->
   <section class="orv-card-static orv-cab-card orv-cab-nordelia rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
     <div class="md:col-span-7 p-6 sm:p-9 flex flex-col justify-center space-y-4">
-      <div class="text-xs font-semibold orv-cab-accent">Arsip Event · 20–21 November 2026</div>
+      <div>
+        <span class="orv-accent-pill text-xs font-semibold px-3 py-1 rounded-full">Arsip Event &middot; 20&ndash;21 November 2026</span>
+      </div>
       <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h1>
       <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
         Festival {{ summary.total_cabang }} cabang olahraga, akademik OSN &amp; AI, seni, dan bahasa SMA IGS ({{ summary.counts.total }} peserta).
@@ -27,7 +29,7 @@
       </div>
     </div>
 
-    <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+    <div class="md:col-span-5 orv-cab-spotlight-glow p-5 flex items-center justify-center">
       <div role="button"
            tabindex="0"
            data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
@@ -43,25 +45,26 @@
   </section>
 
   <!-- Panitia -->
-  <section class="space-y-4">
-    <h2 class="text-base font-bold text-zinc-900 px-1">Panitia Pelaksana</h2>
+  <section class="orv-cab-nordelia space-y-4">
+    <div class="flex items-center gap-2.5 px-1">
+      <span class="w-1.5 h-5 rounded-full orv-dot-accent" aria-hidden="true"></span>
+      <h2 class="text-base font-bold text-zinc-900">Panitia Pelaksana</h2>
+    </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="orv-card p-5 rounded-2xl space-y-1">
-        <div class="text-xs text-zinc-500">Ketua Panitia</div>
-        <div class="text-sm font-bold text-zinc-900">Rahmat Ardhani Arba'a</div>
-      </div>
-      <div class="orv-card p-5 rounded-2xl space-y-1">
-        <div class="text-xs text-zinc-500">Wakil Ketua 1</div>
-        <div class="text-sm font-bold text-zinc-900">Syarafana Aziza</div>
-      </div>
-      <div class="orv-card p-5 rounded-2xl space-y-1">
-        <div class="text-xs text-zinc-500">Wakil Ketua 2</div>
-        <div class="text-sm font-bold text-zinc-900">Shabrina Fadillah Yunar</div>
-      </div>
-      <div class="orv-card p-5 rounded-2xl space-y-1">
-        <div class="text-xs text-zinc-500">Ketua Acara</div>
-        <div class="text-sm font-bold text-zinc-900">Radithya Emiraldin Astro</div>
-      </div>
+      {% for num, role, name in [
+        ("01", "Ketua Panitia", "Rahmat Ardhani Arba'a"),
+        ("02", "Wakil Ketua 1", "Syarafana Aziza"),
+        ("03", "Wakil Ketua 2", "Shabrina Fadillah Yunar"),
+        ("04", "Ketua Acara", "Radithya Emiraldin Astro")
+      ] %}
+        <div class="orv-card orv-cab-card orv-cab-nordelia p-5 rounded-2xl space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="orv-accent-pill text-[10px] font-bold px-2 py-0.5 rounded-full">{{ role }}</span>
+            <span class="text-[11px] font-semibold text-zinc-400 tabular-nums">{{ num }}</span>
+          </div>
+          <div class="text-sm font-bold text-zinc-900">{{ name }}</div>
+        </div>
+      {% endfor %}
     </div>
   </section>
 

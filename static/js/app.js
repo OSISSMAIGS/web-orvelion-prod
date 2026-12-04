@@ -8,12 +8,28 @@ function initNav() {
   if (!header) return;
 
   // Listener scroll hanya didaftarkan sekali (aman terhadap re-init oleh PJAX)
+  const syncScrollUI = () => {
+    const h = $("#site-header");
+    if (h) h.classList.toggle("is-scrolled", window.scrollY > 20);
+    const bar = $("#orv-scroll-progress");
+    if (bar) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+      bar.style.setProperty("--scroll-p", pct.toFixed(4));
+    }
+  };
+  syncScrollUI();
+
   if (!window.__orvNavScrollBound) {
     window.__orvNavScrollBound = true;
+    let rafScroll = 0;
     window.addEventListener("scroll", () => {
-      const h = $("#site-header");
-      if (h) h.classList.toggle("is-scrolled", window.scrollY > 20);
-    });
+      if (rafScroll) return;
+      rafScroll = requestAnimationFrame(() => {
+        rafScroll = 0;
+        syncScrollUI();
+      });
+    }, { passive: true });
   }
 
   toggle?.addEventListener("click", () => {
@@ -1353,6 +1369,20 @@ function initScrollReveal() {
   }
 }
 
+function initCardSheen() {
+  if (window.__orvSheenBound) return;
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  window.__orvSheenBound = true;
+
+  document.addEventListener("mousemove", (e) => {
+    const card = e.target.closest?.(".orv-card");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
+    card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
+  }, { passive: true });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1366,6 +1396,7 @@ function initAllPages() {
   initNordeliaModals();
   initImageZoom();
   initSwipeCards();
+  initCardSheen();
   initScrollReveal();
 }
 

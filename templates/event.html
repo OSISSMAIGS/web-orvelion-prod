@@ -5,16 +5,24 @@
 
   <header class="pb-6 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
     <div>
+      <div class="orv-cab-orvelion mb-2">
+        <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Agenda &amp; Lini Masa</span>
+      </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">Event</h1>
       <p class="text-sm text-zinc-500 mt-1.5">Agenda berjalan dan lini masa kegiatan OSIS SMA Ignatius Global School.</p>
     </div>
-    <span class="text-xs font-medium text-zinc-500">Periode {{ site.period }}</span>
+    <span class="text-xs font-semibold text-zinc-500 bg-white border border-zinc-200 px-3 py-1.5 rounded-full self-start sm:self-auto">Periode {{ site.period }}</span>
   </header>
 
   <!-- Event Berjalan / Mendatang (Elevated Warm-Gold Accent Card) -->
-  <section id="event-mendatang" class="scroll-mt-24 orv-card-warm rounded-2xl border-l-4 border-l-amber-600 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-    <div class="space-y-2">
-      <div class="text-xs font-semibold text-orange-700">Event Mendatang · Sedang Disiapkan</div>
+  <section id="event-mendatang" class="scroll-mt-24 orv-card orv-cab-orvelion orv-card-warm rounded-2xl border-l-4 border-l-amber-600 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+    <div class="space-y-2.5">
+      <div>
+        <span class="orv-accent-pill text-xs font-semibold px-3 py-1 rounded-full">
+          <span class="orv-ping-dot" aria-hidden="true"></span>
+          Event Mendatang &middot; Sedang Disiapkan
+        </span>
+      </div>
       <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Coming Soon</h2>
       <p class="text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed">
         Program kerja berikutnya sedang dipersiapkan oleh Kabinet Orvélion. Ikuti pengumuman resmi melalui Instagram @osis.smaigs.
@@ -23,7 +31,7 @@
     <a href="https://www.instagram.com/osis.smaigs/"
        target="_blank"
        rel="noopener noreferrer"
-       class="shrink-0 px-5 py-2.5 rounded-lg text-xs font-semibold bg-orange-700 hover:bg-orange-800 text-white transition-colors text-center">
+       class="orv-cab-btn shrink-0 px-5 py-2.5 rounded-lg text-xs font-semibold shadow-sm text-center">
       @osis.smaigs &rarr;
     </a>
   </section>
@@ -31,7 +39,10 @@
   <!-- Past Events: Refined Winding Timeline ("Meliuk-liuk"), Kanan Rata Kanan -->
   <section class="space-y-6">
     <div class="flex items-center justify-between px-1">
-      <h2 class="text-lg font-extrabold text-zinc-900 tracking-tight">Past Events</h2>
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-orange-700" aria-hidden="true"></span>
+        <h2 class="text-lg font-extrabold text-zinc-900 tracking-tight">Past Events</h2>
+      </div>
       <span class="text-xs text-zinc-500">Terbaru &rarr; Sebelumnya</span>
     </div>
 
