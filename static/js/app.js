@@ -1575,7 +1575,7 @@ function initEventHoverTheme() {
     leaveTimer = setTimeout(() => {
       activeCard = null;
       clearEventTheme();
-    }, 75);
+    }, 110);
   }, { passive: true });
 }
 
