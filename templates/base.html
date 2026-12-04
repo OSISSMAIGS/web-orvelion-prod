@@ -22,40 +22,25 @@
     <div class="orv-bg-orb orv-bg-orb-warm"></div>
     <div class="orv-bg-beam"></div>
 
-    <!-- Stylized Orvélion Swirling Golden Clouds -->
-    <svg viewBox="0 0 320 140" class="orv-bg-cloud orv-bg-cloud-1" fill="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="orv-cloud-grad-a" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#FFFBEB" stop-opacity="0.92" />
-          <stop offset="60%" stop-color="#FEF3C7" stop-opacity="0.65" />
-          <stop offset="100%" stop-color="#FDE68A" stop-opacity="0.35" />
-        </linearGradient>
-      </defs>
-      <path d="M36 96 C18 96 10 82 18 68 C25 56 42 54 54 62 C58 38 82 22 108 26 C128 29 144 44 148 62 C158 50 176 46 192 54 C206 61 214 76 210 90 C226 84 244 88 252 100 C258 110 248 118 232 118 L52 118 C34 118 24 108 36 96 Z"
-            fill="url(#orv-cloud-grad-a)" stroke="#D97706" stroke-opacity="0.30" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M74 96 C88 86 108 86 122 96 M162 94 C174 86 190 88 198 98"
-            stroke="#F59E0B" stroke-opacity="0.38" stroke-width="1.4" stroke-linecap="round" />
-    </svg>
-
-    <svg viewBox="0 0 320 140" class="orv-bg-cloud orv-bg-cloud-2" fill="none" aria-hidden="true">
-      <path d="M48 98 C28 98 20 84 30 70 C38 58 56 58 68 66 C74 42 100 28 126 34 C144 38 158 52 162 68 C176 58 196 60 208 72 C222 68 240 74 246 88 C252 100 242 112 224 112 L64 112 C46 112 36 104 48 98 Z"
-            fill="url(#orv-cloud-grad-a)" stroke="#B45309" stroke-opacity="0.24" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M90 92 C104 82 122 82 134 92"
-            stroke="#D97706" stroke-opacity="0.34" stroke-width="1.3" stroke-linecap="round" />
-    </svg>
-
-    <svg viewBox="0 0 320 140" class="orv-bg-cloud orv-bg-cloud-3" fill="none" aria-hidden="true">
-      <path d="M32 96 C16 94 12 78 24 66 C34 56 52 58 62 68 C70 40 98 24 126 30 C148 35 164 52 168 72 C180 62 198 64 210 76 C224 72 246 80 250 96 C254 108 240 116 222 116 L48 116 C34 116 24 106 32 96 Z"
-            fill="url(#orv-cloud-grad-a)" stroke="#D97706" stroke-opacity="0.28" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-      <path d="M84 94 C98 84 116 84 130 94 M176 96 C188 88 202 90 210 98"
-            stroke="#F59E0B" stroke-opacity="0.36" stroke-width="1.35" stroke-linecap="round" />
-    </svg>
+    <!-- Authentic Orvélion Logo Clouds -->
+    <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
+         alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
+         class="orv-bg-cloud orv-bg-cloud-1" />
+    <img src="{{ url_for('static', filename='images/orvelion-cloud-1.png', v=asset_v('images/orvelion-cloud-1.png')) }}"
+         alt="" width="175" height="180" decoding="async" fetchpriority="low" draggable="false"
+         class="orv-bg-cloud orv-bg-cloud-2" />
+    <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
+         alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
+         class="orv-bg-cloud orv-bg-cloud-3" />
 
     <!-- Subtle Golden Star Accents -->
     <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-1" fill="#F59E0B" aria-hidden="true">
       <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
     </svg>
     <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-2" fill="#D97706" aria-hidden="true">
+      <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
+    </svg>
+    <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-3" fill="#FBBF24" aria-hidden="true">
       <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
     </svg>
 
