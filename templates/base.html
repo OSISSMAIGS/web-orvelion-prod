@@ -14,11 +14,6 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css', v=asset_v('css/app.css')) }}" />
 </head>
 <body class="min-h-screen flex flex-col orv-bg-grid text-zinc-800 font-sans antialiased selection:bg-orange-700 selection:text-white">
-  <div id="orv-ambient-layer" aria-hidden="true">
-    <div class="orv-ambient-wash orv-ambient-orvelion"></div>
-    <div class="orv-ambient-wash orv-ambient-eduvella"></div>
-    <div class="orv-ambient-wash orv-ambient-nordelia"></div>
-  </div>
   {% include "partials/icons.html" %}
   {% if show_chrome %}
     {% include "partials/navbar.html" %}

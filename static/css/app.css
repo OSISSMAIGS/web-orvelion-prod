@@ -14,8 +14,6 @@ body {
 
 /* Bright architectural canvas with hairline grid and warm ambient washes */
 .orv-bg-grid {
-  position: relative;
-  z-index: 0;
   background-color: #F5F5F7;
   background-image:
     radial-gradient(ellipse 68% 42% at 10% 0%, rgba(217, 119, 6, 0.065), transparent 65%),
@@ -23,48 +21,6 @@ body {
     linear-gradient(to right, rgba(24, 24, 27, 0.036) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(24, 24, 27, 0.036) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-}
-
-/* Full-screen event & Orvélion hover ambient lighting (GPU opacity cross-fade) */
-#orv-ambient-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.orv-ambient-wash {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.orv-ambient-orvelion {
-  background:
-    radial-gradient(ellipse 75% 65% at 22% 20%, rgba(234, 88, 12, 0.24) 0%, transparent 62%),
-    radial-gradient(ellipse 75% 65% at 82% 76%, rgba(217, 119, 6, 0.22) 0%, transparent 64%),
-    linear-gradient(135deg, rgba(255, 247, 237, 0.68) 0%, rgba(254, 243, 199, 0.56) 100%);
-}
-
-.orv-ambient-eduvella {
-  background:
-    radial-gradient(ellipse 75% 65% at 22% 22%, rgba(219, 39, 119, 0.22) 0%, transparent 62%),
-    radial-gradient(ellipse 75% 65% at 82% 78%, rgba(244, 114, 182, 0.20) 0%, transparent 64%),
-    linear-gradient(135deg, rgba(253, 242, 248, 0.68) 0%, rgba(252, 231, 243, 0.58) 100%);
-}
-
-.orv-ambient-nordelia {
-  background:
-    radial-gradient(ellipse 75% 65% at 22% 22%, rgba(2, 132, 199, 0.22) 0%, transparent 62%),
-    radial-gradient(ellipse 75% 65% at 82% 78%, rgba(56, 189, 248, 0.22) 0%, transparent 64%),
-    linear-gradient(135deg, rgba(240, 249, 255, 0.68) 0%, rgba(224, 242, 254, 0.58) 100%);
-}
-
-body[data-ambient-active="orvelion"] .orv-ambient-orvelion,
-body[data-ambient-active="eduvella"] .orv-ambient-eduvella,
-body[data-ambient-active="nordelia"] .orv-ambient-nordelia {
-  opacity: 1;
 }
 
 /* Tactile elevated white card surface ("menonjol dari background") */

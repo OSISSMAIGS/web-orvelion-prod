@@ -1278,39 +1278,6 @@ function initSwipeCards() {
   });
 }
 
-function initAmbientHover() {
-  document.body.removeAttribute("data-ambient-active");
-  if (window.__orvAmbientBound) return;
-  window.__orvAmbientBound = true;
-
-  const setAmbient = (theme) => {
-    if (theme) {
-      document.body.setAttribute("data-ambient-active", theme);
-    } else {
-      document.body.removeAttribute("data-ambient-active");
-    }
-  };
-
-  document.addEventListener("mouseover", (e) => {
-    const target = e.target.closest?.("[data-ambient]");
-    setAmbient(target ? target.getAttribute("data-ambient") : "");
-  }, { passive: true });
-
-  document.addEventListener("mouseout", (e) => {
-    if (!e.relatedTarget) setAmbient("");
-  }, { passive: true });
-
-  document.addEventListener("focusin", (e) => {
-    const target = e.target.closest?.("[data-ambient]");
-    if (target) setAmbient(target.getAttribute("data-ambient"));
-  }, { passive: true });
-
-  document.addEventListener("focusout", (e) => {
-    const nextTarget = e.relatedTarget?.closest?.("[data-ambient]");
-    setAmbient(nextTarget ? nextTarget.getAttribute("data-ambient") : "");
-  }, { passive: true });
-}
-
 function initNordeliaModals() {
   const modalReview = $("#modal-review");
   const btnOpenReview = $("#btn-open-review-modal");
@@ -1442,7 +1409,6 @@ function initAllPages() {
   initImageZoom();
   initSwipeCards();
   initCardSheen();
-  initAmbientHover();
   initScrollReveal();
 }
 
