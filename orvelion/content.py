@@ -1,12 +1,12 @@
 SITE = {
     "name": "ORVÉLION",
     "title": "ORVELION | OSIS SMA Ignatius Global School 2026-2027",
-    "tagline": "Mengaum Bersama, Mengabdi Sepenuh Jiwa",
+    "tagline": "Rise Together, Thrive Forever",
     "period": "2026–2027",
     "school": "SMA Ignatius Global School",
     "description": (
         "Portal resmi OSIS SMA Ignatius Global School (IGS) Palembang Periode 2026–2027 "
-        "- Kabinet Orvelion. Mengaum Bersama, Mengabdi Sepenuh Jiwa."
+        "- Kabinet Orvélion. Rise Together, Thrive Forever."
     ),
     "address": "Jl. Mayor Ruslan No. 118, 20 Ilir I, Kec. Ilir Timur I, Palembang, Sumatera Selatan 30114",
     "office": "Gedung SMA Ignatius Global School (IGS) — Ruang Sekretariat OSIS Lantai 2",
