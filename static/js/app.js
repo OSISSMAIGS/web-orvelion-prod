@@ -141,8 +141,10 @@ function initCabinets() {
   const cabinets = JSON.parse($("#cabinets-data").textContent);
 
   const render = (cab) => {
-    spotlight.classList.remove("orv-cab-ardraxis", "orv-cab-valiance", "orv-cab-asteration", "orv-cab-credence");
+    spotlight.classList.remove("orv-cab-ardraxis", "orv-cab-valiance", "orv-cab-asteration", "orv-cab-credence", "orv-spotlight-swap");
     spotlight.classList.add(`orv-cab-${cab.id}`);
+    void spotlight.offsetWidth;
+    spotlight.classList.add("orv-spotlight-swap");
     $("#cab-image").src = `/static/images/${cab.image}`;
     $("#cab-image").alt = cab.name;
     $("#cab-period").textContent = `Emblem Resmi • ${cab.period}`;
@@ -1248,6 +1250,109 @@ function initSwipeCards() {
   });
 }
 
+function initNordeliaModals() {
+  const modalReview = $("#modal-review");
+  const btnOpenReview = $("#btn-open-review-modal");
+  if (modalReview && btnOpenReview && btnOpenReview.dataset.bound !== "1") {
+    btnOpenReview.dataset.bound = "1";
+    const closeReview = () => modalReview.classList.add("hidden");
+    btnOpenReview.addEventListener("click", () => modalReview.classList.remove("hidden"));
+    $("#btn-close-review-modal")?.addEventListener("click", closeReview);
+    $("#btn-close-review-footer")?.addEventListener("click", closeReview);
+    modalReview.addEventListener("click", (e) => {
+      if (e.target === modalReview) closeReview();
+    });
+  }
+
+  const modalOsn = $("#modal-osn-jurusan");
+  if (modalOsn && modalOsn.dataset.bound !== "1") {
+    modalOsn.dataset.bound = "1";
+    const closeOsnModal = () => modalOsn.classList.add("hidden");
+    $("#btn-close-osn-modal")?.addEventListener("click", closeOsnModal);
+    $("#btn-cancel-osn-modal")?.addEventListener("click", closeOsnModal);
+    modalOsn.addEventListener("click", (e) => {
+      if (e.target === modalOsn) closeOsnModal();
+    });
+  }
+}
+
+function initScrollReveal() {
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const targets = new Set();
+
+  $$("main > div > header").forEach((el) => targets.add(el));
+  $$("main > div > section").forEach((sec) => {
+    const hasNested = sec.querySelector(".grid, .orv-zig-row, [data-swipe-track]");
+    if (!hasNested) {
+      targets.add(sec);
+      return;
+    }
+    const heading = sec.querySelector(":scope > h2, :scope > div:first-child:not(.grid):not([data-swipe-wrap])");
+    if (heading) targets.add(heading);
+  });
+  $$("main section .grid > *, main .orv-zig-row, footer").forEach((el) => {
+    if (!el.closest("[data-swipe-track]")) targets.add(el);
+  });
+  if (window.innerWidth >= 768) {
+    $$("[data-swipe-track] .orv-swipe-card").forEach((el) => targets.add(el));
+  } else {
+    $$("[data-swipe-wrap]").forEach((el) => targets.add(el));
+  }
+
+  const list = Array.from(targets).filter((el) => !el.dataset.orvRevealBound);
+  if (!list.length) return;
+
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    list.forEach((el) => {
+      el.dataset.orvRevealBound = "1";
+      el.classList.remove("orv-reveal");
+      el.classList.add("is-visible");
+    });
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
+  );
+
+  const foldY = window.innerHeight * 0.92;
+  let aboveIdx = 0;
+  let belowIdx = 0;
+
+  list.forEach((el) => {
+    el.dataset.orvRevealBound = "1";
+    const rect = el.getBoundingClientRect();
+    if (rect.top < foldY) {
+      el.style.setProperty("--orv-delay", `${Math.min(aboveIdx, 4) * 55}ms`);
+      aboveIdx += 1;
+      el.classList.add("orv-enter");
+    } else {
+      el.style.setProperty("--orv-delay", `${(belowIdx % 4) * 55}ms`);
+      belowIdx += 1;
+      el.classList.add("orv-reveal");
+      observer.observe(el);
+    }
+  });
+
+  if (!window.__orvRevealResizeBound) {
+    window.__orvRevealResizeBound = true;
+    window.addEventListener("resize", () => {
+      $$(".orv-reveal:not(.is-visible)").forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
+          el.classList.add("is-visible");
+        }
+      });
+    }, { passive: true });
+  }
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1258,8 +1363,10 @@ function initAllPages() {
   initCabinets();
   initWaitingRoom();
   initNordelia();
+  initNordeliaModals();
   initImageZoom();
   initSwipeCards();
+  initScrollReveal();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman

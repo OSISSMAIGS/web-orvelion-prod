@@ -159,24 +159,4 @@
 
 {% include "partials/nordelia_ketentuan_modal.html" %}
 {% include "partials/nordelia_closed_modal.html" %}
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-  const modalReview = document.getElementById("modal-review");
-  const btnOpenReview = document.getElementById("btn-open-review-modal");
-  const btnCloseReview = document.getElementById("btn-close-review-modal");
-  const btnCloseReviewFooter = document.getElementById("btn-close-review-footer");
-  const closeR = () => modalReview?.classList.add("hidden");
-  btnOpenReview?.addEventListener("click", () => modalReview?.classList.remove("hidden"));
-  btnCloseReview?.addEventListener("click", closeR);
-  btnCloseReviewFooter?.addEventListener("click", closeR);
-  modalReview?.addEventListener("click", (e) => { if (e.target === modalReview) closeR(); });
-
-  const modalOsn = document.getElementById("modal-osn-jurusan");
-  const closeOsnModal = () => modalOsn?.classList.add("hidden");
-  document.getElementById("btn-close-osn-modal")?.addEventListener("click", closeOsnModal);
-  document.getElementById("btn-cancel-osn-modal")?.addEventListener("click", closeOsnModal);
-  modalOsn?.addEventListener("click", (e) => { if (e.target === modalOsn) closeOsnModal(); });
-});
-</script>
 {% endblock %}
