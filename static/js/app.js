@@ -1493,10 +1493,88 @@ function initCardSheen() {
   }, { passive: true });
 }
 
+const eventThemeState = {
+  activeEl: null,
+  activeSlot: "a",
+  swapToken: 0,
+  leaveTimer: 0,
+};
+
 function clearEventTheme() {
+  eventThemeState.swapToken += 1;
+  eventThemeState.activeEl = null;
   document.documentElement.classList.remove("orv-event-active");
   $("#orv-bg-banner-a")?.classList.remove("is-shown");
   $("#orv-bg-banner-b")?.classList.remove("is-shown");
+}
+
+function swapEventBannerImage(bannerSrc) {
+  const slotA = $("#orv-bg-banner-a");
+  const slotB = $("#orv-bg-banner-b");
+  if (!slotA || !slotB || !bannerSrc) return;
+
+  const currentEl = eventThemeState.activeSlot === "a" ? slotA : slotB;
+  const nextSlot = eventThemeState.activeSlot === "a" ? "b" : "a";
+  const nextEl = nextSlot === "a" ? slotA : slotB;
+
+  if (currentEl.getAttribute("src") === bannerSrc && currentEl.classList.contains("is-shown")) {
+    return;
+  }
+
+  const myToken = ++eventThemeState.swapToken;
+  const showNext = () => {
+    if (myToken !== eventThemeState.swapToken) return;
+    requestAnimationFrame(() => {
+      if (myToken !== eventThemeState.swapToken) return;
+      nextEl.classList.add("is-shown");
+      currentEl.classList.remove("is-shown");
+      eventThemeState.activeSlot = nextSlot;
+    });
+  };
+
+  if (nextEl.getAttribute("src") !== bannerSrc) {
+    nextEl.classList.remove("is-shown");
+    nextEl.setAttribute("src", bannerSrc);
+  }
+
+  if (nextEl.complete && nextEl.naturalWidth > 0) {
+    showNext();
+  } else {
+    nextEl.addEventListener("load", showNext, { once: true });
+    nextEl.addEventListener("error", showNext, { once: true });
+  }
+}
+
+function applyEventTheme(el, bannerUrl) {
+  if (!el) return;
+  clearTimeout(eventThemeState.leaveTimer);
+  if (el === eventThemeState.activeEl && document.documentElement.classList.contains("orv-event-active")) {
+    return;
+  }
+  eventThemeState.activeEl = el;
+
+  swapEventBannerImage(bannerUrl || el.dataset.eventBanner || el.dataset.pageEventBanner || "");
+
+  const rootStyle = document.documentElement.style;
+  rootStyle.setProperty("--ev-accent", el.dataset.eventAccent || "#C2410C");
+  rootStyle.setProperty("--ev-rgb", el.dataset.eventRgb || "194, 65, 12");
+  rootStyle.setProperty("--ev-soft", el.dataset.eventSoft || "#FFFBF2");
+  rootStyle.setProperty("--ev-ring", el.dataset.eventRing || "rgba(194, 65, 12, 0.34)");
+  rootStyle.setProperty("--ev-glow", el.dataset.eventGlow || "rgba(194, 65, 12, 0.18)");
+  rootStyle.setProperty(
+    "--ev-grad",
+    el.dataset.eventGrad || "linear-gradient(120deg, #B45309 0%, #EA580C 55%, #D97706 100%)"
+  );
+  document.documentElement.classList.add("orv-event-active");
+}
+
+function initPageEventTheme() {
+  const pageMain = $("main[data-page-event-banner]");
+  if (pageMain) {
+    applyEventTheme(pageMain, pageMain.dataset.pageEventBanner);
+  } else {
+    clearEventTheme();
+  }
 }
 
 function initEventHoverTheme() {
@@ -1525,68 +1603,6 @@ function initEventHoverTheme() {
   if (document.documentElement.dataset.eventHoverBound === "1") return;
   document.documentElement.dataset.eventHoverBound = "1";
 
-  let activeCard = null;
-  let activeSlot = "a";
-  let swapToken = 0;
-  let leaveTimer = 0;
-
-  const swapBannerImage = (bannerSrc) => {
-    const slotA = $("#orv-bg-banner-a");
-    const slotB = $("#orv-bg-banner-b");
-    if (!slotA || !slotB || !bannerSrc) return;
-
-    const currentEl = activeSlot === "a" ? slotA : slotB;
-    const nextSlot = activeSlot === "a" ? "b" : "a";
-    const nextEl = nextSlot === "a" ? slotA : slotB;
-
-    if (currentEl.getAttribute("src") === bannerSrc && currentEl.classList.contains("is-shown")) {
-      return;
-    }
-
-    const myToken = ++swapToken;
-    const showNext = () => {
-      if (myToken !== swapToken) return;
-      requestAnimationFrame(() => {
-        if (myToken !== swapToken) return;
-        nextEl.classList.add("is-shown");
-        currentEl.classList.remove("is-shown");
-        activeSlot = nextSlot;
-      });
-    };
-
-    if (nextEl.getAttribute("src") !== bannerSrc) {
-      nextEl.classList.remove("is-shown");
-      nextEl.setAttribute("src", bannerSrc);
-    }
-
-    if (nextEl.complete && nextEl.naturalWidth > 0) {
-      showNext();
-    } else {
-      nextEl.addEventListener("load", showNext, { once: true });
-      nextEl.addEventListener("error", showNext, { once: true });
-    }
-  };
-
-  const applyEventTheme = (card) => {
-    clearTimeout(leaveTimer);
-    if (card === activeCard && document.documentElement.classList.contains("orv-event-active")) return;
-    activeCard = card;
-
-    swapBannerImage(card.dataset.eventBanner || "");
-
-    const rootStyle = document.documentElement.style;
-    rootStyle.setProperty("--ev-accent", card.dataset.eventAccent || "#C2410C");
-    rootStyle.setProperty("--ev-rgb", card.dataset.eventRgb || "194, 65, 12");
-    rootStyle.setProperty("--ev-soft", card.dataset.eventSoft || "#FFFBF2");
-    rootStyle.setProperty("--ev-ring", card.dataset.eventRing || "rgba(194, 65, 12, 0.34)");
-    rootStyle.setProperty("--ev-glow", card.dataset.eventGlow || "rgba(194, 65, 12, 0.18)");
-    rootStyle.setProperty(
-      "--ev-grad",
-      card.dataset.eventGrad || "linear-gradient(120deg, #B45309 0%, #EA580C 55%, #D97706 100%)"
-    );
-    document.documentElement.classList.add("orv-event-active");
-  };
-
   document.addEventListener("mouseover", (e) => {
     if (!e.target || typeof e.target.closest !== "function") return;
     const card = e.target.closest("[data-event-banner]");
@@ -1594,7 +1610,7 @@ function initEventHoverTheme() {
   }, { passive: true });
 
   document.addEventListener("mouseout", (e) => {
-    if (!activeCard || !e.target || typeof e.target.closest !== "function") return;
+    if (!eventThemeState.activeEl || !e.target || typeof e.target.closest !== "function") return;
     const fromCard = e.target.closest("[data-event-banner]");
     if (!fromCard) return;
     const toCard = e.relatedTarget && typeof e.relatedTarget.closest === "function"
@@ -1602,22 +1618,25 @@ function initEventHoverTheme() {
       : null;
     if (toCard === fromCard) return;
 
-    clearTimeout(leaveTimer);
+    clearTimeout(eventThemeState.leaveTimer);
     if (toCard) {
       applyEventTheme(toCard);
       return;
     }
-    leaveTimer = setTimeout(() => {
-      swapToken += 1;
-      activeCard = null;
-      clearEventTheme();
+    eventThemeState.leaveTimer = setTimeout(() => {
+      const pageMain = $("main[data-page-event-banner]");
+      if (pageMain) {
+        applyEventTheme(pageMain, pageMain.dataset.pageEventBanner);
+      } else {
+        clearEventTheme();
+      }
     }, 110);
   }, { passive: true });
 }
 
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
-  clearEventTheme();
+  initPageEventTheme();
   initNav();
   initTabs();
   initScrollTop();

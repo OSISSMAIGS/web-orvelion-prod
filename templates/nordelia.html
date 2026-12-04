@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Nordelia 2026 | {{ site.name }}{% endblock %}
+{% block main_attrs %} data-page-event-banner="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}" data-event-accent="#0369A1" data-event-rgb="3, 105, 161" data-event-soft="#F0F9FF" data-event-ring="rgba(3, 105, 161, 0.34)" data-event-glow="rgba(3, 105, 161, 0.18)" data-event-grad="linear-gradient(120deg, #075985 0%, #0284C7 55%, #38BDF8 100%)"{% endblock %}
 {% block content %}
 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
 

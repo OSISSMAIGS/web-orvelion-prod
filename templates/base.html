@@ -68,7 +68,7 @@
   {% if show_chrome %}
     {% include "partials/navbar.html" %}
   {% endif %}
-  <main class="flex-1 {% if show_chrome %}pt-16{% endif %}">
+  <main class="flex-1 {% if show_chrome %}pt-16{% endif %}"{% block main_attrs %}{% endblock %}>
     {% block content %}{% endblock %}
   </main>
   {% if show_chrome %}

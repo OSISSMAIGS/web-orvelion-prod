@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block title %}Pemenang Eduvella 2026 | {{ site.name }}{% endblock %}
+{% block main_attrs %} data-page-event-banner="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}" data-event-accent="#BE185D" data-event-rgb="190, 24, 93" data-event-soft="#FFF5F8" data-event-ring="rgba(190, 24, 93, 0.34)" data-event-glow="rgba(190, 24, 93, 0.18)" data-event-grad="linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%)"{% endblock %}
 
 {% block meta_description %}Daftar pemenang 10 kategori nominasi Hari Guru Eduvella 2026 SMA Ignatius Global School Palembang.{% endblock %}
 
