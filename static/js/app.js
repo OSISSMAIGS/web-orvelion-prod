@@ -163,8 +163,9 @@ function initCabinets() {
     spotlight.classList.add("orv-spotlight-swap");
     $("#cab-image").src = `/static/images/${cab.image}`;
     $("#cab-image").alt = cab.name;
-    $("#cab-period").textContent = `Emblem Resmi • ${cab.period}`;
-    $("#cab-symbol").textContent = cab.symbol;
+    $("#cab-period").textContent = cab.period;
+    const subnameEl = $("#cab-subname");
+    if (subnameEl) subnameEl.textContent = cab.name;
     $("#cab-name").textContent = cab.name;
     $("#cab-tagline").textContent = cab.tagline;
     $("#cab-philosophy").textContent = cab.philosophy;
