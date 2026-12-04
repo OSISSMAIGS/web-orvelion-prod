@@ -130,114 +130,63 @@ body {
   100% { transform: translate3d(22%, 6%, 0); }
 }
 
-/* Floating holographic lion watermark on the right side of the studio stage */
-.orv-holo-wrap {
+/* Dynamic floating & subtly rotating Orvélion head emblem watermark on right stage */
+.orv-watermark-wrap {
   position: absolute;
-  right: -52px;
+  right: -54px;
   top: 52%;
-  width: clamp(230px, 28vw, 390px);
-  height: clamp(230px, 28vw, 390px);
-  margin-top: calc(clamp(230px, 28vw, 390px) * -0.5);
+  width: clamp(260px, 30vw, 430px);
+  height: clamp(260px, 30vw, 430px);
+  margin-top: calc(clamp(260px, 30vw, 430px) * -0.5);
   pointer-events: none;
-  opacity: 0.24;
+  user-select: none;
   will-change: transform;
-  animation: orv-holo-float 9s ease-in-out infinite alternate;
+  animation: orv-watermark-drift 13s ease-in-out infinite alternate;
 }
 
 @media (min-width: 768px) {
-  .orv-holo-wrap {
-    right: clamp(-14px, 2vw, 38px);
-    opacity: 0.34;
+  .orv-watermark-wrap {
+    right: clamp(-24px, 1.5vw, 32px);
   }
 }
 
-.orv-holo-core {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.orv-holo-aura {
+.orv-watermark-aura {
   position: absolute;
   inset: 10%;
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(217, 119, 6, 0.16) 0%,
-    rgba(219, 39, 119, 0.08) 42%,
-    rgba(2, 132, 199, 0.09) 64%,
-    transparent 74%
+    rgba(217, 119, 6, 0.14) 0%,
+    rgba(234, 88, 12, 0.06) 44%,
+    transparent 72%
   );
   will-change: transform, opacity;
-  animation: orv-holo-pulse 5.5s ease-in-out infinite alternate;
+  animation: orv-watermark-pulse 6s ease-in-out infinite alternate;
 }
 
-.orv-holo-scanlines {
-  position: absolute;
-  inset: 6%;
-  border-radius: 9999px;
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0px,
-    transparent 3px,
-    rgba(2, 132, 199, 0.08) 3px,
-    rgba(2, 132, 199, 0.08) 4px
-  );
-  opacity: 0.7;
-}
-
-.orv-holo-scan {
-  position: absolute;
-  inset: -40% 0;
-  background: linear-gradient(
-    180deg,
-    transparent 36%,
-    rgba(56, 189, 248, 0.22) 47%,
-    rgba(255, 255, 255, 0.85) 50%,
-    rgba(217, 119, 6, 0.20) 53%,
-    transparent 64%
-  );
-  will-change: transform;
-  animation: orv-holo-scan 4.8s ease-in-out infinite;
-}
-
-.orv-holo-svg {
+.orv-watermark-img {
   position: relative;
   width: 100%;
   height: 100%;
-  display: block;
+  object-fit: contain;
+  opacity: 0.14;
 }
 
-.orv-holo-ring-outer {
-  transform-origin: 180px 180px;
-  animation: orv-holo-spin 36s linear infinite;
+@media (min-width: 768px) {
+  .orv-watermark-img {
+    opacity: 0.21;
+  }
 }
 
-.orv-holo-ring-inner {
-  transform-origin: 180px 180px;
-  animation: orv-holo-spin 24s linear infinite reverse;
+@keyframes orv-watermark-drift {
+  0%   { transform: translate3d(0px, -16px, 0) rotate(-3deg) scale(1); }
+  50%  { transform: translate3d(-14px, 4px, 0) rotate(2deg) scale(1.03); }
+  100% { transform: translate3d(-6px, 18px, 0) rotate(-1.5deg) scale(0.985); }
 }
 
-@keyframes orv-holo-float {
-  0%   { transform: translate3d(0, -14px, 0) rotate(-1.5deg) scale(1.02); }
-  100% { transform: translate3d(-10px, 14px, 0) rotate(1.5deg) scale(0.985); }
-}
-
-@keyframes orv-holo-pulse {
-  0%   { transform: scale(0.93); opacity: 0.55; }
-  100% { transform: scale(1.07); opacity: 0.95; }
-}
-
-@keyframes orv-holo-scan {
-  0%   { transform: translate3d(0, -45%, 0); }
-  100% { transform: translate3d(0, 45%, 0); }
-}
-
-@keyframes orv-holo-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@keyframes orv-watermark-pulse {
+  0%   { transform: scale(0.94); opacity: 0.55; }
+  100% { transform: scale(1.06); opacity: 0.92; }
 }
 
 /* Tactile elevated white card surface ("menonjol dari background") */
@@ -314,11 +263,8 @@ body {
   .orv-bg-grid-drift,
   .orv-bg-orb,
   .orv-bg-beam,
-  .orv-holo-wrap,
-  .orv-holo-aura,
-  .orv-holo-scan,
-  .orv-holo-ring-outer,
-  .orv-holo-ring-inner,
+  .orv-watermark-wrap,
+  .orv-watermark-aura,
   .orv-spotlight-swap,
   .orv-img-frame.is-loading,
   #nav-drawer:not(.hidden),
