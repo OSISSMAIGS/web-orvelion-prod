@@ -388,12 +388,17 @@ html.orv-event-active .orv-text-orvelion {
 }
 
 html.orv-event-active .orv-nav-active {
-  background-color: var(--ev-soft);
+  background-color: #FFFFFF;
   color: var(--ev-accent);
   border-color: var(--ev-ring);
 }
 
-html.orv-event-active .orv-nav-link:hover,
+html.orv-event-active .orv-nav-link:hover {
+  color: var(--ev-accent);
+  background-color: rgba(255, 255, 255, 0.78);
+  border-color: var(--ev-ring);
+}
+
 html.orv-event-active .orv-ui-pill-btn:hover {
   color: var(--ev-accent);
   background-color: var(--ev-soft);
@@ -515,14 +520,26 @@ html.orv-event-active .orv-accent-rule {
 
 /* Crisp elevated sticky navigation (no expensive backdrop blur repaint on scroll) */
 #site-header {
-  transition: background-color 180ms ease,
-              box-shadow 180ms ease,
-              border-color 180ms ease;
+  transition: background-color 550ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 550ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 550ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 #site-header.is-scrolled {
   background-color: rgba(255, 255, 255, 0.96);
   box-shadow: 0 6px 20px -10px rgba(24, 24, 27, 0.12);
+}
+
+html.orv-event-active #site-header,
+html.orv-event-active #site-header.is-scrolled {
+  background-color: var(--ev-soft, #FFFFFF);
+  border-bottom-color: var(--ev-ring, rgba(228, 228, 231, 0.8));
+  box-shadow: 0 8px 24px -12px var(--ev-glow, rgba(24, 24, 27, 0.12));
+}
+
+html.orv-event-active #nav-drawer {
+  background-color: var(--ev-soft, #FFFFFF);
+  border-bottom-color: var(--ev-ring, rgba(228, 228, 231, 0.8));
 }
 
 /* Shared architectural accent primitives */
