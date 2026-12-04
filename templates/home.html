@@ -30,15 +30,15 @@
     <div class="md:col-span-5 orv-cab-spotlight-glow p-7 sm:p-10 flex items-center justify-center">
       <div role="button"
            tabindex="0"
-           data-zoom-src="{{ url_for('static', filename='images/orvelion.png', v=asset_v('images/orvelion.png')) }}"
+           data-zoom-src="{{ url_for('static', filename='images/orvelion.jpg') }}"
            data-zoom-title="Kabinet Orvélion"
            data-zoom-caption="OSIS SMA Ignatius Global School Periode {{ site.period }}"
-           class="relative group rounded-2xl overflow-hidden bg-white p-3 border border-amber-200/80 shadow-sm cursor-zoom-in">
-        <img src="{{ url_for('static', filename='images/orvelion.png', v=asset_v('images/orvelion.png')) }}"
+           class="relative group rounded-2xl overflow-hidden border border-amber-200/80 shadow-sm cursor-zoom-in">
+        <img src="{{ url_for('static', filename='images/orvelion.jpg') }}"
              alt="Logo Orvélion"
              width="320"
              height="320"
-             class="w-56 sm:w-64 aspect-square object-contain" decoding="async" fetchpriority="high" />
+             class="w-56 sm:w-64 aspect-square object-cover" />
         {% include "partials/zoom_badge.html" %}
       </div>
     </div>

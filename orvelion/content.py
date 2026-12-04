@@ -270,7 +270,7 @@ TIMELINE = [
         "period": "2026 – 2027",
         "gen": "Gen 5",
         "name": "Orvélion",
-        "image": "orvelion.png",
+        "image": "orvelion.jpg",
         "caption": "Sang Harimau Keberanian & Ketangguhan",
         "legacy": "Meneruskan kobaran api prestasi IGS!",
         "current": True,

@@ -31,9 +31,9 @@ body {
   position: absolute;
   inset: -44px;
   background-image:
-    radial-gradient(circle at 0 0, rgba(180, 83, 9, 0.16) 1px, transparent 1.35px),
-    linear-gradient(to right, rgba(24, 24, 27, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(24, 24, 27, 0.038) 1px, transparent 1px);
+    radial-gradient(circle at 0 0, rgba(217, 119, 6, 0.22) 1.15px, transparent 1.55px),
+    linear-gradient(to right, rgba(180, 83, 9, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(180, 83, 9, 0.045) 1px, transparent 1px);
   background-size: 44px 44px;
   animation: orv-grid-drift 15s linear infinite;
   will-change: transform;
@@ -49,41 +49,41 @@ body {
 .orv-bg-orb-amber {
   top: -120px;
   left: -80px;
-  width: min(620px, 85vw);
-  height: min(620px, 85vw);
+  width: min(640px, 88vw);
+  height: min(640px, 88vw);
   background: radial-gradient(
     circle,
-    rgba(234, 88, 12, 0.12) 0%,
-    rgba(217, 119, 6, 0.055) 38%,
+    rgba(245, 158, 11, 0.16) 0%,
+    rgba(217, 119, 6, 0.08) 40%,
     transparent 70%
   );
   animation: orv-orb-float-a 16s ease-in-out infinite alternate;
 }
 
-.orv-bg-orb-rose {
-  top: 22%;
-  right: -110px;
-  width: min(540px, 78vw);
-  height: min(540px, 78vw);
-  background: radial-gradient(
-    circle,
-    rgba(219, 39, 119, 0.075) 0%,
-    rgba(245, 158, 11, 0.04) 42%,
-    transparent 70%
-  );
-  animation: orv-orb-float-b 20s ease-in-out infinite alternate;
-}
-
-.orv-bg-orb-sky {
-  bottom: -140px;
-  left: 12%;
+.orv-bg-orb-gold {
+  top: 18%;
+  right: -90px;
   width: min(560px, 80vw);
   height: min(560px, 80vw);
   background: radial-gradient(
     circle,
-    rgba(2, 132, 199, 0.085) 0%,
-    rgba(56, 189, 248, 0.035) 42%,
-    transparent 70%
+    rgba(251, 191, 36, 0.16) 0%,
+    rgba(234, 88, 12, 0.065) 42%,
+    transparent 72%
+  );
+  animation: orv-orb-float-b 20s ease-in-out infinite alternate;
+}
+
+.orv-bg-orb-warm {
+  bottom: -140px;
+  left: 10%;
+  width: min(560px, 82vw);
+  height: min(560px, 82vw);
+  background: radial-gradient(
+    circle,
+    rgba(217, 119, 6, 0.13) 0%,
+    rgba(253, 230, 138, 0.12) 42%,
+    transparent 72%
   );
   animation: orv-orb-float-c 18s ease-in-out infinite alternate;
 }
@@ -94,12 +94,65 @@ body {
   background: linear-gradient(
     112deg,
     transparent 34%,
-    rgba(255, 255, 255, 0.72) 49%,
-    rgba(254, 243, 199, 0.32) 54%,
+    rgba(255, 251, 235, 0.72) 48%,
+    rgba(253, 230, 138, 0.36) 54%,
     transparent 68%
   );
   animation: orv-beam-glide 12s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+/* Signature Orvélion golden-ivory stylized clouds */
+.orv-bg-cloud {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  opacity: 0.72;
+}
+
+.orv-bg-cloud-1 {
+  top: 74px;
+  left: -38px;
+  width: clamp(200px, 24vw, 310px);
+  animation: orv-cloud-glide-right 21s ease-in-out infinite alternate;
+}
+
+.orv-bg-cloud-2 {
+  bottom: 9%;
+  left: 2%;
+  width: clamp(190px, 22vw, 290px);
+  opacity: 0.62;
+  animation: orv-cloud-glide-left 25s ease-in-out infinite alternate;
+}
+
+.orv-bg-cloud-3 {
+  bottom: 4%;
+  right: clamp(-20px, 4vw, 60px);
+  width: clamp(210px, 25vw, 320px);
+  opacity: 0.68;
+  animation: orv-cloud-glide-right 19s ease-in-out infinite alternate-reverse;
+}
+
+.orv-bg-spark {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.orv-bg-spark-1 {
+  top: 20%;
+  left: 8%;
+  width: 16px;
+  height: 16px;
+  animation: orv-spark-twinkle 4.5s ease-in-out infinite alternate;
+}
+
+.orv-bg-spark-2 {
+  bottom: 24%;
+  right: 12%;
+  width: 14px;
+  height: 14px;
+  animation: orv-spark-twinkle 5.5s ease-in-out 1.4s infinite alternate;
 }
 
 @keyframes orv-grid-drift {
@@ -128,6 +181,21 @@ body {
 @keyframes orv-beam-glide {
   0%   { transform: translate3d(-22%, -6%, 0); }
   100% { transform: translate3d(22%, 6%, 0); }
+}
+
+@keyframes orv-cloud-glide-right {
+  0%   { transform: translate3d(-10px, 0px, 0) scale(1); }
+  100% { transform: translate3d(38px, -10px, 0) scale(1.04); }
+}
+
+@keyframes orv-cloud-glide-left {
+  0%   { transform: translate3d(26px, 6px, 0) scale(1.02); }
+  100% { transform: translate3d(-16px, -8px, 0) scale(0.98); }
+}
+
+@keyframes orv-spark-twinkle {
+  0%   { transform: scale(0.7) rotate(0deg); opacity: 0.25; }
+  100% { transform: scale(1.18) rotate(22deg); opacity: 0.72; }
 }
 
 /* Dynamic floating & subtly rotating Orvélion head emblem watermark on right stage */
@@ -263,6 +331,8 @@ body {
   .orv-bg-grid-drift,
   .orv-bg-orb,
   .orv-bg-beam,
+  .orv-bg-cloud,
+  .orv-bg-spark,
   .orv-watermark-wrap,
   .orv-watermark-aura,
   .orv-spotlight-swap,
