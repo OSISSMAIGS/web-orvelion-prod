@@ -16,44 +16,52 @@
 <body class="min-h-screen flex flex-col orv-bg-grid text-zinc-800 font-sans antialiased selection:bg-orange-700 selection:text-white">
   {% include "partials/icons.html" %}
   <div id="orv-bg-stage" class="orv-bg-stage" aria-hidden="true">
-    <div class="orv-bg-grid-drift"></div>
-    <div class="orv-bg-orb orv-bg-orb-amber"></div>
-    <div class="orv-bg-orb orv-bg-orb-gold"></div>
-    <div class="orv-bg-orb orv-bg-orb-warm"></div>
-    <div class="orv-bg-beam"></div>
+    <div id="orv-bg-native" class="orv-bg-native">
+      <div class="orv-bg-grid-drift"></div>
+      <div class="orv-bg-orb orv-bg-orb-amber"></div>
+      <div class="orv-bg-orb orv-bg-orb-gold"></div>
+      <div class="orv-bg-orb orv-bg-orb-warm"></div>
+      <div class="orv-bg-beam"></div>
 
-    <!-- Authentic Orvélion Logo Clouds -->
-    <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
-         alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
-         class="orv-bg-cloud orv-bg-cloud-1" />
-    <img src="{{ url_for('static', filename='images/orvelion-cloud-1.png', v=asset_v('images/orvelion-cloud-1.png')) }}"
-         alt="" width="175" height="180" decoding="async" fetchpriority="low" draggable="false"
-         class="orv-bg-cloud orv-bg-cloud-2" />
-    <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
-         alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
-         class="orv-bg-cloud orv-bg-cloud-3" />
+      <!-- Authentic Orvélion Logo Clouds -->
+      <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
+           alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
+           class="orv-bg-cloud orv-bg-cloud-1" />
+      <img src="{{ url_for('static', filename='images/orvelion-cloud-1.png', v=asset_v('images/orvelion-cloud-1.png')) }}"
+           alt="" width="175" height="180" decoding="async" fetchpriority="low" draggable="false"
+           class="orv-bg-cloud orv-bg-cloud-2" />
+      <img src="{{ url_for('static', filename='images/orvelion-cloud-2.png', v=asset_v('images/orvelion-cloud-2.png')) }}"
+           alt="" width="320" height="264" decoding="async" fetchpriority="low" draggable="false"
+           class="orv-bg-cloud orv-bg-cloud-3" />
 
-    <!-- Subtle Golden Star Accents -->
-    <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-1" fill="#F59E0B" aria-hidden="true">
-      <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
-    </svg>
-    <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-2" fill="#D97706" aria-hidden="true">
-      <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
-    </svg>
-    <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-3" fill="#FBBF24" aria-hidden="true">
-      <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
-    </svg>
+      <!-- Subtle Golden Star Accents -->
+      <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-1" fill="#F59E0B" aria-hidden="true">
+        <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-2" fill="#D97706" aria-hidden="true">
+        <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
+      </svg>
+      <svg viewBox="0 0 24 24" class="orv-bg-spark orv-bg-spark-3" fill="#FBBF24" aria-hidden="true">
+        <path d="M12 2 L14.4 9.6 L22 12 L14.4 14.4 L12 22 L9.6 14.4 L2 12 L9.6 9.6 Z" />
+      </svg>
 
-    <div class="orv-watermark-wrap">
-      <div class="orv-watermark-aura"></div>
-      <img src="{{ url_for('static', filename='images/orvelion.png', v=asset_v('images/orvelion.png')) }}"
-           alt=""
-           width="1024"
-           height="1024"
-           decoding="async"
-           fetchpriority="low"
-           draggable="false"
-           class="orv-watermark-img" />
+      <div class="orv-watermark-wrap">
+        <div class="orv-watermark-aura"></div>
+        <img src="{{ url_for('static', filename='images/orvelion.png', v=asset_v('images/orvelion.png')) }}"
+             alt=""
+             width="1024"
+             height="1024"
+             decoding="async"
+             fetchpriority="low"
+             draggable="false"
+             class="orv-watermark-img" />
+      </div>
+    </div>
+
+    <!-- Hovered Event Banner Backdrop -->
+    <div id="orv-bg-banner" class="orv-bg-banner" aria-hidden="true">
+      <img id="orv-bg-banner-img" src="" alt="" decoding="async" class="orv-bg-banner-img" />
+      <div class="orv-bg-banner-scrim"></div>
     </div>
   </div>
   {% if show_chrome %}

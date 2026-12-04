@@ -1493,8 +1493,95 @@ function initCardSheen() {
   }, { passive: true });
 }
 
+const EVENT_THEME_CLEAR_EVENT = new Set(["orv-event-active"]);
+
+function clearEventTheme() {
+  document.documentElement.classList.remove("orv-event-active");
+}
+
+function initEventHoverTheme() {
+  const canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!canHover) return;
+
+  // Idle-preload event banners on pages like Beranda so first hover cross-fade is instant
+  const bannerUrls = Array.from(new Set(
+    $$("[data-event-banner]").map((el) => el.dataset.eventBanner).filter(Boolean)
+  ));
+  if (bannerUrls.length) {
+    const preload = () => {
+      bannerUrls.forEach((src) => {
+        const img = new Image();
+        img.decoding = "async";
+        img.src = src;
+      });
+    };
+    if ("requestIdleCallback" in window) {
+      window.requestIdleCallback(preload, { timeout: 1500 });
+    } else {
+      setTimeout(preload, 600);
+    }
+  }
+
+  if (document.documentElement.dataset.eventHoverBound === "1") return;
+  document.documentElement.dataset.eventHoverBound = "1";
+
+  let activeCard = null;
+  let leaveTimer = 0;
+
+  const applyEventTheme = (card) => {
+    clearTimeout(leaveTimer);
+    if (card === activeCard && document.documentElement.classList.contains("orv-event-active")) return;
+    activeCard = card;
+
+    const bannerImg = $("#orv-bg-banner-img");
+    const bannerSrc = card.dataset.eventBanner || "";
+    if (bannerImg && bannerSrc && bannerImg.getAttribute("src") !== bannerSrc) {
+      bannerImg.setAttribute("src", bannerSrc);
+    }
+
+    const rootStyle = document.documentElement.style;
+    rootStyle.setProperty("--ev-accent", card.dataset.eventAccent || "#C2410C");
+    rootStyle.setProperty("--ev-rgb", card.dataset.eventRgb || "194, 65, 12");
+    rootStyle.setProperty("--ev-soft", card.dataset.eventSoft || "#FFFBF2");
+    rootStyle.setProperty("--ev-ring", card.dataset.eventRing || "rgba(194, 65, 12, 0.34)");
+    rootStyle.setProperty("--ev-glow", card.dataset.eventGlow || "rgba(194, 65, 12, 0.18)");
+    rootStyle.setProperty(
+      "--ev-grad",
+      card.dataset.eventGrad || "linear-gradient(120deg, #B45309 0%, #EA580C 55%, #D97706 100%)"
+    );
+    document.documentElement.classList.add("orv-event-active");
+  };
+
+  document.addEventListener("mouseover", (e) => {
+    if (!e.target || typeof e.target.closest !== "function") return;
+    const card = e.target.closest("[data-event-banner]");
+    if (card) applyEventTheme(card);
+  }, { passive: true });
+
+  document.addEventListener("mouseout", (e) => {
+    if (!activeCard || !e.target || typeof e.target.closest !== "function") return;
+    const fromCard = e.target.closest("[data-event-banner]");
+    if (!fromCard) return;
+    const toCard = e.relatedTarget && typeof e.relatedTarget.closest === "function"
+      ? e.relatedTarget.closest("[data-event-banner]")
+      : null;
+    if (toCard === fromCard) return;
+
+    clearTimeout(leaveTimer);
+    if (toCard) {
+      applyEventTheme(toCard);
+      return;
+    }
+    leaveTimer = setTimeout(() => {
+      activeCard = null;
+      clearEventTheme();
+    }, 75);
+  }, { passive: true });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
+  clearEventTheme();
   initNav();
   initTabs();
   initScrollTop();
@@ -1508,6 +1595,7 @@ function initAllPages() {
   initSwipeCards();
   initLazyImages();
   initCardSheen();
+  initEventHoverTheme();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman

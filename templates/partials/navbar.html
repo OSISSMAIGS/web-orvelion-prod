@@ -2,19 +2,19 @@
   <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <!-- Brand -->
     <a href="/" class="group flex items-center gap-2.5 shrink-0" data-close-nav>
-      <img src="{{ url_for('static', filename='images/orvelion.jpg') }}" alt="Orvélion" class="w-8 h-8 rounded-lg object-cover border border-amber-300/90 shadow-sm transition-transform" decoding="async" />
+      <img src="{{ url_for('static', filename='images/orvelion.jpg') }}" alt="Orvélion" class="orv-nav-brand-img w-8 h-8 rounded-lg object-cover border border-amber-300/90 shadow-sm transition-all" decoding="async" />
       <span class="font-bold text-sm tracking-tight text-zinc-900">Orvélion</span>
     </a>
 
     <!-- Navigation Links -->
     <nav class="hidden md:flex items-center gap-2" aria-label="Navigasi Utama">
-      <a href="/" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page == 'home' %}bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
+      <a href="/" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page == 'home' %}orv-nav-active bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}orv-nav-link text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
         Beranda
       </a>
-      <a href="/event" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page in ('event', 'voting', 'nordelia') %}bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
+      <a href="/event" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page in ('event', 'voting', 'nordelia') %}orv-nav-active bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}orv-nav-link text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
         Event
       </a>
-      <a href="/before-us" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page == 'before-us' %}bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
+      <a href="/before-us" class="px-3 py-1.5 rounded-lg text-[13px] transition-all {% if active_page == 'before-us' %}orv-nav-active bg-amber-50 text-orange-700 font-semibold border border-amber-200/80 shadow-sm{% else %}orv-nav-link text-zinc-600 hover:text-orange-700 hover:bg-amber-50/50{% endif %}">
         Before Us
       </a>
     </nav>

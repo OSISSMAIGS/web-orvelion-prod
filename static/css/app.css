@@ -278,6 +278,130 @@ body {
   100% { transform: scale(1.06); opacity: 0.92; }
 }
 
+/* Native Orvélion background vs hovered event banner backdrop cross-fade */
+.orv-bg-native {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orv-bg-banner {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.orv-bg-banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.30;
+  transform: scale(1.05);
+  transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orv-bg-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(245, 245, 247, 0.54) 0%,
+    rgba(var(--ev-rgb, 194, 65, 12), 0.14) 55%,
+    rgba(245, 245, 247, 0.72) 100%
+  );
+  transition: background 260ms ease;
+}
+
+html.orv-event-active .orv-bg-native {
+  opacity: 0;
+}
+
+html.orv-event-active .orv-bg-banner {
+  opacity: 1;
+}
+
+html.orv-event-active .orv-bg-banner-img {
+  transform: scale(1.01);
+}
+
+/* Dynamic interface accent sync when hovering an event card */
+.orv-ui-bar {
+  transition: background-color 240ms ease;
+}
+
+.orv-ui-link,
+.orv-ui-hover-link,
+.orv-ui-border-soft,
+.orv-ui-left-accent,
+.orv-ui-pill-btn {
+  transition: color 240ms ease, background-color 240ms ease, border-color 240ms ease;
+}
+
+html.orv-event-active .orv-ui-sync {
+  --cab-accent: var(--ev-accent);
+  --cab-rgb: var(--ev-rgb);
+  --cab-soft: var(--ev-soft);
+  --cab-ring: var(--ev-ring);
+  --cab-glow: var(--ev-glow);
+}
+
+html.orv-event-active .orv-ui-sync.orv-card-warm {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--ev-soft) 100%);
+  border-color: var(--ev-ring);
+  box-shadow:
+    0 1px 3px rgba(24, 24, 27, 0.04),
+    0 12px 28px -6px var(--ev-glow);
+}
+
+html.orv-event-active .orv-text-orvelion {
+  background: var(--ev-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html.orv-event-active .orv-nav-active {
+  background-color: var(--ev-soft);
+  color: var(--ev-accent);
+  border-color: var(--ev-ring);
+}
+
+html.orv-event-active .orv-nav-link:hover,
+html.orv-event-active .orv-ui-pill-btn:hover {
+  color: var(--ev-accent);
+  background-color: var(--ev-soft);
+  border-color: var(--ev-ring);
+}
+
+html.orv-event-active .orv-nav-brand-img {
+  border-color: var(--ev-ring);
+}
+
+html.orv-event-active .orv-ui-bar,
+html.orv-event-active .orv-swipe-dot.is-active {
+  background-color: var(--ev-accent);
+}
+
+html.orv-event-active .orv-ui-link,
+html.orv-event-active .orv-ui-hover-link:hover {
+  color: var(--ev-accent);
+}
+
+html.orv-event-active .orv-ui-border-soft {
+  border-color: var(--ev-ring);
+}
+
+html.orv-event-active .orv-ui-left-accent {
+  border-left-color: var(--ev-accent);
+}
+
+html.orv-event-active .orv-accent-rule {
+  background: linear-gradient(90deg, transparent 0%, var(--ev-ring) 30%, var(--ev-accent) 50%, var(--ev-ring) 70%, transparent 100%);
+}
+
 /* Tactile elevated white card surface ("menonjol dari background") */
 .orv-card {
   position: relative;
