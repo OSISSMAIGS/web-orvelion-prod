@@ -1,18 +1,21 @@
 <div data-swipe-wrap>
   <div class="orv-swipe-track md:block" data-swipe-track>
     {% for img, num, title, desc in doc_items %}
-      <div class="orv-swipe-card relative flex flex-col md:flex-row md:items-stretch">
+      {% set thumb_path = (thumb_prefix | default(doc_prefix)) + img %}
+      {% set full_path = doc_prefix + img %}
+      <div class="orv-doc-row orv-swipe-card relative flex flex-col md:flex-row md:items-stretch">
         <!-- Left Track (43% Desktop, Full Card di Mobile Swipe) -->
         <div class="w-full md:w-[43%] {% if loop.index is odd %}md:py-2.5 flex{% else %}hidden md:flex{% endif %} items-stretch md:items-center">
           {% if loop.index is odd %}
             <article role="button"
                      tabindex="0"
-                     data-zoom-src="{{ url_for('static', filename=doc_prefix + img) }}"
+                     data-zoom-src="{{ url_for('static', filename=full_path, v=asset_v(full_path)) }}"
+                     data-zoom-preview="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}"
                      data-zoom-title="{{ num }} · {{ title }}"
                      data-zoom-caption="{{ desc }}"
                      class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex flex-col gap-4 cursor-zoom-in">
-              <div class="w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
-                <img src="{{ url_for('static', filename=doc_prefix + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+              <div class="orv-img-frame w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                <img src="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}" alt="{{ title }}" width="960" height="540" class="w-full h-full object-cover" loading="lazy" decoding="async" fetchpriority="low" />
               </div>
               <div class="space-y-1.5 min-w-0 w-full">
                 <div class="text-[11px] font-bold {{ num_primary_class }} tabular-nums">{{ num }}</div>
@@ -56,12 +59,13 @@
           {% if loop.index is even %}
             <article role="button"
                      tabindex="0"
-                     data-zoom-src="{{ url_for('static', filename=doc_prefix + img) }}"
+                     data-zoom-src="{{ url_for('static', filename=full_path, v=asset_v(full_path)) }}"
+                     data-zoom-preview="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}"
                      data-zoom-title="{{ num }} · {{ title }}"
                      data-zoom-caption="{{ desc }}"
                      class="orv-card group w-full rounded-2xl p-4 sm:p-5 flex flex-col gap-4 md:text-right cursor-zoom-in">
-              <div class="w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
-                <img src="{{ url_for('static', filename=doc_prefix + img) }}" alt="{{ title }}" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+              <div class="orv-img-frame w-full rounded-xl overflow-hidden border border-zinc-200 bg-zinc-50 aspect-video">
+                <img src="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}" alt="{{ title }}" width="960" height="540" class="w-full h-full object-cover" loading="lazy" decoding="async" fetchpriority="low" />
               </div>
               <div class="space-y-1.5 min-w-0 w-full flex flex-col items-start md:items-end">
                 <div class="text-[11px] font-bold {{ num_secondary_class }} tabular-nums">{{ num }}</div>

@@ -1069,6 +1069,7 @@ function initImageZoom() {
   window.__orvZoomBound = true;
 
   let zoomed = false;
+  let activeZoomToken = 0;
 
   const setZoomState = (next) => {
     zoomed = next;
@@ -1084,7 +1085,7 @@ function initImageZoom() {
     }
   };
 
-  const openZoomModal = (src, title, caption) => {
+  const openZoomModal = (src, title, caption, previewSrc) => {
     const modal = $("#orv-zoom-modal");
     const img = $("#orv-zoom-img");
     const titleEl = $("#orv-zoom-title");
@@ -1092,8 +1093,8 @@ function initImageZoom() {
     const stage = $("#orv-zoom-stage");
     if (!modal || !img || !src) return;
 
+    const myToken = ++activeZoomToken;
     setZoomState(false);
-    img.src = src;
     img.alt = title || "Pratinjau Gambar";
     if (titleEl) titleEl.textContent = title || "Pratinjau Gambar";
     if (capEl) {
@@ -1104,11 +1105,34 @@ function initImageZoom() {
       stage.scrollTop = 0;
       stage.scrollLeft = 0;
     }
+
+    if (previewSrc && previewSrc !== src) {
+      img.src = previewSrc;
+      const hiRes = new Image();
+      hiRes.decoding = "async";
+      hiRes.src = src;
+      hiRes.addEventListener("load", () => {
+        const done = () => {
+          if (myToken === activeZoomToken && !modal.classList.contains("hidden")) {
+            img.src = src;
+          }
+        };
+        if (hiRes.decode) {
+          hiRes.decode().then(done).catch(done);
+        } else {
+          done();
+        }
+      }, { once: true });
+    } else {
+      img.src = src;
+    }
+
     modal.classList.remove("hidden");
     document.body.classList.add("overflow-hidden");
   };
 
   const closeZoomModal = () => {
+    activeZoomToken += 1;
     const modal = $("#orv-zoom-modal");
     const img = $("#orv-zoom-img");
     if (!modal) return;
@@ -1142,9 +1166,10 @@ function initImageZoom() {
     e.preventDefault();
     const targetSel = trigger.getAttribute("data-zoom-target");
     const src = trigger.getAttribute("data-zoom-src") || (targetSel ? $(targetSel)?.getAttribute("src") : "");
+    const previewSrc = trigger.getAttribute("data-zoom-preview") || "";
     const title = trigger.getAttribute("data-zoom-title") || "";
     const caption = trigger.getAttribute("data-zoom-caption") || "";
-    openZoomModal(src, title, caption);
+    openZoomModal(src, title, caption, previewSrc);
   });
 
   document.addEventListener("keydown", (e) => {
@@ -1162,7 +1187,8 @@ function initImageZoom() {
         openZoomModal(
           src,
           trigger.getAttribute("data-zoom-title") || "",
-          trigger.getAttribute("data-zoom-caption") || ""
+          trigger.getAttribute("data-zoom-caption") || "",
+          trigger.getAttribute("data-zoom-preview") || ""
         );
       }
     }
@@ -1396,6 +1422,43 @@ function initCardSheen() {
   }, { passive: true });
 }
 
+function initLazyImages() {
+  $$(".orv-img-frame img").forEach((img) => {
+    if (img.dataset.lazyBound === "1") return;
+    img.dataset.lazyBound = "1";
+    const frame = img.closest(".orv-img-frame");
+    if (!frame) return;
+
+    const finishReveal = () => {
+      const reveal = () => {
+        requestAnimationFrame(() => {
+          img.classList.remove("orv-img-pending");
+          frame.classList.remove("is-loading");
+        });
+      };
+      if (img.decode) {
+        img.decode().then(reveal).catch(reveal);
+      } else {
+        reveal();
+      }
+    };
+
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.remove("orv-img-pending");
+      frame.classList.remove("is-loading");
+      return;
+    }
+
+    frame.classList.add("is-loading");
+    img.classList.add("orv-img-pending");
+    img.addEventListener("load", finishReveal, { once: true });
+    img.addEventListener("error", () => {
+      img.classList.remove("orv-img-pending");
+      frame.classList.remove("is-loading");
+    }, { once: true });
+  });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1408,6 +1471,7 @@ function initAllPages() {
   initNordelia();
   initNordeliaModals();
   initImageZoom();
+  initLazyImages();
   initSwipeCards();
   initCardSheen();
   initScrollReveal();
