@@ -15,6 +15,13 @@
 </head>
 <body class="min-h-screen flex flex-col orv-bg-grid text-zinc-800 font-sans antialiased selection:bg-orange-700 selection:text-white">
   {% include "partials/icons.html" %}
+  <div id="orv-bg-stage" class="orv-bg-stage" aria-hidden="true">
+    <div class="orv-bg-grid-drift"></div>
+    <div class="orv-bg-orb orv-bg-orb-amber"></div>
+    <div class="orv-bg-orb orv-bg-orb-rose"></div>
+    <div class="orv-bg-orb orv-bg-orb-sky"></div>
+    <div class="orv-bg-beam"></div>
+  </div>
   {% if show_chrome %}
     {% include "partials/navbar.html" %}
   {% endif %}

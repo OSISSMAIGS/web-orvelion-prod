@@ -263,14 +263,15 @@
     }
 
     /* 4. Ganti isi <body> kecuali node persisten:
-          - svg ikon (identik di semua halaman, tidak perlu diganti)
+          - svg ikon & panggung animasi background (identik di semua halaman)
           - skrip app.js & pjax.js (sudah termuat, jangan dieksekusi ulang) */
     var loadedPaths = loadedScriptPaths();
     var oldIcons = document.body.querySelector(":scope > svg.hidden");
+    var oldBgStage = document.getElementById("orv-bg-stage");
 
     /* Kumpulkan node lama yang harus tetap ada */
     Array.prototype.slice.call(document.body.children).forEach(function (child) {
-      if (child === oldIcons) return;
+      if (child === oldIcons || child === oldBgStage) return;
       if (child.tagName === "SCRIPT" && child.src) {
         var cu = toURL(child.getAttribute("src"));
         if (cu && loadedPaths.indexOf(cu.pathname) !== -1) return; // pertahankan
@@ -278,10 +279,11 @@
       document.body.removeChild(child);
     });
 
-    /* Sisipkan node baru, lewati svg ikon & skrip yang sudah termuat */
+    /* Sisipkan node baru, lewati svg ikon, panggung background, & skrip yang sudah termuat */
     var newIcons = doc.body.querySelector(":scope > svg.hidden");
+    var newBgStage = doc.getElementById("orv-bg-stage");
     Array.prototype.slice.call(doc.body.children).forEach(function (child) {
-      if (child === newIcons) return; // pakai svg ikon lama
+      if ((oldIcons && child === newIcons) || (oldBgStage && child === newBgStage)) return; // pakai node persisten lama
       if (child.tagName === "SCRIPT" && child.src) {
         var nu = toURL(child.getAttribute("src"));
         if (nu && loadedPaths.indexOf(nu.pathname) !== -1) return; // jangan muat ulang
