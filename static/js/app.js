@@ -1218,10 +1218,13 @@ function initSwipeCards() {
     };
 
     let cooldownUntil = 0;
-    const loopBackToStart = () => {
-      cooldownUntil = Date.now() + 450;
-      track.scrollTo({ left: 0, behavior: "smooth" });
-      dots.forEach((d, idx) => d.classList.toggle("is-active", idx === 0));
+    const jumpToCard = (idx) => {
+      const target = cards[idx];
+      if (!target) return;
+      cooldownUntil = Date.now() + 420;
+      const left = idx === 0 ? 0 : Math.min(getMaxScroll(), Math.max(0, target.offsetLeft - track.offsetLeft));
+      track.scrollTo({ left, behavior: "smooth" });
+      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
     };
 
     let rafId = 0;
@@ -1235,6 +1238,7 @@ function initSwipeCards() {
 
     let startX = 0;
     let startY = 0;
+    let startedAtStart = false;
     let startedAtEnd = false;
 
     track.addEventListener("touchstart", (e) => {
@@ -1242,6 +1246,7 @@ function initSwipeCards() {
       startX = e.touches[0].clientX;
       startY = e.touches[0].clientY;
       const maxScroll = getMaxScroll();
+      startedAtStart = track.scrollLeft <= 16 || getActiveIndex() === 0;
       startedAtEnd = maxScroll > 0 && (maxScroll - track.scrollLeft <= 20 || getActiveIndex() === cards.length - 1);
     }, { passive: true });
 
@@ -1249,21 +1254,61 @@ function initSwipeCards() {
       if (window.innerWidth >= 768 || !e.changedTouches.length || Date.now() < cooldownUntil) return;
       const dx = e.changedTouches[0].clientX - startX;
       const dy = e.changedTouches[0].clientY - startY;
-      if (startedAtEnd && dx < -32 && Math.abs(dx) > Math.abs(dy) * 1.1) {
-        loopBackToStart();
+      if (Math.abs(dx) < 24 || Math.abs(dx) <= Math.abs(dy) * 1.05) return;
+      const maxScroll = getMaxScroll();
+      if (maxScroll <= 0) return;
+
+      if (startedAtEnd && dx < -24) {
+        jumpToCard(0);
+      } else if (startedAtStart && startX > 28 && dx > 24) {
+        jumpToCard(cards.length - 1);
       }
     }, { passive: true });
 
     track.addEventListener("wheel", (e) => {
       if (window.innerWidth >= 768 || Date.now() < cooldownUntil) return;
       const maxScroll = getMaxScroll();
-      if (maxScroll <= 0) return;
-      const atEnd = maxScroll - track.scrollLeft <= 12;
-      if (atEnd && e.deltaX > 24 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-        loopBackToStart();
+      if (maxScroll <= 0 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      if (maxScroll - track.scrollLeft <= 12 && e.deltaX > 20) {
+        jumpToCard(0);
+      } else if (track.scrollLeft <= 12 && e.deltaX < -20) {
+        jumpToCard(cards.length - 1);
       }
     }, { passive: true });
   });
+}
+
+function initAmbientHover() {
+  document.body.removeAttribute("data-ambient-active");
+  if (window.__orvAmbientBound) return;
+  window.__orvAmbientBound = true;
+
+  const setAmbient = (theme) => {
+    if (theme) {
+      document.body.setAttribute("data-ambient-active", theme);
+    } else {
+      document.body.removeAttribute("data-ambient-active");
+    }
+  };
+
+  document.addEventListener("mouseover", (e) => {
+    const target = e.target.closest?.("[data-ambient]");
+    setAmbient(target ? target.getAttribute("data-ambient") : "");
+  }, { passive: true });
+
+  document.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget) setAmbient("");
+  }, { passive: true });
+
+  document.addEventListener("focusin", (e) => {
+    const target = e.target.closest?.("[data-ambient]");
+    if (target) setAmbient(target.getAttribute("data-ambient"));
+  }, { passive: true });
+
+  document.addEventListener("focusout", (e) => {
+    const nextTarget = e.relatedTarget?.closest?.("[data-ambient]");
+    setAmbient(nextTarget ? nextTarget.getAttribute("data-ambient") : "");
+  }, { passive: true });
 }
 
 function initNordeliaModals() {
@@ -1397,6 +1442,7 @@ function initAllPages() {
   initImageZoom();
   initSwipeCards();
   initCardSheen();
+  initAmbientHover();
   initScrollReveal();
 }
 

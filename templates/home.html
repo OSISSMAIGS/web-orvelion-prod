@@ -3,7 +3,7 @@
 <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
 
   <!-- Main Elevated Studio Frame Hero -->
-  <section class="orv-card-static orv-cab-card orv-cab-orvelion rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+  <section data-ambient="orvelion" class="orv-card-static orv-cab-card orv-cab-orvelion rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
     <div class="md:col-span-7 p-7 sm:p-11 flex flex-col justify-center space-y-5">
       <div>
         <span class="orv-accent-pill text-[11px] font-semibold px-3 py-1 rounded-full">
@@ -54,73 +54,81 @@
       <a href="/event" class="text-xs font-semibold text-orange-700 hover:underline">Lihat Semua &rarr;</a>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <!-- 1. Coming Soon -->
-      <div class="orv-card orv-cab-card orv-cab-orvelion orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <div>
-            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-              <span class="orv-ping-dot" aria-hidden="true"></span>
-              Upcoming Event
-            </span>
+    <div data-swipe-wrap>
+      <div class="orv-swipe-track md:grid md:grid-cols-3 gap-4 sm:gap-5" data-swipe-track>
+        <!-- 1. Coming Soon -->
+        <div data-ambient="orvelion" class="orv-swipe-card orv-card orv-cab-card orv-cab-orvelion orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div>
+              <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                <span class="orv-ping-dot" aria-hidden="true"></span>
+                Upcoming Event
+              </span>
+            </div>
+            <h3 class="text-base font-extrabold text-zinc-900 tracking-tight">Coming Soon</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Nantikan informasi mengenai event berikutnya di akun ig @osis.smaigs ya!
+            </p>
           </div>
-          <h3 class="text-base font-extrabold text-zinc-900 tracking-tight">Coming Soon</h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">
-            Nantikan informasi event berikutnya di akun instagram @osis.smaigs
-          </p>
+          <div class="pt-3 border-t border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+            <a href="https://www.instagram.com/osis.smaigs/" target="_blank" rel="noopener noreferrer" class="font-semibold orv-cab-accent hover:underline">
+              Instagram &rarr;
+            </a>
+            <a href="/event#event-mendatang" class="text-[11px] text-zinc-500 hover:text-orange-700 transition-colors">
+              Selengkapnya
+            </a>
+          </div>
         </div>
-        <div class="pt-3 border-t border-amber-200/70 flex items-center justify-between gap-2 text-xs">
-          <a href="/event#event-mendatang" class="font-semibold orv-cab-accent hover:underline">
-            Detail Agenda &rarr;
-          </a>
-          <a href="https://www.instagram.com/osis.smaigs/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-orange-700 transition-colors">
-            @osis.smaigs
-          </a>
+
+        <!-- 2. Eduvella 2026 -->
+        <div data-ambient="eduvella" class="orv-swipe-card orv-card orv-cab-card orv-cab-eduvella rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">25 Nov 2026</span>
+              <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
+            </div>
+            <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Peringatan Hari Guru Nasional 2026
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+            <a href="/voting/pemenang" class="font-semibold orv-cab-accent hover:underline">
+              Nominasi &rarr;
+            </a>
+            <a href="/voting/pemenang#section-dokumentasi" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
+              Dokumentasi
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. Nordelia 2026 -->
+        <div data-ambient="nordelia" class="orv-swipe-card orv-card orv-cab-card orv-cab-nordelia rounded-2xl p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">20&ndash;21 Nov 2026</span>
+              <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
+            </div>
+            <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Festival Bahasa, Akademik, Seni, dan Olahraga
+            </p>
+          </div>
+          <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+            <a href="/nordelia" class="font-semibold orv-cab-accent hover:underline">
+              Kilas Balik &rarr;
+            </a>
+            <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
+              Google Drive
+            </a>
+          </div>
         </div>
       </div>
 
-      <!-- 2. Eduvella 2026 -->
-      <div class="orv-card orv-cab-card orv-cab-eduvella rounded-2xl p-6 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">25 Nov 2026</span>
-            <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
-          </div>
-          <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">
-            Peringatan Hari Guru Nasional 2026 bersama IGS
-          </p>
-        </div>
-        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
-          <a href="/voting/pemenang" class="font-semibold orv-cab-accent hover:underline">
-            Pemenang &rarr;
-          </a>
-          <a href="/voting/pemenang#section-dokumentasi" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
-            Dokumentasi
-          </a>
-        </div>
-      </div>
-
-      <!-- 3. Nordelia 2026 -->
-      <div class="orv-card orv-cab-card orv-cab-nordelia rounded-2xl p-6 flex flex-col justify-between gap-4">
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">20&ndash;21 Nov 2026</span>
-            <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
-          </div>
-          <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h3>
-          <p class="text-xs text-zinc-600 leading-relaxed">
-            Festival Bahasa, Akademik, Seni, dan Olahraga
-          </p>
-        </div>
-        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
-          <a href="/nordelia" class="font-semibold orv-cab-accent hover:underline">
-            Kilas Balik &rarr;
-          </a>
-          <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
-            Google Drive
-          </a>
-        </div>
+      <!-- Indikator Swipe Mobile -->
+      <div class="md:hidden flex items-center justify-between px-1 pt-2">
+        <div class="flex items-center gap-1.5" data-swipe-dots></div>
+        <span class="text-[11px] font-medium text-zinc-400">Geser kartu &rarr;</span>
       </div>
     </div>
   </section>
@@ -131,20 +139,27 @@
       <div class="flex items-center gap-2.5">
         <span class="w-1.5 h-5 rounded-full bg-orange-700" aria-hidden="true"></span>
         <h2 class="text-base font-bold text-zinc-900">Kabinet Pendahulu</h2>
-        <span class="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-50 text-orange-700 border border-amber-200/70">4 Generasi</span>
       </div>
       <a href="/before-us" class="text-xs font-semibold text-orange-700 hover:underline">Selengkapnya &rarr;</a>
     </div>
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-      {% for name, period, file in [("Credence","2022–2023","credence.png"),("Asteration","2023–2024","asteration.png"),("Valiance","2024–2025","valiance.png"),("Ardraxis","2025–2026","ardraxis.png")] %}
-        <a href="/before-us" class="orv-card orv-cab-card orv-cab-{{ name | lower }} rounded-2xl p-5 flex flex-col items-center text-center">
-          <div class="w-16 h-16 flex items-center justify-center">
-            <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" width="64" height="64" class="w-full h-full object-contain" loading="lazy" decoding="async" />
-          </div>
-          <span class="text-sm font-bold orv-cab-accent mt-3">{{ name }}</span>
-          <span class="text-[11px] text-zinc-400 mt-0.5 tabular-nums">{{ period }}</span>
-        </a>
-      {% endfor %}
+    <div data-swipe-wrap>
+      <div class="orv-swipe-track md:grid md:grid-cols-4 gap-4" data-swipe-track>
+        {% for name, period, file in [("Credence","2022–2023","credence.png"),("Asteration","2023–2024","asteration.png"),("Valiance","2024–2025","valiance.png"),("Ardraxis","2025–2026","ardraxis.png")] %}
+          <a href="/before-us" class="orv-swipe-card orv-swipe-card-compact orv-card orv-cab-card orv-cab-{{ name | lower }} rounded-2xl p-5 flex flex-col items-center text-center">
+            <div class="w-16 h-16 flex items-center justify-center">
+              <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" width="64" height="64" class="w-full h-full object-contain" loading="lazy" decoding="async" />
+            </div>
+            <span class="text-sm font-bold orv-cab-accent mt-3">{{ name }}</span>
+            <span class="text-[11px] text-zinc-400 mt-0.5 tabular-nums">{{ period }}</span>
+          </a>
+        {% endfor %}
+      </div>
+
+      <!-- Indikator Swipe Mobile -->
+      <div class="md:hidden flex items-center justify-between px-1 pt-2">
+        <div class="flex items-center gap-1.5" data-swipe-dots></div>
+        <span class="text-[11px] font-medium text-zinc-400">Geser kabinet &rarr;</span>
+      </div>
     </div>
   </section>
 
