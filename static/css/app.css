@@ -23,6 +23,7 @@ body {
 
 /* Tactile elevated white card surface ("menonjol dari background") */
 .orv-card {
+  position: relative;
   background-color: #FFFFFF;
   border: 1px solid rgba(24, 24, 27, 0.08);
   box-shadow:
@@ -31,6 +32,28 @@ body {
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
               border-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .orv-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      380px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(194, 122, 62, 0.11),
+      rgba(194, 122, 62, 0.03) 44%,
+      transparent 74%
+    );
+    transition: opacity 200ms ease;
+  }
+
+  .orv-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .orv-card:hover {
@@ -262,8 +285,15 @@ a.orv-cab-card:hover img,
 }
 
 /* Mobile horizontal swipe-card track (timelines switch to swipe-cards below md) */
+@media (min-width: 768px) {
+  .orv-swipe-clone {
+    display: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   .orv-swipe-track {
+    position: relative;
     display: flex;
     align-items: stretch;
     gap: 0.875rem;
@@ -273,6 +303,11 @@ a.orv-cab-card:hover img,
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     padding: 0.25rem 0.25rem 0.75rem;
+  }
+
+  .orv-swipe-track.orv-no-snap {
+    scroll-snap-type: none !important;
+    scroll-behavior: auto !important;
   }
 
   .orv-swipe-track::-webkit-scrollbar {

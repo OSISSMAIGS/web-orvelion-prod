@@ -1183,66 +1183,171 @@ function initImageZoom() {
 }
 
 function initSwipeCards() {
+  if (document.documentElement.dataset.swipeResizeBound !== "1") {
+    document.documentElement.dataset.swipeResizeBound = "1";
+    let wasMobile = window.innerWidth < 768;
+    window.addEventListener("resize", () => {
+      const isMobile = window.innerWidth < 768;
+      if (isMobile && !wasMobile) {
+        $$("[data-swipe-track]").forEach((t) => t._onEnterMobile?.());
+      }
+      wasMobile = isMobile;
+    }, { passive: true });
+  }
+
   $$("[data-swipe-wrap]").forEach((wrap) => {
     const track = $("[data-swipe-track]", wrap);
     const dotsBox = $("[data-swipe-dots]", wrap);
     if (!track || !dotsBox || track.dataset.swipeBound === "1") return;
     track.dataset.swipeBound = "1";
 
-    const cards = $$(".orv-swipe-card", track);
-    if (cards.length < 2) return;
+    const realCards = $$(".orv-swipe-card:not(.orv-swipe-clone)", track);
+    const count = realCards.length;
+    if (count < 2) return;
+
+    realCards.forEach((card, idx) => {
+      card.dataset.realIdx = String(idx);
+    });
+
+    const makeClone = (srcCard, realIdx) => {
+      const clone = srcCard.cloneNode(true);
+      clone.classList.add("orv-swipe-clone");
+      clone.setAttribute("aria-hidden", "true");
+      clone.setAttribute("tabindex", "-1");
+      clone.dataset.realIdx = String(realIdx);
+      clone.removeAttribute("id");
+      clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+      clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((el) => {
+        el.setAttribute("tabindex", "-1");
+      });
+      clone.querySelectorAll("img").forEach((img) => {
+        delete img.dataset.lazyBound;
+        if (img.complete && img.naturalWidth > 0) {
+          img.classList.remove("orv-img-pending");
+          img.closest(".orv-img-frame")?.classList.remove("is-loading");
+        }
+      });
+      return clone;
+    };
+
+    // Clone 2 leading + 3 trailing slides so Card #1 visibly peeks right beside Card #N
+    // and swiping past either end glides seamlessly forward without jumping backward.
+    const leadCount = 2;
+    const trailCount = 3;
+    const leadClones = [];
+    for (let i = count - leadCount; i < count; i += 1) {
+      const realIdx = ((i % count) + count) % count;
+      leadClones.push(makeClone(realCards[realIdx], realIdx));
+    }
+    track.prepend(...leadClones);
+
+    for (let i = 0; i < trailCount; i += 1) {
+      const realIdx = i % count;
+      track.appendChild(makeClone(realCards[realIdx], realIdx));
+    }
+
+    const allSlides = $$(".orv-swipe-card", track);
+    const getBaseOffset = () => (allSlides[0] ? allSlides[0].offsetLeft : 0);
+    const getSlideLeft = (slide) => Math.max(0, slide.offsetLeft - getBaseOffset());
 
     dotsBox.innerHTML = "";
-    const dots = cards.map((card, idx) => {
+    let hasUserInteracted = false;
+    const markInteracted = () => {
+      hasUserInteracted = true;
+    };
+
+    const dots = realCards.map((card, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "orv-swipe-dot" + (idx === 0 ? " is-active" : "");
       btn.setAttribute("aria-label", `Kartu ${idx + 1}`);
       btn.addEventListener("click", () => {
-        track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
+        hasUserInteracted = true;
+        track.scrollTo({ left: getSlideLeft(card), behavior: "smooth" });
       });
       dotsBox.appendChild(btn);
       return btn;
     });
 
-    const getMaxScroll = () => Math.max(0, track.scrollWidth - track.clientWidth);
-
-    const getActiveIndex = () => {
-      const maxScroll = getMaxScroll();
-      if (maxScroll > 0 && track.scrollLeft >= maxScroll - 10) {
-        return cards.length - 1;
-      }
-      const trackRect = track.getBoundingClientRect();
-      let bestIdx = 0;
+    const getClosestSlideIndex = () => {
+      if (!allSlides.length) return leadCount;
+      const anchorLeft = track.scrollLeft + getBaseOffset();
+      let bestPos = leadCount;
       let bestDist = Infinity;
-      cards.forEach((card, idx) => {
-        const dist = Math.abs(card.getBoundingClientRect().left - trackRect.left);
+      allSlides.forEach((slide, pos) => {
+        const dist = Math.abs(slide.offsetLeft - anchorLeft);
         if (dist < bestDist) {
           bestDist = dist;
-          bestIdx = idx;
+          bestPos = pos;
         }
       });
-      return bestIdx;
+      return bestPos;
     };
 
     const updateActive = () => {
       if (window.innerWidth >= 768) return;
-      const bestIdx = getActiveIndex();
-      dots.forEach((d, idx) => d.classList.toggle("is-active", idx === bestIdx));
+      const pos = getClosestSlideIndex();
+      const activeRealIdx = Number(allSlides[pos]?.dataset.realIdx || 0);
+      dots.forEach((d, idx) => d.classList.toggle("is-active", idx === activeRealIdx));
     };
 
-    let cooldownUntil = 0;
-    const jumpToCard = (idx) => {
-      const target = cards[idx];
-      if (!target) return;
-      cooldownUntil = Date.now() + 420;
-      const left = idx === 0 ? 0 : Math.min(getMaxScroll(), Math.max(0, target.offsetLeft - track.offsetLeft));
-      track.scrollTo({ left, behavior: "smooth" });
-      dots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
+    let isTeleporting = false;
+    let isTouching = false;
+    let settleTimer = 0;
+
+    const setInstantScroll = (left) => {
+      isTeleporting = true;
+      clearTimeout(settleTimer);
+      track.classList.add("orv-no-snap");
+      track.scrollLeft = Math.max(0, left);
+      requestAnimationFrame(() => {
+        track.classList.remove("orv-no-snap");
+        requestAnimationFrame(() => {
+          isTeleporting = false;
+        });
+      });
     };
+
+    const handleSettle = () => {
+      clearTimeout(settleTimer);
+      if (isTeleporting || isTouching || window.innerWidth >= 768) return;
+      const pos = getClosestSlideIndex();
+      if (pos < leadCount || pos >= leadCount + count) {
+        const settled = allSlides[pos];
+        const realIdx = Number(settled.dataset.realIdx || 0);
+        const target = realCards[realIdx];
+        if (!target) return;
+        const delta = track.scrollLeft - settled.offsetLeft;
+        const distFromFlush = Math.abs(delta + getBaseOffset());
+        const nextLeft = distFromFlush <= 6
+          ? target.offsetLeft + delta
+          : getSlideLeft(target);
+        setInstantScroll(nextLeft);
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === realIdx));
+      }
+    };
+
+    track._onEnterMobile = () => {
+      setInstantScroll(getSlideLeft(realCards[0]));
+      updateActive();
+    };
+
+    if (window.innerWidth < 768) {
+      track._onEnterMobile();
+      requestAnimationFrame(() => {
+        if (!hasUserInteracted && window.innerWidth < 768 && getClosestSlideIndex() < leadCount) {
+          track._onEnterMobile();
+        }
+      });
+    }
 
     let rafId = 0;
     track.addEventListener("scroll", () => {
+      if (isTeleporting || window.innerWidth >= 768) return;
+      clearTimeout(settleTimer);
+      if (!isTouching) {
+        settleTimer = setTimeout(handleSettle, 110);
+      }
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
         rafId = 0;
@@ -1250,45 +1355,27 @@ function initSwipeCards() {
       });
     }, { passive: true });
 
-    let startX = 0;
-    let startY = 0;
-    let startedAtStart = false;
-    let startedAtEnd = false;
+    track.addEventListener("scrollend", handleSettle, { passive: true });
 
-    track.addEventListener("touchstart", (e) => {
-      if (window.innerWidth >= 768 || !e.touches.length) return;
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      const maxScroll = getMaxScroll();
-      startedAtStart = track.scrollLeft <= 16 || getActiveIndex() === 0;
-      startedAtEnd = maxScroll > 0 && (maxScroll - track.scrollLeft <= 20 || getActiveIndex() === cards.length - 1);
+    track.addEventListener("touchstart", () => {
+      if (window.innerWidth >= 768) return;
+      hasUserInteracted = true;
+      isTouching = true;
+      clearTimeout(settleTimer);
     }, { passive: true });
 
-    track.addEventListener("touchend", (e) => {
-      if (window.innerWidth >= 768 || !e.changedTouches.length || Date.now() < cooldownUntil) return;
-      const dx = e.changedTouches[0].clientX - startX;
-      const dy = e.changedTouches[0].clientY - startY;
-      if (Math.abs(dx) < 24 || Math.abs(dx) <= Math.abs(dy) * 1.05) return;
-      const maxScroll = getMaxScroll();
-      if (maxScroll <= 0) return;
+    track.addEventListener("wheel", markInteracted, { passive: true, once: true });
+    track.addEventListener("pointerdown", markInteracted, { passive: true, once: true });
 
-      if (startedAtEnd && dx < -24) {
-        jumpToCard(0);
-      } else if (startedAtStart && startX > 28 && dx > 24) {
-        jumpToCard(cards.length - 1);
-      }
-    }, { passive: true });
+    const finishTouch = () => {
+      if (!isTouching) return;
+      isTouching = false;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(handleSettle, 130);
+    };
 
-    track.addEventListener("wheel", (e) => {
-      if (window.innerWidth >= 768 || Date.now() < cooldownUntil) return;
-      const maxScroll = getMaxScroll();
-      if (maxScroll <= 0 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
-      if (maxScroll - track.scrollLeft <= 12 && e.deltaX > 20) {
-        jumpToCard(0);
-      } else if (track.scrollLeft <= 12 && e.deltaX < -20) {
-        jumpToCard(cards.length - 1);
-      }
-    }, { passive: true });
+    track.addEventListener("touchend", finishTouch, { passive: true });
+    track.addEventListener("touchcancel", finishTouch, { passive: true });
   });
 }
 
@@ -1355,6 +1442,57 @@ function initLazyImages() {
   });
 }
 
+function initCardSheen() {
+  if (document.documentElement.dataset.cardSheenBound === "1") return;
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  document.documentElement.dataset.cardSheenBound = "1";
+
+  let activeCard = null;
+  let activeRect = null;
+  let dirtyRect = false;
+  let lastX = 0;
+  let lastY = 0;
+  let rafId = 0;
+
+  const markDirty = () => {
+    dirtyRect = true;
+  };
+  window.addEventListener("scroll", markDirty, { passive: true });
+  window.addEventListener("resize", markDirty, { passive: true });
+
+  const flush = () => {
+    rafId = 0;
+    if (!activeCard) return;
+    if (!activeRect || dirtyRect) {
+      activeRect = activeCard.getBoundingClientRect();
+      dirtyRect = false;
+    }
+    const x = lastX - activeRect.left;
+    const y = lastY - activeRect.top;
+    activeCard.style.setProperty("--mx", `${x.toFixed(1)}px`);
+    activeCard.style.setProperty("--my", `${y.toFixed(1)}px`);
+  };
+
+  document.addEventListener("mousemove", (e) => {
+    if (!e.target || typeof e.target.closest !== "function") return;
+    const card = e.target.closest(".orv-card");
+    if (!card) {
+      activeCard = null;
+      activeRect = null;
+      return;
+    }
+    if (card !== activeCard) {
+      activeCard = card;
+      dirtyRect = true;
+    }
+    lastX = e.clientX;
+    lastY = e.clientY;
+    if (!rafId) {
+      rafId = requestAnimationFrame(flush);
+    }
+  }, { passive: true });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initNav();
@@ -1367,8 +1505,9 @@ function initAllPages() {
   initNordelia();
   initNordeliaModals();
   initImageZoom();
-  initLazyImages();
   initSwipeCards();
+  initLazyImages();
+  initCardSheen();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman
