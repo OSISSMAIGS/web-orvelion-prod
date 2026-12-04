@@ -11,25 +11,12 @@ function initNav() {
   const syncScrollUI = () => {
     const h = $("#site-header");
     if (h) h.classList.toggle("is-scrolled", window.scrollY > 20);
-    const bar = $("#orv-scroll-progress");
-    if (bar) {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-      bar.style.setProperty("--scroll-p", pct.toFixed(4));
-    }
   };
   syncScrollUI();
 
   if (!window.__orvNavScrollBound) {
     window.__orvNavScrollBound = true;
-    let rafScroll = 0;
-    window.addEventListener("scroll", () => {
-      if (rafScroll) return;
-      rafScroll = requestAnimationFrame(() => {
-        rafScroll = 0;
-        syncScrollUI();
-      });
-    }, { passive: true });
+    window.addEventListener("scroll", syncScrollUI, { passive: true });
   }
 
   toggle?.addEventListener("click", () => {
@@ -1331,97 +1318,6 @@ function initNordeliaModals() {
   }
 }
 
-function initScrollReveal() {
-  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets = new Set();
-
-  $$("main > div > header").forEach((el) => targets.add(el));
-  $$("main > div > section").forEach((sec) => {
-    const hasNested = sec.querySelector(".grid, .orv-zig-row, [data-swipe-track]");
-    if (!hasNested) {
-      targets.add(sec);
-      return;
-    }
-    const heading = sec.querySelector(":scope > h2, :scope > div:first-child:not(.grid):not([data-swipe-wrap])");
-    if (heading) targets.add(heading);
-  });
-  $$("main section .grid > *, main .orv-zig-row, footer").forEach((el) => {
-    if (!el.closest("[data-swipe-track]")) targets.add(el);
-  });
-  if (window.innerWidth >= 768) {
-    $$("[data-swipe-track] .orv-swipe-card").forEach((el) => targets.add(el));
-  } else {
-    $$("[data-swipe-wrap]").forEach((el) => targets.add(el));
-  }
-
-  const list = Array.from(targets).filter((el) => !el.dataset.orvRevealBound);
-  if (!list.length) return;
-
-  if (reducedMotion || !("IntersectionObserver" in window)) {
-    list.forEach((el) => {
-      el.dataset.orvRevealBound = "1";
-      el.classList.remove("orv-reveal");
-      el.classList.add("is-visible");
-    });
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.05, rootMargin: "0px 0px -24px 0px" }
-  );
-
-  const foldY = window.innerHeight * 0.92;
-  let aboveIdx = 0;
-  let belowIdx = 0;
-
-  list.forEach((el) => {
-    el.dataset.orvRevealBound = "1";
-    const rect = el.getBoundingClientRect();
-    if (rect.top < foldY) {
-      el.style.setProperty("--orv-delay", `${Math.min(aboveIdx, 4) * 55}ms`);
-      aboveIdx += 1;
-      el.classList.add("orv-enter");
-    } else {
-      el.style.setProperty("--orv-delay", `${(belowIdx % 4) * 55}ms`);
-      belowIdx += 1;
-      el.classList.add("orv-reveal");
-      observer.observe(el);
-    }
-  });
-
-  if (!window.__orvRevealResizeBound) {
-    window.__orvRevealResizeBound = true;
-    window.addEventListener("resize", () => {
-      $$(".orv-reveal:not(.is-visible)").forEach((el) => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.95) {
-          el.classList.add("is-visible");
-        }
-      });
-    }, { passive: true });
-  }
-}
-
-function initCardSheen() {
-  if (window.__orvSheenBound) return;
-  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  window.__orvSheenBound = true;
-
-  document.addEventListener("mousemove", (e) => {
-    const card = e.target.closest?.(".orv-card");
-    if (!card) return;
-    const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mx", `${(e.clientX - rect.left).toFixed(1)}px`);
-    card.style.setProperty("--my", `${(e.clientY - rect.top).toFixed(1)}px`);
-  }, { passive: true });
-}
-
 function initLazyImages() {
   $$(".orv-img-frame img").forEach((img) => {
     if (img.dataset.lazyBound === "1") return;
@@ -1473,8 +1369,6 @@ function initAllPages() {
   initImageZoom();
   initLazyImages();
   initSwipeCards();
-  initCardSheen();
-  initScrollReveal();
 }
 
 // Diekspos agar PJAX dapat menjalankan ulang inisialisasi halaman
