@@ -44,39 +44,82 @@
     </div>
   </section>
 
-  <!-- Floating Identity Cards -->
-  <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-    <div class="orv-card orv-cab-card orv-cab-orvelion rounded-2xl p-6 space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <span class="orv-accent-pill text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums">01 &middot; Or</span>
-        <span class="text-[11px] font-semibold text-zinc-400">Filosofi</span>
+  <!-- Info Event Row -->
+  <section class="space-y-4">
+    <div class="flex items-center justify-between px-1">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-orange-700" aria-hidden="true"></span>
+        <h2 class="text-base font-bold text-zinc-900">Info Event</h2>
       </div>
-      <p class="text-sm text-zinc-600 leading-relaxed">Emas (Prancis) — standar mutu, nilai luhur, dan integritas kerja.</p>
+      <a href="/event" class="text-xs font-semibold text-orange-700 hover:underline">Lihat Semua &rarr;</a>
     </div>
 
-    <div class="orv-card orv-cab-card orv-cab-valiance rounded-2xl p-6 space-y-2.5">
-      <div class="flex items-center justify-between gap-2">
-        <span class="orv-accent-pill text-[11px] font-bold px-2.5 py-0.5 rounded-full tabular-nums">02 &middot; Vélion</span>
-        <span class="text-[11px] font-semibold text-zinc-400">Gerak</span>
-      </div>
-      <p class="text-sm text-zinc-600 leading-relaxed">Sinergi dan aksi nyata seluruh siswa SMA IGS yang progresif.</p>
-    </div>
-
-    <div class="orv-card orv-cab-card orv-cab-orvelion orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
-      <div class="space-y-2">
-        <div class="inline-flex items-center gap-2 text-xs font-bold orv-cab-accent">
-          <span class="orv-ping-dot" aria-hidden="true"></span>
-          <span>Agenda &middot; Coming Soon</span>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+      <!-- 1. Coming Soon -->
+      <div class="orv-card orv-cab-card orv-cab-orvelion orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div>
+            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              <span class="orv-ping-dot" aria-hidden="true"></span>
+              Agenda Berikutnya
+            </span>
+          </div>
+          <h3 class="text-base font-extrabold text-zinc-900 tracking-tight">Coming Soon</h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            Program kerja berikutnya sedang dipersiapkan oleh Kabinet Orvélion.
+          </p>
         </div>
-        <p class="text-xs text-zinc-600 leading-relaxed">Kegiatan berikutnya sedang disiapkan. Arsip Eduvella &amp; Nordelia tersedia.</p>
+        <div class="pt-3 border-t border-amber-200/70 flex items-center justify-between gap-2 text-xs">
+          <a href="/event#event-mendatang" class="font-semibold orv-cab-accent hover:underline">
+            Detail Agenda &rarr;
+          </a>
+          <a href="https://www.instagram.com/osis.smaigs/" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-orange-700 transition-colors">
+            @osis.smaigs
+          </a>
+        </div>
       </div>
-      <div class="pt-3 border-t border-amber-200/70 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <a href="/event" class="font-semibold text-orange-700 hover:underline">
-          Timeline &rarr;
-        </a>
-        <div class="flex items-center gap-3 text-[11px] text-zinc-500">
-          <a href="/voting/pemenang" class="hover:text-orange-700 transition-colors">Eduvella</a>
-          <a href="/nordelia" class="hover:text-orange-700 transition-colors">Nordelia</a>
+
+      <!-- 2. Eduvella 2026 -->
+      <div class="orv-card orv-cab-card orv-cab-eduvella rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">25 Nov 2026</span>
+            <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
+          </div>
+          <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            Apresiasi Hari Guru SMA IGS dalam sepuluh kategori pemenang &amp; dokumentasi acara.
+          </p>
+        </div>
+        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+          <a href="/voting/pemenang" class="font-semibold orv-cab-accent hover:underline">
+            Pemenang &rarr;
+          </a>
+          <a href="/voting/pemenang#section-dokumentasi" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
+            Dokumentasi
+          </a>
+        </div>
+      </div>
+
+      <!-- 3. Nordelia 2026 -->
+      <div class="orv-card orv-cab-card orv-cab-nordelia rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">20&ndash;21 Nov 2026</span>
+            <span class="text-[11px] font-semibold text-zinc-400">Selesai</span>
+          </div>
+          <h3 class="text-base font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h3>
+          <p class="text-xs text-zinc-600 leading-relaxed">
+            Festival 48 cabang olahraga, OSN &amp; AI, seni budaya, serta bahasa SMA IGS.
+          </p>
+        </div>
+        <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+          <a href="/nordelia" class="font-semibold orv-cab-accent hover:underline">
+            Kilas Balik &rarr;
+          </a>
+          <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
+            Google Drive
+          </a>
         </div>
       </div>
     </div>
