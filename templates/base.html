@@ -58,10 +58,11 @@
       </div>
     </div>
 
-    <!-- Hovered Event Banner Backdrop -->
+    <!-- Hovered Event Banner Backdrop (Double-Buffered for Smooth Banner-to-Banner Crossfade) -->
     <div id="orv-bg-banner" class="orv-bg-banner" aria-hidden="true">
-      <img id="orv-bg-banner-img" src="" alt="" decoding="async" class="orv-bg-banner-img" />
       <div class="orv-bg-banner-scrim"></div>
+      <img id="orv-bg-banner-a" src="" alt="" decoding="async" class="orv-bg-banner-img" />
+      <img id="orv-bg-banner-b" src="" alt="" decoding="async" class="orv-bg-banner-img" />
     </div>
   </div>
   {% if show_chrome %}

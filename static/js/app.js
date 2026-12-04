@@ -1493,10 +1493,10 @@ function initCardSheen() {
   }, { passive: true });
 }
 
-const EVENT_THEME_CLEAR_EVENT = new Set(["orv-event-active"]);
-
 function clearEventTheme() {
   document.documentElement.classList.remove("orv-event-active");
+  $("#orv-bg-banner-a")?.classList.remove("is-shown");
+  $("#orv-bg-banner-b")?.classList.remove("is-shown");
 }
 
 function initEventHoverTheme() {
@@ -1526,18 +1526,53 @@ function initEventHoverTheme() {
   document.documentElement.dataset.eventHoverBound = "1";
 
   let activeCard = null;
+  let activeSlot = "a";
+  let swapToken = 0;
   let leaveTimer = 0;
+
+  const swapBannerImage = (bannerSrc) => {
+    const slotA = $("#orv-bg-banner-a");
+    const slotB = $("#orv-bg-banner-b");
+    if (!slotA || !slotB || !bannerSrc) return;
+
+    const currentEl = activeSlot === "a" ? slotA : slotB;
+    const nextSlot = activeSlot === "a" ? "b" : "a";
+    const nextEl = nextSlot === "a" ? slotA : slotB;
+
+    if (currentEl.getAttribute("src") === bannerSrc && currentEl.classList.contains("is-shown")) {
+      return;
+    }
+
+    const myToken = ++swapToken;
+    const showNext = () => {
+      if (myToken !== swapToken) return;
+      requestAnimationFrame(() => {
+        if (myToken !== swapToken) return;
+        nextEl.classList.add("is-shown");
+        currentEl.classList.remove("is-shown");
+        activeSlot = nextSlot;
+      });
+    };
+
+    if (nextEl.getAttribute("src") !== bannerSrc) {
+      nextEl.classList.remove("is-shown");
+      nextEl.setAttribute("src", bannerSrc);
+    }
+
+    if (nextEl.complete && nextEl.naturalWidth > 0) {
+      showNext();
+    } else {
+      nextEl.addEventListener("load", showNext, { once: true });
+      nextEl.addEventListener("error", showNext, { once: true });
+    }
+  };
 
   const applyEventTheme = (card) => {
     clearTimeout(leaveTimer);
     if (card === activeCard && document.documentElement.classList.contains("orv-event-active")) return;
     activeCard = card;
 
-    const bannerImg = $("#orv-bg-banner-img");
-    const bannerSrc = card.dataset.eventBanner || "";
-    if (bannerImg && bannerSrc && bannerImg.getAttribute("src") !== bannerSrc) {
-      bannerImg.setAttribute("src", bannerSrc);
-    }
+    swapBannerImage(card.dataset.eventBanner || "");
 
     const rootStyle = document.documentElement.style;
     rootStyle.setProperty("--ev-accent", card.dataset.eventAccent || "#C2410C");
@@ -1573,6 +1608,7 @@ function initEventHoverTheme() {
       return;
     }
     leaveTimer = setTimeout(() => {
+      swapToken += 1;
       activeCard = null;
       clearEventTheme();
     }, 110);
