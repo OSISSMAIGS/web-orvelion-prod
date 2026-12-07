@@ -57,16 +57,20 @@ function initNav() {
     }, { passive: true });
   }
 
+  const setDrawerOpen = (open) => {
+    if (!drawer || !toggle) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", String(!open));
+    toggle.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  };
+
   toggle?.addEventListener("click", () => {
-    const isHidden = drawer?.classList.toggle("hidden");
-    toggle.setAttribute("aria-expanded", String(!isHidden));
+    setDrawerOpen(!drawer?.classList.contains("is-open"));
   });
 
   $$("[data-close-nav]").forEach((el) => {
-    el.addEventListener("click", () => {
-      drawer?.classList.add("hidden");
-      toggle?.setAttribute("aria-expanded", "false");
-    });
+    el.addEventListener("click", () => setDrawerOpen(false));
   });
 }
 
@@ -230,6 +234,24 @@ function initCabinets() {
       if (cab) render(cab);
     });
   });
+
+  const requestedId = new URLSearchParams(window.location.search).get("cabinet");
+  if (requestedId) {
+    const initialCab = cabinets.find((item) => item.id === requestedId.toLowerCase());
+    if (initialCab) {
+      render(initialCab);
+      if (window.innerWidth < 768) {
+        const track = $("[data-swipe-track]");
+        const targetCard = track ? $(`.orv-swipe-card:not(.orv-swipe-clone)[data-cabinet="${initialCab.id}"]`, track) : null;
+        const firstSlide = track ? $(".orv-swipe-card", track) : null;
+        if (track && targetCard && firstSlide) {
+          track.classList.add("orv-no-snap");
+          track.scrollLeft = Math.max(0, targetCard.offsetLeft - firstSlide.offsetLeft);
+          requestAnimationFrame(() => track.classList.remove("orv-no-snap"));
+        }
+      }
+    }
+  }
 }
 
 function initWaitingRoom() {
@@ -1693,12 +1715,12 @@ function initAllPages() {
   initScrollTop();
   initCountdown();
   initEvents();
-  initCabinets();
   initWaitingRoom();
   initNordelia();
   initNordeliaModals();
   initImageZoom();
   initSwipeCards();
+  initCabinets();
   initEventCardBanners();
   initLazyImages();
   initCardSheen();

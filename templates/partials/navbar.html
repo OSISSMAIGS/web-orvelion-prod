@@ -20,15 +20,23 @@
       </a>
     </nav>
 
-    <button id="nav-toggle" type="button" aria-expanded="false" class="md:hidden p-1.5 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-orange-700 transition-colors" aria-label="Menu">
-      <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    <button id="nav-toggle" type="button" aria-expanded="false" class="orv-burger md:hidden relative w-9 h-9 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-orange-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Menu">
+      <span class="orv-burger-box" aria-hidden="true">
+        <span class="orv-burger-line orv-burger-top"></span>
+        <span class="orv-burger-line orv-burger-mid"></span>
+        <span class="orv-burger-line orv-burger-bot"></span>
+      </span>
     </button>
   </div>
 
   <!-- Mobile Drawer -->
-  <div id="nav-drawer" class="hidden md:hidden bg-white border-b border-zinc-200 px-4 py-3 space-y-1">
-    <a href="/" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'home' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Beranda</a>
-    <a href="/event" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page in ('event', 'voting', 'nordelia') %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Event</a>
-    <a href="/before-us" data-close-nav class="block px-3 py-2 rounded-lg text-sm {% if active_page == 'before-us' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Before Us</a>
+  <div id="nav-drawer" class="orv-drawer md:hidden bg-white border-zinc-200" aria-hidden="true">
+    <div class="orv-drawer-inner">
+      <div class="px-4 py-3 space-y-1">
+        <a href="/" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page == 'home' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Beranda</a>
+        <a href="/event" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page in ('event', 'voting', 'nordelia') %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Event</a>
+        <a href="/before-us" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page == 'before-us' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Before Us</a>
+      </div>
+    </div>
   </div>
 </header>

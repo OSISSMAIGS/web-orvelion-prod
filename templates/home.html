@@ -159,7 +159,7 @@
     <div data-swipe-wrap>
       <div class="orv-swipe-track md:grid md:grid-cols-4 gap-4" data-swipe-track>
         {% for name, period, file in [("Credence","2022–2023","credence.png"),("Asteration","2023–2024","asteration.png"),("Valiance","2024–2025","valiance.png"),("Ardraxis","2025–2026","ardraxis.png")] %}
-          <a href="/before-us" class="orv-swipe-card orv-swipe-card-compact orv-card orv-cab-card orv-cab-{{ name | lower }} rounded-2xl p-5 flex flex-col items-center text-center">
+          <a href="/before-us?cabinet={{ name | lower }}#cabinet-spotlight" class="orv-swipe-card orv-swipe-card-compact orv-card orv-cab-card orv-cab-{{ name | lower }} rounded-2xl p-5 flex flex-col items-center text-center">
             <div class="w-16 h-16 flex items-center justify-center">
               <img src="{{ url_for('static', filename='images/' + file) }}" alt="{{ name }}" width="64" height="64" class="w-full h-full object-contain" loading="lazy" decoding="async" />
             </div>

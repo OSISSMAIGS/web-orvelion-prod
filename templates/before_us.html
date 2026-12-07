@@ -15,17 +15,24 @@
     <span class="text-xs font-semibold text-zinc-500 bg-white border border-zinc-200 px-3 py-1.5 rounded-full self-start sm:self-auto tabular-nums">2022 &ndash; 2027</span>
   </header>
 
-  <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-    {% for cab in cabinets %}
-      <button type="button" data-cabinet="{{ cab.id }}" class="orv-card orv-cab-card orv-cab-{{ cab.id }} {% if loop.first %}is-selected{% endif %} rounded-2xl text-left p-4 flex items-center gap-3 cursor-pointer">
-        <img src="{{ url_for('static', filename='images/' + cab.image) }}" alt="{{ cab.name }}" class="w-11 h-11 object-contain shrink-0" decoding="async" />
-        <div class="min-w-0">
-          <span class="text-[11px] text-zinc-400 block tabular-nums">{{ cab.period }}</span>
-          <span class="text-sm font-bold orv-cab-accent block truncate">{{ cab.name }}</span>
-        </div>
-      </button>
-    {% endfor %}
-  </section>
+  <div data-swipe-wrap>
+    <section class="orv-swipe-track md:grid md:grid-cols-4 gap-3 sm:gap-4" data-swipe-track>
+      {% for cab in cabinets %}
+        <button type="button" data-cabinet="{{ cab.id }}" class="orv-swipe-card orv-swipe-card-compact orv-card orv-cab-card orv-cab-{{ cab.id }} {% if loop.first %}is-selected{% endif %} rounded-2xl text-left p-4 flex items-center gap-3 cursor-pointer">
+          <img src="{{ url_for('static', filename='images/' + cab.image) }}" alt="{{ cab.name }}" class="w-11 h-11 object-contain shrink-0" decoding="async" />
+          <div class="min-w-0">
+            <span class="text-[11px] text-zinc-400 block tabular-nums">{{ cab.period }}</span>
+            <span class="text-sm font-bold orv-cab-accent block truncate">{{ cab.name }}</span>
+          </div>
+        </button>
+      {% endfor %}
+    </section>
+
+    <div class="md:hidden flex items-center justify-between px-1 pt-2">
+      <div class="flex items-center gap-1.5" data-swipe-dots></div>
+      <span class="text-[11px] font-medium text-zinc-400">Geser kabinet &rarr;</span>
+    </div>
+  </div>
 
   <section id="cabinet-spotlight" class="orv-card-static orv-cab-card orv-cab-{{ cabinets[0].id }} rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
     <div class="md:col-span-5 orv-cab-spotlight-glow p-7 flex flex-col items-center justify-center text-center">

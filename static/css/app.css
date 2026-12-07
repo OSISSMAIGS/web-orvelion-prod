@@ -647,14 +647,80 @@ html.orv-event-active #nav-drawer {
   flex-shrink: 0;
 }
 
-@keyframes orv-drawer-in {
-  from { opacity: 0; transform: translateY(-6px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* Animated 3-bar hamburger morphing to X & smooth collapsing mobile drawer */
+.orv-burger-box {
+  position: relative;
+  width: 18px;
+  height: 14px;
+  display: block;
 }
 
-#nav-drawer:not(.hidden) {
-  animation: orv-drawer-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+.orv-burger-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: currentColor;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 180ms ease;
 }
+
+.orv-burger-top { top: 0; }
+.orv-burger-mid { top: 6px; }
+.orv-burger-bot { top: 12px; }
+
+.orv-burger.is-open .orv-burger-top {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.orv-burger.is-open .orv-burger-mid {
+  opacity: 0;
+  transform: scaleX(0.2);
+}
+
+.orv-burger.is-open .orv-burger-bot {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+.orv-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  border-bottom: 0 solid transparent;
+  pointer-events: none;
+  visibility: hidden;
+  transition: grid-template-rows 300ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 240ms ease,
+              visibility 300ms;
+}
+
+.orv-drawer.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  border-bottom-width: 1px;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.orv-drawer-inner {
+  overflow: hidden;
+}
+
+.orv-drawer-item {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 220ms ease, transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orv-drawer.is-open .orv-drawer-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.orv-drawer.is-open .orv-drawer-item:nth-child(1) { transition-delay: 40ms; }
+.orv-drawer.is-open .orv-drawer-item:nth-child(2) { transition-delay: 85ms; }
+.orv-drawer.is-open .orv-drawer-item:nth-child(3) { transition-delay: 130ms; }
 
 /* Tactile media micro-zoom, cabinet emblem motion, and CTA feedback */
 [data-zoom-src] img,
