@@ -387,16 +387,9 @@ html.orv-event-active .orv-text-orvelion {
   color: transparent;
 }
 
-html.orv-event-active .orv-nav-active {
-  background-color: #FFFFFF;
-  color: var(--ev-accent);
-  border-color: var(--ev-ring);
-}
-
+html.orv-event-active .orv-nav-active,
 html.orv-event-active .orv-nav-link:hover {
   color: var(--ev-accent);
-  background-color: rgba(255, 255, 255, 0.78);
-  border-color: var(--ev-ring);
 }
 
 html.orv-event-active .orv-ui-pill-btn:hover {
@@ -550,23 +543,75 @@ html.orv-event-active .orv-accent-rule {
   }
 }
 
-/* Crisp elevated sticky navigation (no expensive backdrop blur repaint on scroll) */
+/* Dynamic floating capsule sticky navigation + gliding pill indicator (zero blur repaint) */
 #site-header {
-  transition: background-color 550ms cubic-bezier(0.16, 1, 0.3, 1),
+  width: 100%;
+  margin-inline: auto;
+  transition: top 340ms cubic-bezier(0.16, 1, 0.3, 1),
+              width 340ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-radius 340ms cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 550ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 550ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 550ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.orv-nav-bar {
+  transition: height 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 #site-header.is-scrolled {
+  top: 0.625rem;
+  width: min(64rem, calc(100% - 1.5rem));
+  border-radius: 1rem;
+  border: 1px solid rgba(24, 24, 27, 0.09);
   background-color: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 6px 20px -10px rgba(24, 24, 27, 0.12);
+  box-shadow: 0 12px 30px -10px rgba(24, 24, 27, 0.14);
+}
+
+#site-header.is-scrolled .orv-nav-bar {
+  height: 3.35rem;
+}
+
+#site-header.is-scrolled #nav-drawer {
+  border-radius: 0 0 1rem 1rem;
+}
+
+.orv-nav-brand:hover .orv-nav-brand-img {
+  transform: scale(1.07) rotate(-3deg);
+}
+
+.orv-nav-indicator {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 0.5rem;
+  background-color: #FFFBEB;
+  border: 1px solid rgba(253, 230, 138, 0.85);
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.05);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 180ms ease,
+              background-color 550ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.orv-nav-indicator.is-ready {
+  opacity: 1;
+}
+
+html.orv-event-active .orv-nav-indicator {
+  background-color: #FFFFFF;
+  border-color: var(--ev-ring);
 }
 
 html.orv-event-active #site-header,
 html.orv-event-active #site-header.is-scrolled {
   background-color: var(--ev-soft, #FFFFFF);
-  border-bottom-color: var(--ev-ring, rgba(228, 228, 231, 0.8));
-  box-shadow: 0 8px 24px -12px var(--ev-glow, rgba(24, 24, 27, 0.12));
+  border-color: var(--ev-ring, rgba(228, 228, 231, 0.8));
+  box-shadow: 0 12px 30px -10px var(--ev-glow, rgba(24, 24, 27, 0.12));
 }
 
 html.orv-event-active #nav-drawer {

@@ -5,26 +5,68 @@ function initNav() {
   const header = $("#site-header");
   const toggle = $("#nav-toggle");
   const drawer = $("#nav-drawer");
+  const navLinks = $("#nav-links");
+  const pill = $("#nav-pill-indicator");
   if (!header) return;
 
   // Listener scroll hanya didaftarkan sekali (aman terhadap re-init oleh PJAX)
   const syncScrollUI = () => {
     const h = $("#site-header");
-    if (h) h.classList.toggle("is-scrolled", window.scrollY > 20);
+    if (h) h.classList.toggle("is-scrolled", window.scrollY > 24);
   };
   syncScrollUI();
+
+  const movePill = (target, animate = true) => {
+    const p = $("#nav-pill-indicator");
+    const nav = $("#nav-links");
+    if (!p || !nav || !target) return;
+    if (!animate) p.style.transition = "none";
+    p.style.width = `${target.offsetWidth}px`;
+    p.style.transform = `translate3d(${target.offsetLeft}px, 0, 0)`;
+    p.classList.add("is-ready");
+    if (!animate) {
+      p.offsetWidth;
+      p.style.transition = "";
+    }
+  };
+
+  if (navLinks && pill) {
+    const activeLink = $(".orv-nav-active", navLinks);
+    if (activeLink) movePill(activeLink, false);
+
+    if (navLinks.dataset.pillBound !== "1") {
+      navLinks.dataset.pillBound = "1";
+      $$("a", navLinks).forEach((link) => {
+        link.addEventListener("mouseenter", () => movePill(link, true));
+        link.addEventListener("focus", () => movePill(link, true));
+      });
+      navLinks.addEventListener("mouseleave", () => {
+        const cur = $(".orv-nav-active", navLinks);
+        if (cur) movePill(cur, true);
+      });
+    }
+  }
 
   if (!window.__orvNavScrollBound) {
     window.__orvNavScrollBound = true;
     window.addEventListener("scroll", syncScrollUI, { passive: true });
+    window.addEventListener("resize", () => {
+      const nav = $("#nav-links");
+      const cur = nav ? $(".orv-nav-active", nav) : null;
+      if (cur) movePill(cur, false);
+    }, { passive: true });
   }
 
   toggle?.addEventListener("click", () => {
-    drawer?.classList.toggle("hidden");
+    const isHidden = drawer?.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(!isHidden));
   });
 
   $$("[data-close-nav]").forEach((el) => {
-    el.addEventListener("click", () => drawer?.classList.add("hidden"));
+    el.addEventListener("click", () => {
+      drawer?.classList.add("hidden");
+      toggle?.setAttribute("aria-expanded", "false");
+    });
   });
 }
 
