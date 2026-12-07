@@ -1634,6 +1634,15 @@ function initEventHoverTheme() {
   }, { passive: true });
 }
 
+function initEventCardBanners() {
+  $$("[data-event-banner]").forEach((card) => {
+    const src = card.dataset.eventBanner;
+    if (src && !card.style.getPropertyValue("--ev-card-banner")) {
+      card.style.setProperty("--ev-card-banner", `url("${src}")`);
+    }
+  });
+}
+
 function initAllPages() {
   document.body.classList.remove("overflow-hidden");
   initPageEventTheme();
@@ -1648,6 +1657,7 @@ function initAllPages() {
   initNordeliaModals();
   initImageZoom();
   initSwipeCards();
+  initEventCardBanners();
   initLazyImages();
   initCardSheen();
   initEventHoverTheme();
