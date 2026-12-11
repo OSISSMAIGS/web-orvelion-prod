@@ -9,6 +9,7 @@
           {% if loop.index is odd %}
             <article role="button"
                      tabindex="0"
+                     aria-label="Perbesar dokumentasi: {{ title }}"
                      data-zoom-src="{{ url_for('static', filename=full_path, v=asset_v(full_path)) }}"
                      data-zoom-preview="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}"
                      data-zoom-title="{{ num }} · {{ title }}"
@@ -59,6 +60,7 @@
           {% if loop.index is even %}
             <article role="button"
                      tabindex="0"
+                     aria-label="Perbesar dokumentasi: {{ title }}"
                      data-zoom-src="{{ url_for('static', filename=full_path, v=asset_v(full_path)) }}"
                      data-zoom-preview="{{ url_for('static', filename=thumb_path, v=asset_v(thumb_path)) }}"
                      data-zoom-title="{{ num }} · {{ title }}"

@@ -6,6 +6,7 @@ import threading
 import time
 from flask import Blueprint, Response, jsonify, redirect, render_template, request, session, url_for
 
+from orvelion.altheron_data import ALTHERON_DOCS, ALTHERON_INFO, ALTHERON_WINNERS
 from orvelion.content import (
     CABINETS,
     DIVISIONS,
@@ -90,6 +91,7 @@ def render_cached(template_name: str, ctx_factory, ttl: float = 10.0, extra_key=
         _f_mtime(os.path.join(_TEMPLATES_DIR, template_name)),
         _f_mtime(os.path.join(_BASE_DIR, "content.py")),
         _f_mtime(os.path.join(_BASE_DIR, "nordelia_data.py")),
+        _f_mtime(os.path.join(_BASE_DIR, "altheron_data.py")),
         tuple(extra_key),
     )
     now = time.time()
@@ -160,7 +162,34 @@ def home():
 def event():
     return render_cached(
         "event.html",
+        lambda: _ctx(active_page="event", altheron=ALTHERON_INFO),
+        ttl=30.0,
+    )
+
+
+@bp.get("/globielle")
+@bp.get("/event/globielle")
+def globielle():
+    return render_cached(
+        "globielle.html",
         lambda: _ctx(active_page="event"),
+        ttl=30.0,
+    )
+
+
+@bp.get("/altheron")
+@bp.get("/latpim")
+@bp.get("/event/altheron")
+@bp.get("/event/latpim")
+def altheron():
+    return render_cached(
+        "altheron.html",
+        lambda: _ctx(
+            active_page="event",
+            altheron=ALTHERON_INFO,
+            winners=ALTHERON_WINNERS,
+            docs=ALTHERON_DOCS,
+        ),
         ttl=30.0,
     )
 
