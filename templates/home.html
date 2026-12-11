@@ -30,11 +30,12 @@
     <div class="md:col-span-5 orv-cab-spotlight-glow p-7 sm:p-10 flex items-center justify-center">
       <div role="button"
            tabindex="0"
-           data-zoom-src="{{ url_for('static', filename='images/orvelion.jpg') }}"
+           aria-label="Perbesar logo kabinet Orvélion"
+           data-zoom-src="{{ url_for('static', filename='images/orvelion.jpg', v=asset_v('images/orvelion.jpg')) }}"
            data-zoom-title="Kabinet Orvélion"
            data-zoom-caption="OSIS SMA Ignatius Global School Periode {{ site.period }}"
            class="orv-ui-border-soft relative group rounded-2xl overflow-hidden border border-amber-200/80 shadow-sm cursor-zoom-in">
-        <img src="{{ url_for('static', filename='images/orvelion.jpg') }}"
+        <img src="{{ url_for('static', filename='images/orvelion.jpg', v=asset_v('images/orvelion.jpg')) }}"
              alt="Logo Orvélion"
              width="320"
              height="320"
@@ -56,32 +57,53 @@
 
     <div data-swipe-wrap>
       <div class="orv-swipe-track md:grid md:grid-cols-3 gap-4 sm:gap-5" data-swipe-track>
-        <!-- 1. Coming Soon -->
-        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-orvelion orv-ui-sync orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
+        <!-- 1. Globielle (Upcoming) -->
+        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-globielle rounded-2xl p-4 sm:p-5 overflow-hidden flex flex-col justify-between gap-4"
+             data-event-banner="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+             data-event-accent="#6D28D9"
+             data-event-rgb="109, 40, 217"
+             data-event-soft="#F5F3FF"
+             data-event-ring="rgba(109, 40, 217, 0.34)"
+             data-event-glow="rgba(109, 40, 217, 0.18)"
+             data-event-grad="linear-gradient(120deg, #0369A1 0%, #38BDF8 42%, #7C3AED 100%)">
+          <div role="button"
+               tabindex="0"
+               aria-label="Perbesar banner Globielle"
+               data-zoom-src="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+               data-zoom-title="Globielle"
+               data-zoom-caption="Seni, musik, dan panggung megah segera hadir di IGS"
+               class="orv-event-card-media group h-48 sm:h-56">
+            <img src="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+                 alt="Banner Globielle"
+                 width="1600"
+                 height="1068"
+                 class="w-full h-full object-cover"
+                 loading="lazy"
+                 decoding="async" />
+            {% include "partials/zoom_badge.html" %}
+          </div>
           <div class="space-y-2">
-            <div>
-              <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
-                <span class="orv-ping-dot" aria-hidden="true"></span>
-                Upcoming Event
-              </span>
-            </div>
-            <h3 class="text-base font-extrabold text-zinc-900 tracking-tight">Coming Soon</h3>
+            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+              <span class="orv-ping-dot" aria-hidden="true"></span>
+              Upcoming Event
+            </span>
+            <h3 class="text-base font-extrabold tracking-tight"><a href="/globielle" class="orv-text-globielle hover:underline transition-colors">Globielle</a></h3>
             <p class="text-xs text-zinc-600 leading-relaxed">
-              Nantikan informasi mengenai event berikutnya di akun ig @osis.smaigs ya!
+              Seni, musik, dan panggung megah segera hadir di IGS.
             </p>
           </div>
-          <div class="pt-3 border-t border-amber-200/70 orv-ui-border-soft flex items-center justify-between gap-2 text-xs">
-            <a href="https://www.instagram.com/osis.smaigs/" target="_blank" rel="noopener noreferrer" class="font-semibold orv-cab-accent hover:underline">
-              Instagram &rarr;
+          <div class="pt-3 border-t border-zinc-100 flex items-center justify-between gap-2 text-xs">
+            <a href="/globielle" class="font-semibold orv-cab-accent hover:underline">
+              Selengkapnya &rarr;
             </a>
-            <a href="/event#event-mendatang" class="orv-ui-hover-link text-[11px] text-zinc-500 hover:text-orange-700 transition-colors">
-              Selengkapnya
+            <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx" target="_blank" rel="noopener noreferrer" class="text-[11px] text-zinc-500 hover:text-zinc-900 transition-colors">
+              Google Drive
             </a>
           </div>
         </div>
 
         <!-- 2. Eduvella 2026 -->
-        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-eduvella rounded-2xl p-6 flex flex-col justify-between gap-4"
+        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-eduvella rounded-2xl p-4 sm:p-5 overflow-hidden flex flex-col justify-between gap-4"
              data-event-banner="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
              data-event-accent="#BE185D"
              data-event-rgb="190, 24, 93"
@@ -89,6 +111,22 @@
              data-event-ring="rgba(190, 24, 93, 0.34)"
              data-event-glow="rgba(190, 24, 93, 0.18)"
              data-event-grad="linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%)">
+          <div role="button"
+               tabindex="0"
+               aria-label="Perbesar banner Eduvella 2026"
+               data-zoom-src="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
+               data-zoom-title="Eduvella 2026"
+               data-zoom-caption="Peringatan Hari Guru Nasional 2026"
+               class="orv-event-card-media group h-48 sm:h-56">
+            <img src="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
+                 alt="Banner Eduvella 2026"
+                 width="1022"
+                 height="680"
+                 class="w-full h-full object-cover"
+                 loading="lazy"
+                 decoding="async" />
+            {% include "partials/zoom_badge.html" %}
+          </div>
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">25 Nov 2026</span>
@@ -110,7 +148,7 @@
         </div>
 
         <!-- 3. Nordelia 2026 -->
-        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-nordelia rounded-2xl p-6 flex flex-col justify-between gap-4"
+        <div class="orv-swipe-card orv-card orv-cab-card orv-cab-nordelia rounded-2xl p-4 sm:p-5 overflow-hidden flex flex-col justify-between gap-4"
              data-event-banner="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
              data-event-accent="#0369A1"
              data-event-rgb="3, 105, 161"
@@ -118,6 +156,22 @@
              data-event-ring="rgba(3, 105, 161, 0.34)"
              data-event-glow="rgba(3, 105, 161, 0.18)"
              data-event-grad="linear-gradient(120deg, #075985 0%, #0284C7 55%, #38BDF8 100%)">
+          <div role="button"
+               tabindex="0"
+               aria-label="Perbesar banner Nordelia 2026"
+               data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
+               data-zoom-title="Nordelia 2026"
+               data-zoom-caption="Festival Bahasa, Akademik, Seni, dan Olahraga"
+               class="orv-event-card-media group h-48 sm:h-56">
+            <img src="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
+                 alt="Banner Nordelia 2026"
+                 width="1024"
+                 height="682"
+                 class="w-full h-full object-cover"
+                 loading="lazy"
+                 decoding="async" />
+            {% include "partials/zoom_badge.html" %}
+          </div>
           <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
               <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums">20&ndash;21 Nov 2026</span>

@@ -11,29 +11,65 @@
     <span class="text-xs font-semibold text-zinc-500 bg-white border border-zinc-200 px-3 py-1.5 rounded-full self-start sm:self-auto">Periode {{ site.period }}</span>
   </header>
 
-  <!-- Event Berjalan / Mendatang (Elevated Warm-Gold Accent Card) -->
-  <section id="event-mendatang" class="scroll-mt-24 orv-card orv-cab-orvelion orv-ui-sync orv-card-warm orv-ui-left-accent rounded-2xl border-l-4 border-l-amber-600 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-    <div class="space-y-2.5">
-      <div>
-        <span class="orv-accent-pill text-xs font-semibold px-3 py-1 rounded-full">
-          <span class="orv-ping-dot" aria-hidden="true"></span>
-          Upcoming Event
-        </span>
+  <!-- Upcoming: Globielle dengan banner statis, tanpa video -->
+  <section id="event-mendatang" class="scroll-mt-24">
+    <article class="orv-card orv-cab-card orv-cab-globielle rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
+             data-event-banner="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+             data-event-accent="#6D28D9"
+             data-event-rgb="109, 40, 217"
+             data-event-soft="#F5F3FF"
+             data-event-ring="rgba(109, 40, 217, 0.34)"
+             data-event-glow="rgba(109, 40, 217, 0.18)"
+             data-event-grad="linear-gradient(120deg, #0369A1 0%, #38BDF8 42%, #7C3AED 100%)">
+      <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
+        <div class="text-xs font-semibold orv-cab-accent">Upcoming Event</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+          <a href="/globielle" class="orv-text-globielle hover:underline transition-colors">Globielle</a>
+        </h2>
+        <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+          Seni, musik, dan karya malam puncak dengan panggung megah dan lelang amal. Segera hadir di IGS &mdash; ikuti @osis.smaigs untuk info terbaru.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/globielle" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+            Selengkapnya &rarr;
+          </a>
+          <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+            Google Drive
+          </a>
+          <a href="https://www.instagram.com/osis.smaigs/"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+            @osis.smaigs
+          </a>
+        </div>
       </div>
-      <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">Coming Soon</h2>
-      <p class="text-xs sm:text-sm text-zinc-600 max-w-xl leading-relaxed">
-        Event berikutnya lagi disiapin nih.., nantikan infonya di laman instagram official @osis.smaigs ya!
-      </p>
-    </div>
-    <a href="https://www.instagram.com/osis.smaigs/"
-       target="_blank"
-       rel="noopener noreferrer"
-       class="orv-cab-btn shrink-0 px-5 py-2.5 rounded-lg text-xs font-semibold shadow-sm text-center">
-      @osis.smaigs &rarr;
-    </a>
+
+      <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+        <div role="button"
+             tabindex="0"
+             aria-label="Perbesar banner Globielle"
+             data-zoom-src="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+             data-zoom-title="Globielle"
+             data-zoom-caption="Upcoming Event"
+             class="orv-event-card-media group w-full">
+          <img src="{{ url_for('static', filename='images/globielle_banner.jpg', v=asset_v('images/globielle_banner.jpg')) }}"
+               alt="Banner Globielle"
+               width="1600"
+               height="1068"
+               class="w-full h-auto object-cover"
+               loading="lazy"
+               decoding="async" />
+          {% include "partials/zoom_badge.html" %}
+        </div>
+      </div>
+    </article>
   </section>
 
-  <!-- Past Events: Refined Winding Timeline ("Meliuk-liuk"), Kanan Rata Kanan -->
+  <!-- Past Events: timeline bergantian Altheron, Eduvella, dan Nordelia -->
   <section class="space-y-6">
     <div class="flex items-center px-1">
       <div class="flex items-center gap-2.5">
@@ -44,30 +80,31 @@
 
     <div data-swipe-wrap>
       <div class="orv-swipe-track md:block" data-swipe-track>
-        <!-- Eduvella 2026 (Terbaru — Kiri, Rata Kiri, Aksen Rose-Trophy Banner; Swipe Card di HP) -->
-        <article class="orv-swipe-card orv-card orv-cab-card orv-cab-eduvella md:w-[84%] md:mr-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
-                 data-event-banner="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
-                 data-event-accent="#BE185D"
-                 data-event-rgb="190, 24, 93"
-                 data-event-soft="#FFF5F8"
-                 data-event-ring="rgba(190, 24, 93, 0.34)"
-                 data-event-glow="rgba(190, 24, 93, 0.18)"
-                 data-event-grad="linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%)">
+        <!-- Altheron 2026: terbaru, di kiri pada desktop -->
+        <article class="orv-swipe-card orv-card orv-cab-card orv-cab-altheron md:w-[84%] md:mr-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
+                 data-event-banner="{{ url_for('static', filename='images/altheron_banner.jpg', v=asset_v('images/altheron_banner.jpg')) }}"
+                 data-event-accent="#DC2626"
+                 data-event-rgb="220, 38, 38"
+                 data-event-soft="#FEF2F2"
+                 data-event-ring="rgba(220, 38, 38, 0.34)"
+                 data-event-glow="rgba(220, 38, 38, 0.18)"
+                 data-event-grad="linear-gradient(120deg, #991B1B 0%, #DC2626 52%, #EA580C 100%)">
           <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
-            <div class="text-xs font-semibold orv-cab-accent tabular-nums">25 November 2026 · Selesai</div>
-            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
-            <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
-              Penghargaan Hari Guru SMA Ignatius Global School dalam sepuluh kategori nominasi terpilih.
-            </p>
+            <div class="text-xs font-semibold orv-cab-accent tabular-nums">{{ altheron.date }} · Selesai</div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-altheron">{{ altheron.name }}</span></h3>
+            <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">{{ altheron.subtitle }}</p>
             <div class="flex flex-wrap items-center gap-3 pt-1">
-              <a href="/voting/pemenang" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+              <a href="/altheron" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
                 Lihat Pemenang &rarr;
               </a>
-              <a href="/voting/pemenang#section-dokumentasi" class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-rose-200 transition-colors">
+              <a href="/altheron#section-dokumentasi" class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
                 Dokumentasi
               </a>
-              <a href="/voting/hasil" class="px-2 py-2 text-xs text-zinc-400 hover:text-zinc-700 transition-colors">
-                Panitia
+              <a href="{{ altheron.drive_url }}"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+                Google Drive
               </a>
             </div>
           </div>
@@ -75,39 +112,111 @@
           <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
             <div role="button"
                  tabindex="0"
-                 data-zoom-src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-                 data-zoom-title="Eduvella 2026"
-                 data-zoom-caption="Penghargaan Hari Guru SMA Ignatius Global School"
-                 class="relative group rounded-xl overflow-hidden border border-zinc-200 w-full cursor-zoom-in">
-              <img src="{{ url_for('static', filename='images/eduvella_banner.jpg') }}"
-                   alt="Banner Eduvella 2026"
-                   class="w-full h-auto object-cover" loading="lazy" decoding="async" />
+                 aria-label="Perbesar banner {{ altheron.name }}"
+                 data-zoom-src="{{ url_for('static', filename='images/altheron_banner.jpg', v=asset_v('images/altheron_banner.jpg')) }}"
+                 data-zoom-title="{{ altheron.name }}"
+                 data-zoom-caption="{{ altheron.badge }}"
+                 class="orv-event-card-media group w-full">
+              <img src="{{ url_for('static', filename='images/altheron_banner.jpg', v=asset_v('images/altheron_banner.jpg')) }}"
+                   alt="Banner {{ altheron.name }}"
+                   width="1024"
+                   height="683"
+                   class="w-full h-auto object-cover"
+                   loading="lazy"
+                   decoding="async" />
               {% include "partials/zoom_badge.html" %}
             </div>
           </div>
         </article>
 
-        <!-- Garis Meliuk-liuk SVG (Hanya tampil di Laptop / Desktop >= md) -->
+        <!-- Konektor Altheron ke Eduvella: kiri ke kanan -->
         <div class="hidden md:block" aria-hidden="true">
           <svg viewBox="0 0 1000 104" preserveAspectRatio="none" class="w-full h-24 overflow-visible">
             <defs>
-              <linearGradient id="ev-wave-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="ev-wave-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#DC2626"/>
+                <stop offset="50%" stop-color="#EA580C"/>
+                <stop offset="100%" stop-color="#BE185D"/>
+              </linearGradient>
+            </defs>
+            <path d="M 240 0 C 240 46, 840 12, 500 52 C 160 92, 760 58, 760 104"
+                  fill="none" stroke="url(#ev-wave-grad-1)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <path d="M 240 0 C 120 40, 740 26, 500 52 C 260 78, 880 64, 760 104"
+                  fill="none" stroke="#EA580C" stroke-opacity="0.4" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
+            <circle cx="240" cy="2" r="3.5" fill="#DC2626" />
+            <circle cx="760" cy="102" r="3.5" fill="#BE185D" />
+          </svg>
+        </div>
+
+        <!-- Eduvella 2026: di kanan pada desktop -->
+        <article class="orv-swipe-card orv-card orv-cab-card orv-cab-eduvella md:w-[84%] md:ml-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
+                 data-event-banner="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
+                 data-event-accent="#BE185D"
+                 data-event-rgb="190, 24, 93"
+                 data-event-soft="#FFF5F8"
+                 data-event-ring="rgba(190, 24, 93, 0.34)"
+                 data-event-glow="rgba(190, 24, 93, 0.18)"
+                 data-event-grad="linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%)">
+          <div class="order-2 md:order-1 md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+            <div role="button"
+                 tabindex="0"
+                 aria-label="Perbesar banner Eduvella 2026"
+                 data-zoom-src="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
+                 data-zoom-title="Eduvella 2026"
+                 data-zoom-caption="Penghargaan Hari Guru SMA Ignatius Global School"
+                 class="orv-event-card-media group w-full">
+              <img src="{{ url_for('static', filename='images/eduvella_banner.jpg', v=asset_v('images/eduvella_banner.jpg')) }}"
+                   alt="Banner Eduvella 2026"
+                   width="1022"
+                   height="680"
+                   class="w-full h-auto object-cover"
+                   loading="lazy"
+                   decoding="async" />
+              {% include "partials/zoom_badge.html" %}
+            </div>
+          </div>
+
+          <div class="order-1 md:order-2 md:col-span-7 p-6 sm:p-8 flex flex-col justify-center md:items-end md:text-right space-y-4">
+            <div class="text-xs font-semibold orv-cab-accent tabular-nums">25 November 2026 · Selesai</div>
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-eduvella">Eduvella 2026</span></h3>
+            <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
+              Penghargaan Hari Guru SMA Ignatius Global School dalam sepuluh kategori nominasi terpilih.
+            </p>
+            <div class="flex flex-wrap items-center md:justify-end gap-3 pt-1">
+              <a href="/voting/hasil" class="px-2 py-2 text-xs text-zinc-400 hover:text-zinc-700 transition-colors">
+                Panitia
+              </a>
+              <a href="/voting/pemenang#section-dokumentasi" class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+                Dokumentasi
+              </a>
+              <a href="/voting/pemenang" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
+                Lihat Pemenang &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Konektor Eduvella ke Nordelia: kanan ke kiri -->
+        <div class="hidden md:block" aria-hidden="true">
+          <svg viewBox="0 0 1000 104" preserveAspectRatio="none" class="w-full h-24 overflow-visible">
+            <defs>
+              <linearGradient id="ev-wave-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#BE185D"/>
                 <stop offset="50%" stop-color="#D97706"/>
                 <stop offset="100%" stop-color="#0369A1"/>
               </linearGradient>
             </defs>
-            <path d="M 240 0 C 240 46, 840 12, 500 52 C 160 92, 760 58, 760 104"
-                  fill="none" stroke="url(#ev-wave-grad)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
-            <path d="M 240 0 C 120 40, 740 26, 500 52 C 260 78, 880 64, 760 104"
+            <path d="M 760 0 C 760 46, 160 12, 500 52 C 840 92, 240 58, 240 104"
+                  fill="none" stroke="url(#ev-wave-grad-2)" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+            <path d="M 760 0 C 880 40, 260 26, 500 52 C 740 78, 120 64, 240 104"
                   fill="none" stroke="#D97706" stroke-opacity="0.4" stroke-width="1.25" stroke-dasharray="5 5" stroke-linecap="round" class="orv-wave-flow" vector-effect="non-scaling-stroke" />
-            <circle cx="240" cy="2" r="3.5" fill="#BE185D" />
-            <circle cx="760" cy="102" r="3.5" fill="#0369A1" />
+            <circle cx="760" cy="2" r="3.5" fill="#BE185D" />
+            <circle cx="240" cy="102" r="3.5" fill="#0369A1" />
           </svg>
         </div>
 
-        <!-- Nordelia 2026 (Sebelumnya — Kanan di Laptop, Swipe Card di HP) -->
-        <article class="orv-swipe-card orv-card orv-cab-card orv-cab-nordelia md:w-[84%] md:ml-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
+        <!-- Nordelia 2026: kembali di kiri pada desktop -->
+        <article class="orv-swipe-card orv-card orv-cab-card orv-cab-nordelia md:w-[84%] md:mr-auto rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100"
                  data-event-banner="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
                  data-event-accent="#0369A1"
                  data-event-rgb="3, 105, 161"
@@ -115,36 +224,41 @@
                  data-event-ring="rgba(3, 105, 161, 0.34)"
                  data-event-glow="rgba(3, 105, 161, 0.18)"
                  data-event-grad="linear-gradient(120deg, #075985 0%, #0284C7 55%, #38BDF8 100%)">
-          <div class="order-2 md:order-1 md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
-            <div role="button"
-                 tabindex="0"
-                 data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
-                 data-zoom-title="Nordelia 2026"
-                 data-zoom-caption="Kompetisi olahraga, akademik OSN & AI, seni budaya, dan bahasa SMA IGS"
-                 class="relative group rounded-xl overflow-hidden border border-zinc-200 w-full cursor-zoom-in">
-              <img src="{{ url_for('static', filename='images/nordelia_banner.jpg') }}"
-                   alt="Banner Nordelia 2026"
-                   class="w-full h-auto object-cover" loading="lazy" decoding="async" />
-              {% include "partials/zoom_badge.html" %}
-            </div>
-          </div>
-
-          <div class="order-1 md:order-2 md:col-span-7 p-6 sm:p-8 flex flex-col justify-center md:items-end md:text-right space-y-4">
+          <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-4">
             <div class="text-xs font-semibold orv-cab-accent tabular-nums">20–21 November 2026 · Selesai</div>
             <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight"><span class="orv-text-nordelia">Nordelia 2026</span></h3>
             <p class="text-sm text-zinc-600 leading-relaxed max-w-lg">
               Kompetisi olahraga, akademik OSN &amp; AI, seni budaya, dan bahasa antarsiswa SMA IGS.
             </p>
-            <div class="flex flex-wrap items-center md:justify-end gap-3 pt-1">
-              <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 class="px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 hover:border-sky-200 transition-colors">
-                Google Drive
-              </a>
+            <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="/nordelia" class="orv-cab-btn px-5 py-2.5 rounded-lg text-xs font-semibold transition-all">
                 Kilas Balik &rarr;
               </a>
+              <a href="https://drive.google.com/drive/folders/1qUgZi8byF7RsHTKbhyDlOXQHAXha8FaM"
+                 target="_blank"
+                 rel="noopener noreferrer"
+                 class="orv-cab-outline-btn px-4 py-2.5 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+                Google Drive
+              </a>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 orv-cab-soft-bg p-5 flex items-center justify-center">
+            <div role="button"
+                 tabindex="0"
+                 aria-label="Perbesar banner Nordelia 2026"
+                 data-zoom-src="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
+                 data-zoom-title="Nordelia 2026"
+                 data-zoom-caption="Kompetisi olahraga, akademik OSN & AI, seni budaya, dan bahasa SMA IGS"
+                 class="orv-event-card-media group w-full">
+              <img src="{{ url_for('static', filename='images/nordelia_banner.jpg', v=asset_v('images/nordelia_banner.jpg')) }}"
+                   alt="Banner Nordelia 2026"
+                   width="1024"
+                   height="682"
+                   class="w-full h-auto object-cover"
+                   loading="lazy"
+                   decoding="async" />
+              {% include "partials/zoom_badge.html" %}
             </div>
           </div>
         </article>

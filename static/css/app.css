@@ -735,6 +735,49 @@ a.orv-cab-card img,
   transform: scale(1.035);
 }
 
+/* Framed event media with keyboard-accessible zoom and self-contained motion */
+.orv-event-card-media {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--cab-ring, rgba(217, 119, 6, 0.32));
+  border-radius: 0.75rem;
+  background-color: var(--cab-soft, #FAFAFA);
+  cursor: zoom-in;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.orv-event-card-media img {
+  display: block;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.orv-event-card-media:hover {
+  border-color: var(--cab-accent, #B45309);
+  box-shadow: 0 0 0 3px var(--cab-ring, rgba(217, 119, 6, 0.24));
+}
+
+.orv-event-card-media:focus-visible {
+  outline: 2px solid var(--cab-accent, #B45309);
+  outline-offset: 2px;
+}
+
+.orv-event-card-media:hover img,
+.orv-event-card-media:focus-visible img {
+  transform: scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orv-event-card-media img {
+    transition: none;
+  }
+
+  .orv-event-card-media:hover img,
+  .orv-event-card-media:focus-visible img {
+    transform: none;
+  }
+}
+
 a.orv-cab-card:hover img,
 [data-cabinet]:hover img,
 [data-cabinet].is-selected img,
@@ -960,6 +1003,13 @@ a.orv-cab-card:hover img,
   color: transparent;
 }
 
+.orv-text-altheron {
+  background: linear-gradient(120deg, #991B1B 0%, #DC2626 52%, #EA580C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .orv-text-eduvella {
   background: linear-gradient(120deg, #9D174D 0%, #DB2777 52%, #D97706 100%);
   -webkit-background-clip: text;
@@ -974,6 +1024,13 @@ a.orv-cab-card:hover img,
   color: transparent;
 }
 
+.orv-text-globielle {
+  background: linear-gradient(105deg, #0369A1 0%, #38BDF8 34%, #818CF8 62%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .orv-cab-accent { color: var(--cab-accent, #B45309); }
 .orv-dot-accent { background-color: var(--cab-accent, #C2410C); }
 .orv-cab-soft-bg { background-color: var(--cab-soft, #FAFAFA); }
@@ -982,15 +1039,22 @@ a.orv-cab-card:hover img,
   color: #FFFFFF;
 }
 .orv-cab-btn:hover { filter: brightness(0.92); }
+.orv-cab-outline-btn:hover,
+.orv-cab-outline-btn:focus-visible {
+  border-color: var(--cab-ring, rgba(217, 119, 6, 0.42));
+  color: var(--cab-accent, #B45309);
+}
 
 .orv-cab-credence   { --cab-accent: #6E6A63; --cab-rgb: 110, 106, 99;  --cab-soft: #F9F8F6; --cab-ring: rgba(110, 106, 99, 0.36);  --cab-glow: rgba(110, 106, 99, 0.18); }
 .orv-cab-asteration { --cab-accent: #7A4B35; --cab-rgb: 122, 75, 53;   --cab-soft: #FBF7F4; --cab-ring: rgba(122, 75, 53, 0.36);  --cab-glow: rgba(122, 75, 53, 0.18); }
 .orv-cab-valiance   { --cab-accent: #DF4A27; --cab-rgb: 223, 74, 39;   --cab-soft: #FFF7F4; --cab-ring: rgba(223, 74, 39, 0.36);  --cab-glow: rgba(223, 74, 39, 0.20); }
 .orv-cab-ardraxis   { --cab-accent: #1F6E78; --cab-rgb: 31, 110, 120;  --cab-soft: #F3FAFA; --cab-ring: rgba(31, 110, 120, 0.36);  --cab-glow: rgba(31, 110, 120, 0.20); }
 .orv-cab-orvelion   { --cab-accent: #C96A14; --cab-rgb: 201, 106, 20; --cab-soft: #FFFBF2; --cab-ring: rgba(201, 106, 20, 0.40); --cab-glow: rgba(201, 106, 20, 0.20); }
+.orv-cab-altheron   { --cab-accent: #DC2626; --cab-rgb: 220, 38, 38;   --cab-soft: #FEF2F2; --cab-ring: rgba(220, 38, 38, 0.32);   --cab-glow: rgba(220, 38, 38, 0.16); }
 .orv-cab-eduvella   { --cab-accent: #BE185D; --cab-rgb: 190, 24, 93;   --cab-soft: #FFF5F8; --cab-ring: rgba(190, 24, 93, 0.32);   --cab-glow: rgba(190, 24, 93, 0.16); }
 .orv-cab-trophy     { --cab-accent: #B45309; --cab-rgb: 180, 83, 9;    --cab-soft: #FFFBEB; --cab-ring: rgba(217, 119, 6, 0.34);  --cab-glow: rgba(217, 119, 6, 0.18); }
 .orv-cab-nordelia   { --cab-accent: #0369A1; --cab-rgb: 3, 105, 161;   --cab-soft: #F2F9FD; --cab-ring: rgba(3, 105, 161, 0.32);   --cab-glow: rgba(3, 105, 161, 0.16); }
+.orv-cab-globielle  { --cab-accent: #6D28D9; --cab-rgb: 109, 40, 217;  --cab-soft: #F5F3FF; --cab-ring: rgba(109, 40, 217, 0.34); --cab-glow: rgba(109, 40, 217, 0.18); }
 
 /* Hover tooltip tag for social media icon buttons */
 .orv-tooltip {
