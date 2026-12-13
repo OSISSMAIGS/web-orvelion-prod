@@ -1024,8 +1024,8 @@ a.orv-cab-card:hover img,
   color: transparent;
 }
 
-.orv-text-globielle {
-  background: linear-gradient(105deg, #0369A1 0%, #38BDF8 34%, #818CF8 62%, #7C3AED 100%);
+.orv-text-glorielle {
+  background: linear-gradient(120deg, #B91C1C 0%, #DC2626 42%, #15803D 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1054,7 +1054,38 @@ a.orv-cab-card:hover img,
 .orv-cab-eduvella   { --cab-accent: #BE185D; --cab-rgb: 190, 24, 93;   --cab-soft: #FFF5F8; --cab-ring: rgba(190, 24, 93, 0.32);   --cab-glow: rgba(190, 24, 93, 0.16); }
 .orv-cab-trophy     { --cab-accent: #B45309; --cab-rgb: 180, 83, 9;    --cab-soft: #FFFBEB; --cab-ring: rgba(217, 119, 6, 0.34);  --cab-glow: rgba(217, 119, 6, 0.18); }
 .orv-cab-nordelia   { --cab-accent: #0369A1; --cab-rgb: 3, 105, 161;   --cab-soft: #F2F9FD; --cab-ring: rgba(3, 105, 161, 0.32);   --cab-glow: rgba(3, 105, 161, 0.16); }
-.orv-cab-globielle  { --cab-accent: #6D28D9; --cab-rgb: 109, 40, 217;  --cab-soft: #F5F3FF; --cab-ring: rgba(109, 40, 217, 0.34); --cab-glow: rgba(109, 40, 217, 0.18); }
+.orv-cab-glorielle  { --cab-accent: #15803D; --cab-rgb: 21, 128, 61;   --cab-soft: #F0FDF4; --cab-ring: rgba(21, 128, 61, 0.34);  --cab-glow: rgba(21, 128, 61, 0.18); }
+.orv-cab-glorielle .orv-accent-pill {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border-color: rgba(185, 28, 28, 0.28);
+}
+
+/* Faint OSIS/Orvélion emblem inside Home Coming Soon card */
+.orv-coming-soon-logo-wrap {
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 0 0.25rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.orv-coming-soon-logo {
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  opacity: 0.2;
+  filter: saturate(1.08);
+}
+
+@media (min-width: 640px) {
+  .orv-coming-soon-logo {
+    width: 9.75rem;
+    height: 9.75rem;
+  }
+}
 
 /* Hover tooltip tag for social media icon buttons */
 .orv-tooltip {

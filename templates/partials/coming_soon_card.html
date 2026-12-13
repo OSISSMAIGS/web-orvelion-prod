@@ -1,0 +1,35 @@
+{# Reusable Coming Soon card for Home -> Info Event.
+   Template rule: always include the faint OSIS/Orvélion emblem below the text
+   (`orv-coming-soon-logo-wrap` + `orv-coming-soon-logo`) so the card stays
+   visually balanced alongside neighboring event cards that have banner images. #}
+<div class="orv-swipe-card orv-card orv-cab-card orv-cab-orvelion orv-ui-sync orv-card-warm rounded-2xl p-6 flex flex-col justify-between gap-4">
+  <div class="space-y-2">
+    <div>
+      <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+        <span class="orv-ping-dot" aria-hidden="true"></span>
+        Upcoming Event
+      </span>
+    </div>
+    <h3 class="text-base font-extrabold text-zinc-900 tracking-tight">Coming Soon</h3>
+    <p class="text-xs text-zinc-600 leading-relaxed">
+      {{ coming_soon_desc | default("Nantikan informasi mengenai event berikutnya di akun ig @osis.smaigs ya!") }}
+    </p>
+  </div>
+  <div class="orv-coming-soon-logo-wrap" aria-hidden="true">
+    <img src="{{ url_for('static', filename='images/orvelion.png', v=asset_v('images/orvelion.png')) }}"
+         alt=""
+         width="160"
+         height="160"
+         class="orv-coming-soon-logo"
+         loading="lazy"
+         decoding="async" />
+  </div>
+  <div class="pt-3 border-t border-amber-200/70 orv-ui-border-soft flex items-center justify-between gap-2 text-xs">
+    <a href="https://www.instagram.com/osis.smaigs/" target="_blank" rel="noopener noreferrer" class="font-semibold orv-cab-accent hover:underline">
+      Instagram &rarr;
+    </a>
+    <a href="/event#event-mendatang" class="orv-ui-hover-link text-[11px] text-zinc-500 hover:text-orange-700 transition-colors">
+      Selengkapnya
+    </a>
+  </div>
+</div>

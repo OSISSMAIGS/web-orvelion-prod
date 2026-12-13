@@ -167,14 +167,20 @@ def event():
     )
 
 
-@bp.get("/globielle")
-@bp.get("/event/globielle")
-def globielle():
+@bp.get("/glorielle")
+@bp.get("/event/glorielle")
+def glorielle():
     return render_cached(
-        "globielle.html",
+        "glorielle.html",
         lambda: _ctx(active_page="event"),
         ttl=30.0,
     )
+
+
+@bp.get("/globielle")
+@bp.get("/event/globielle")
+def globielle_redirect():
+    return redirect("/glorielle")
 
 
 @bp.get("/altheron")

@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Glorielle | {{ site.name }}{% endblock %}
+{% block main_attrs %} data-page-event-banner="{{ url_for('static', filename='images/glorielle_banner.jpg', v=asset_v('images/glorielle_banner.jpg')) }}" data-event-accent="#15803D" data-event-rgb="21, 128, 61" data-event-soft="#F0FDF4" data-event-ring="rgba(21, 128, 61, 0.34)" data-event-glow="rgba(21, 128, 61, 0.18)" data-event-grad="linear-gradient(120deg, #B91C1C 0%, #DC2626 42%, #15803D 100%)"{% endblock %}
+{% block meta_description %}Informasi dan arsip Glorielle, perayaan hari raya Natal OSIS SMA Ignatius Global School.{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+
+  <nav class="flex items-center justify-between gap-4 text-xs" aria-label="Navigasi Glorielle">
+    <a href="/event" class="font-semibold text-zinc-600 hover:text-orange-700 transition-colors">
+      &larr; Kembali ke Event
+    </a>
+    <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="text-zinc-400 hover:text-orange-700 transition-colors">
+      Google Drive &rarr;
+    </a>
+  </nav>
+
+  <header class="orv-card-static orv-cab-card orv-cab-glorielle rounded-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-zinc-100">
+    <div class="md:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3">
+      <div>
+        <span class="orv-accent-pill text-xs font-semibold px-3 py-1 rounded-full">Arsip Event &middot; 12 Desember 2026</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+        <span class="orv-text-glorielle">Glorielle</span>
+      </h1>
+      <p class="text-sm text-zinc-600 leading-relaxed">
+        Perayaan hari raya Natal di SMA Ignatius Global School.
+      </p>
+      <div class="pt-1 flex flex-wrap items-center gap-2.5">
+        <a href="#section-dokumentasi"
+           class="orv-cab-btn px-4 py-2 rounded-lg text-xs font-semibold shadow-sm transition-all">
+          Dokumentasi &darr;
+        </a>
+        <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="orv-cab-outline-btn px-4 py-2 rounded-lg text-xs font-semibold text-zinc-700 bg-zinc-50 border border-zinc-200 transition-colors">
+          Buka Google Drive &rarr;
+        </a>
+      </div>
+    </div>
+    <div class="md:col-span-5 orv-cab-spotlight-glow p-5 flex items-center justify-center">
+      <div role="button"
+           tabindex="0"
+           aria-label="Perbesar banner Glorielle"
+           data-zoom-src="{{ url_for('static', filename='images/glorielle_banner.jpg', v=asset_v('images/glorielle_banner.jpg')) }}"
+           data-zoom-title="Glorielle"
+           data-zoom-caption="Perayaan hari raya Natal di SMA Ignatius Global School."
+           class="relative group w-full rounded-xl overflow-hidden border border-zinc-200 cursor-zoom-in">
+        <img src="{{ url_for('static', filename='images/glorielle_banner.jpg', v=asset_v('images/glorielle_banner.jpg')) }}"
+             alt="Banner Glorielle"
+             width="1600"
+             height="1068"
+             class="w-full h-auto object-cover"
+             fetchpriority="high"
+             decoding="async" />
+        {% include "partials/zoom_badge.html" %}
+      </div>
+    </div>
+  </header>
+
+  <section class="orv-cab-glorielle space-y-6" aria-labelledby="glorielle-about-title">
+    <div class="flex items-center gap-2.5 px-1">
+      <span class="w-1.5 h-5 rounded-full bg-rose-700" aria-hidden="true"></span>
+      <h2 id="glorielle-about-title" class="text-base sm:text-lg font-extrabold text-zinc-900">Tentang Glorielle</h2>
+    </div>
+    <div class="orv-card-static orv-cab-card rounded-2xl p-6 sm:p-8 space-y-4">
+      <p class="text-sm text-zinc-600 leading-relaxed">
+        Glorielle merayakan hari raya Natal dalam sebuah panggung acara di SMA Ignatius Global School. Acara ini mencakup Ibadah umat Kristen dan Event pertunjukan siswa IGS lainnya.
+      </p>
+      <p class="text-sm text-zinc-600 leading-relaxed">
+        Kegiatan ini diikuti oleh Siswa IGS yang beragama Kristen dan Katolik. Dokumentasi lengkap kegiatan Glorielle dapat diakses melalui arsip Google Drive OSIS SMA IGS.
+      </p>
+    </div>
+  </section>
+
+  <section class="orv-cab-glorielle space-y-6" aria-labelledby="glorielle-info-title">
+    <div class="flex items-center gap-2.5 px-1">
+      <span class="w-1.5 h-5 rounded-full orv-dot-accent" aria-hidden="true"></span>
+      <h2 id="glorielle-info-title" class="text-base sm:text-lg font-extrabold text-zinc-900">Informasi Kegiatan</h2>
+    </div>
+    <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="orv-card-static orv-cab-card rounded-2xl p-5 space-y-2">
+        <dt class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+          <svg class="icon w-4 h-4 orv-cab-accent" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+          Status
+        </dt>
+        <dd class="text-sm font-bold text-zinc-800">Selesai</dd>
+      </div>
+      <div class="orv-card-static orv-cab-card rounded-2xl p-5 space-y-2">
+        <dt class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+          <svg class="icon w-4 h-4 orv-cab-accent" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+          Rangkaian
+        </dt>
+        <dd class="text-sm font-bold text-zinc-800">Ibadah umat Kristen, Drama natal &amp; Pertunjukan lainnya</dd>
+      </div>
+      <div class="orv-card-static orv-cab-card rounded-2xl p-5 space-y-2">
+        <dt class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+          <svg class="icon w-4 h-4 orv-cab-accent" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-location"></use></svg>
+          Lokasi
+        </dt>
+        <dd class="text-sm font-bold text-zinc-800">SMA Ignatius Global School</dd>
+      </div>
+      <div class="orv-card-static orv-cab-card rounded-2xl p-5 space-y-2">
+        <dt class="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+          <svg class="icon w-4 h-4 orv-cab-accent" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+          Peserta
+        </dt>
+        <dd class="text-sm font-bold text-zinc-800">Siswa SMA, SMP, SD, dan TK IGS Veteran, Mayor & CGC</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="section-dokumentasi" class="orv-cab-glorielle space-y-6 scroll-mt-24 pt-2" aria-labelledby="glorielle-docs-title">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
+      <div class="flex items-center gap-2.5">
+        <span class="w-1.5 h-5 rounded-full bg-rose-700" aria-hidden="true"></span>
+        <div>
+          <h2 id="glorielle-docs-title" class="text-base sm:text-lg font-extrabold text-zinc-900">Dokumentasi Kegiatan</h2>
+          <p class="text-xs text-zinc-500 mt-0.5">Arsip foto dan momen perayaan Natal Glorielle di SMA Ignatius Global School.</p>
+        </div>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="text-xs font-semibold orv-cab-accent hover:underline shrink-0">
+        Arsip Google Drive &rarr;
+      </a>
+    </div>
+
+    <div class="orv-card-static orv-cab-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1.5">
+        <h3 class="text-sm sm:text-base font-bold text-zinc-900">Galeri &amp; Dokumentasi Glorielle</h3>
+        <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed max-w-xl">
+          Seluruh dokumentasi kegiatan ibadah Natal, drama, dan pertunjukan siswa tersedia di folder Google Drive resmi OSIS SMA IGS.
+        </p>
+      </div>
+      <a href="https://drive.google.com/drive/folders/1jERrB1lzcAz0EKesojO_2UhXno5aSMjx"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="orv-cab-btn shrink-0 px-5 py-2.5 rounded-lg text-xs font-semibold shadow-sm text-center transition-all">
+        Buka Dokumentasi &rarr;
+      </a>
+    </div>
+  </section>
+
+</div>
+{% endblock %}
