@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}About Us | {{ site.name }}{% endblock %}
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+
+  <header class="pb-6 border-b border-zinc-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">About Us</h1>
+      <p class="text-sm text-zinc-500 mt-1.5">
+        Foto bersama tiap seksi bidang, lalu foto per anggota Kabinet Orvélion.
+      </p>
+    </div>
+    <span class="text-xs font-semibold text-zinc-500 bg-white border border-zinc-200 px-3 py-1.5 rounded-full self-start sm:self-auto tabular-nums">{{ sekbid_total }} seksi &middot; {{ member_total }} anggota</span>
+  </header>
+
+  <nav class="orv-about-chips" aria-label="Daftar seksi bidang">
+    {% for cluster in clusters %}
+      {% for sekbid in cluster.sekbids %}
+        <a href="#sekbid-{{ sekbid.id }}" class="orv-about-chip">{{ sekbid.label }}</a>
+      {% endfor %}
+    {% endfor %}
+  </nav>
+
+  <article class="orv-card-static orv-cab-card orv-cab-orvelion orv-about-sekbid rounded-2xl overflow-hidden" aria-labelledby="cabinet-photo-title">
+
+    {% if cabinet_photo %}
+      <div role="button"
+           tabindex="0"
+           aria-label="Perbesar foto bersama Kabinet Orvélion"
+           data-zoom-src="{{ url_for('static', filename=cabinet_photo, v=asset_v(cabinet_photo)) }}"
+           data-zoom-title="Kabinet Orvélion"
+           data-zoom-caption="Foto bersama 1 kabinet · {{ member_total }} anggota"
+           class="orv-about-group group">
+        <img src="{{ url_for('static', filename=cabinet_photo, v=asset_v(cabinet_photo)) }}"
+             alt="Foto bersama Kabinet Orvélion"
+             width="1600"
+             height="900"
+             class="w-full h-full object-cover"
+             loading="lazy"
+             decoding="async" />
+        {% include "partials/zoom_badge.html" %}
+      </div>
+    {% else %}
+      <div class="orv-about-group orv-about-group-empty">
+        <div class="orv-about-group-empty-inner">
+          <svg class="w-9 h-9 text-amber-700/70" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+          <p class="text-sm font-bold text-zinc-700">Foto bersama 1 Kabinet Orvélion</p>
+          <p class="text-[11px] text-zinc-500">Slot foto bareng — simpan sebagai static/images/about/cabinet.jpg</p>
+        </div>
+      </div>
+    {% endif %}
+  </article>
+
+  {% for cluster in clusters %}
+    <section class="space-y-5" aria-labelledby="cluster-{{ loop.index }}">
+      <div class="flex items-center gap-2.5 px-1">
+        <span class="orv-ui-bar w-1.5 h-5 rounded-full bg-orange-700" aria-hidden="true"></span>
+        <h2 id="cluster-{{ loop.index }}" class="text-base font-bold text-zinc-900">{{ cluster.name }}</h2>
+      </div>
+
+      {% for sekbid in cluster.sekbids %}
+        <article id="sekbid-{{ sekbid.id }}" class="orv-card-static orv-cab-card orv-cab-orvelion orv-about-sekbid rounded-2xl overflow-hidden scroll-mt-28">
+          <header class="orv-about-sekbid-header px-5 sm:px-6 border-b border-zinc-100 flex flex-col items-center text-center gap-2">
+            <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-900">{{ sekbid.name }}</h3>
+            <span class="orv-accent-pill text-[11px] font-semibold px-2.5 py-0.5 rounded-full shrink-0 tabular-nums">{{ sekbid.count }} anggota</span>
+          </header>
+
+          {% if sekbid.group_photo %}
+            <div role="button"
+                 tabindex="0"
+                 aria-label="Perbesar foto bersama {{ sekbid.name }}"
+                 data-zoom-src="{{ url_for('static', filename=sekbid.group_photo, v=asset_v(sekbid.group_photo)) }}"
+                 data-zoom-title="{{ sekbid.name }}"
+                 data-zoom-caption="Foto bersama · {{ sekbid.count }} anggota"
+                 class="orv-about-group group">
+              <img src="{{ url_for('static', filename=sekbid.group_photo, v=asset_v(sekbid.group_photo)) }}"
+                   alt="Foto bersama {{ sekbid.name }}"
+                   width="1280"
+                   height="720"
+                   class="w-full h-full object-cover"
+                   loading="lazy"
+                   decoding="async" />
+              {% include "partials/zoom_badge.html" %}
+            </div>
+          {% else %}
+            <div class="orv-about-group orv-about-group-empty">
+              <div class="orv-about-group-empty-inner">
+                <svg class="w-8 h-8 text-amber-700/70" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+                <p class="text-sm font-bold text-zinc-700">Foto bersama {{ sekbid.label }}</p>
+                <p class="text-[11px] text-zinc-500">Slot foto bareng — segera diunggah</p>
+              </div>
+            </div>
+          {% endif %}
+
+          <div class="p-5 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <h4 class="text-xs font-bold text-zinc-900">Anggota</h4>
+              <span class="text-[11px] font-medium text-zinc-400 tabular-nums">{{ sekbid.count }} foto</span>
+            </div>
+            <ul class="orv-about-grid">
+              {% for member in sekbid.members %}
+                <li class="orv-about-grid-item">
+                  <figure class="orv-about-card flex flex-col w-full h-full">
+                    <div class="relative">
+                      {% if member.photo %}
+                        <div role="button"
+                             tabindex="0"
+                             aria-label="Perbesar foto {{ member.name }}"
+                             data-zoom-src="{{ url_for('static', filename=member.photo, v=asset_v(member.photo)) }}"
+                             data-zoom-title="{{ member.name }}"
+                             data-zoom-caption="{{ sekbid.label }}{% if member.role %} · {{ member.role }}{% endif %}"
+                             class="orv-about-member group">
+                          <img src="{{ url_for('static', filename=member.photo, v=asset_v(member.photo)) }}"
+                               alt="{{ member.name }}"
+                               width="400"
+                               height="500"
+                               class="w-full h-full object-cover"
+                               loading="lazy"
+                               decoding="async" />
+                          {% include "partials/zoom_badge.html" %}
+                        </div>
+                      {% else %}
+                        <div class="orv-about-member orv-about-member-empty" aria-hidden="true">
+                          <svg class="w-9 h-9 text-zinc-300" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+                        </div>
+                      {% endif %}
+                      <span class="orv-about-jersey{% if not member.jersey %} is-empty{% endif %}"
+                            title="Nomor punggung"
+                            aria-label="Nomor punggung {{ member.jersey if member.jersey else '0' }}">
+                        {{ member.jersey if member.jersey else '0' }}
+                      </span>
+                      <span class="orv-about-exp{% if not member.experience %} is-empty{% endif %}"
+                            title="Year of experience"
+                            aria-label="Year of experience {{ member.experience if member.experience else 'belum diisi' }}">
+                        <span class="orv-about-exp-label">Exp</span>
+                        <span class="orv-about-exp-val">{{ member.experience if member.experience else '— thn' }}</span>
+                      </span>
+                    </div>
+                    <figcaption class="orv-about-meta flex flex-col flex-1">
+                      <div class="text-center">
+                        <p class="text-sm leading-snug {% if member.named %}font-bold text-zinc-900{% else %}font-semibold text-zinc-400{% endif %}">{{ member.name }}</p>
+                        <p class="orv-about-nickname{% if not member.nickname %} is-empty{% endif %}">
+                          {% if member.nickname %}
+                            {{ member.nickname }}
+                          {% else %}
+                            Nama panggilan
+                          {% endif %}
+                        </p>
+                        {% if member.role %}
+                          <p class="text-[11px] font-medium text-orange-700 mt-1">{{ member.role }}</p>
+                        {% endif %}
+                      </div>
+
+                      <div class="orv-about-details mt-auto">
+                        <nav class="shrink-0" aria-label="Instagram {{ member.name }}">
+                          {% if member.instagram_url %}
+                            <a href="{{ member.instagram_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Instagram {{ member.name }} ({{ member.instagram_handle }})"
+                               title="{{ member.instagram_handle }}"
+                               class="orv-about-ig">
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-soc-instagram"></use></svg>
+                            </a>
+                          {% else %}
+                            <span class="orv-about-ig is-empty" role="img" aria-label="Slot Instagram {{ member.name }}" title="Slot link Instagram">
+                              <svg class="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-soc-instagram"></use></svg>
+                            </span>
+                          {% endif %}
+                        </nav>
+                      </div>
+                    </figcaption>
+                  </figure>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endfor %}
+
+</div>
+{% endblock %}

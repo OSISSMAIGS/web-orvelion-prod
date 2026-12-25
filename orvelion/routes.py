@@ -16,6 +16,7 @@ from orvelion.content import (
     NAV_LINKS,
     PILLARS,
     ROADMAP,
+    SEKBIDS,
     SITE,
     SOCIAL_LINKS,
     TIMELINE,
@@ -57,7 +58,7 @@ _nordelia_events_cache = {"key": None, "data": None}
 
 # ======================================================================
 # Micro-cache render untuk halaman yang isinya murni statis (home,
-# before_us, event) — tidak ada data kuota/pendaftaran di dalamnya.
+# before_us, about_us, event) — tidak ada data kuota/pendaftaran di dalamnya.
 #
 # Body HTML di-cache di memori proses; kunci cache = mtime file template
 # + mtime sumber data (content.py / nordelia_events.json) sehingga setiap
@@ -130,6 +131,87 @@ def load_nordelia_events():
 
 
 bp = Blueprint("pages", __name__)
+
+
+_PHOTO_EXTS = (".jpg", ".jpeg", ".png", ".webp")
+_ABOUT_IMG_DIR = os.path.join(_BASE_DIR, "..", "static", "images", "about")
+
+
+def _about_asset(sekbid_id: str, stem: str):
+    folder = os.path.join(_ABOUT_IMG_DIR, sekbid_id)
+    for ext in _PHOTO_EXTS:
+        if os.path.isfile(os.path.join(folder, stem + ext)):
+            return f"images/about/{sekbid_id}/{stem}{ext}"
+    return None
+
+
+def _about_root_asset(stem: str):
+    for ext in _PHOTO_EXTS:
+        if os.path.isfile(os.path.join(_ABOUT_IMG_DIR, stem + ext)):
+            return f"images/about/{stem}{ext}"
+    return None
+
+
+def _about_dir_mtime() -> float:
+    latest = _f_mtime(_ABOUT_IMG_DIR)
+    if os.path.isdir(_ABOUT_IMG_DIR):
+        for dirpath, _, filenames in os.walk(_ABOUT_IMG_DIR):
+            latest = max(latest, _f_mtime(dirpath))
+            for name in filenames:
+                latest = max(latest, _f_mtime(os.path.join(dirpath, name)))
+    return latest
+
+
+def _normalize_instagram(value):
+    raw = str(value or "").strip()
+    if not raw:
+        return "", ""
+    if raw.startswith(("http://", "https://")):
+        url = raw
+        handle = raw.rstrip("/").split("/")[-1].lstrip("@")
+        handle_label = f"@{handle}" if handle else "Instagram"
+        return url, handle_label
+    handle = raw.lstrip("@").strip("/")
+    if not handle:
+        return "", ""
+    return f"https://www.instagram.com/{handle}/", f"@{handle}"
+
+
+def hydrate_sekbids():
+    clusters = []
+    index = {}
+    for raw in copy.deepcopy(SEKBIDS):
+        presets = {int(m.get("slot", i + 1)): m for i, m in enumerate(raw.get("members") or [])}
+        members = []
+        for slot in range(1, raw["count"] + 1):
+            preset = presets.get(slot) or {}
+            ig_url, ig_handle = _normalize_instagram(preset.get("instagram"))
+            jersey = str(preset.get("jersey") if preset.get("jersey") is not None else "").strip()
+            experience = str(preset.get("experience") if preset.get("experience") is not None else "").strip()
+            nickname = str(preset.get("nickname") or "").strip()
+            members.append(
+                {
+                    "slot": slot,
+                    "name": preset.get("name") or f"Anggota {slot}",
+                    "nickname": nickname,
+                    "role": preset.get("role") or "",
+                    "jersey": jersey,
+                    "experience": experience,
+                    "instagram_url": ig_url,
+                    "instagram_handle": ig_handle,
+                    "named": bool(preset.get("name")),
+                    "photo": _about_asset(raw["id"], str(slot)),
+                }
+            )
+        raw["group_photo"] = _about_asset(raw["id"], "group")
+        raw["label"] = raw.get("short") or raw["name"]
+        raw["members"] = members
+        cluster_name = raw.get("cluster") or "Kabinet"
+        if cluster_name not in index:
+            index[cluster_name] = {"name": cluster_name, "sekbids": []}
+            clusters.append(index[cluster_name])
+        index[cluster_name]["sekbids"].append(raw)
+    return clusters
 
 
 def _ctx(**extra):
@@ -1142,6 +1224,22 @@ def before_us():
             timeline=TIMELINE,
         ),
         ttl=10.0,
+    )
+
+
+@bp.get("/about-us")
+def about_us():
+    return render_cached(
+        "about_us.html",
+        lambda: _ctx(
+            active_page="about-us",
+            cabinet_photo=_about_root_asset("cabinet"),
+            clusters=hydrate_sekbids(),
+            sekbid_total=len(SEKBIDS),
+            member_total=sum(item["count"] for item in SEKBIDS),
+        ),
+        ttl=10.0,
+        extra_key=(_about_dir_mtime(),),
     )
 
 

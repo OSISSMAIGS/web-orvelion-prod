@@ -18,6 +18,9 @@
       <a href="/before-us" class="relative z-10 px-3 py-1.5 rounded-lg text-[13px] transition-colors {% if active_page == 'before-us' %}orv-nav-active text-orange-700 font-semibold{% else %}orv-nav-link text-zinc-600 hover:text-orange-700{% endif %}">
         Before Us
       </a>
+      <a href="/about-us" class="relative z-10 px-3 py-1.5 rounded-lg text-[13px] transition-colors {% if active_page == 'about-us' %}orv-nav-active text-orange-700 font-semibold{% else %}orv-nav-link text-zinc-600 hover:text-orange-700{% endif %}">
+        About Us
+      </a>
     </nav>
 
     <button id="nav-toggle" type="button" aria-expanded="false" class="orv-burger md:hidden relative w-9 h-9 rounded-lg border border-zinc-200 bg-white text-zinc-700 hover:text-orange-700 flex items-center justify-center transition-colors cursor-pointer" aria-label="Menu">
@@ -36,6 +39,7 @@
         <a href="/" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page == 'home' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Beranda</a>
         <a href="/event" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page in ('event', 'voting', 'nordelia') %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Event</a>
         <a href="/before-us" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page == 'before-us' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">Before Us</a>
+        <a href="/about-us" data-close-nav class="orv-drawer-item block px-3 py-2 rounded-lg text-sm {% if active_page == 'about-us' %}text-orange-700 bg-amber-50/70 font-semibold{% else %}text-zinc-600{% endif %}">About Us</a>
       </div>
     </div>
   </div>
